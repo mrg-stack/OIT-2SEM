@@ -1,0 +1,60 @@
+<!doctype html><html lang="da"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Digital transformation og løsningsarkitektur · 2. semester – Videnbase</title>
+<link rel="stylesheet" href="../assets/style.css"></head>
+<body data-root="../">
+<header class="top"><div class="wrap bar">
+<a class="brand" href="../index.html"><span class="logo">Ø/IT</span><span><b>2. semester – Videnbase</b><small>PBA i Økonomi og IT · Efterår 2026</small></span></a>
+<nav><a href="../index.html">Forside</a><a href="../emner.html">Alle emner</a><a href="../begreber.html">Begreber</a><a href="../vaerktoejer.html">Værktøjer</a><a href="../eksamen.html">Eksamen</a><a href="../litteratur.html">Litteratur</a><a href="../uddannelsen.html">Uddannelsen</a></nav>
+<div class="modnav"><a href="../forloeb-2-1/index.html">2.1</a><a href="../forloeb-2-2/index.html">2.2</a><a href="../forloeb-2-3/index.html">2.3</a><a href="../forloeb-2-4/index.html">2.4</a></div>
+<div class="searchbox"><input id="q" type="search" placeholder="Søg i teorier, modeller, begreber…" autocomplete="off"><div id="results" hidden></div></div>
+</div></header>
+<main class="wrap"><div class="topicpage"><aside class="side"><a class="back" href="index.html">← 2.3 Relationen mellem forretning og IT</a><a href="digitale-konkurrenceformer.html">Digitale konkurrenceformer og platforme</a><a href="it-lederskab-carr.html">IT-lederskab og Carr – &quot;IT Doesn&#x27;t Matter&quot;</a><a href="critical-big-data.html">Critical Big Data Management</a><a href="mergers-acquisitions.html">Mergers &amp; Acquisitions (M&amp;A)</a><a href="post-merger-integration-7s.html">Post-merger integration, kultur (CVF) og McKinsey 7S</a><a href="partnering-offshoring-lukning.html">Partnering, outsourcing/offshoring, kontrakter og projektlukning</a><a href="dynamic-capabilities-rbv.html">Dynamic Capabilities og Resource-Based View</a><a href="cbmi-circular-business.html">Circular Business Model Innovation (CBMI)</a><a href="creating-shared-value.html">Creating Shared Value (CSV) og CSR</a><a href="it-arkitektur.html">IT-arkitektur som fundament – client-server, 3-tier, REST og API</a><a href="enterprise-architecture.html">Enterprise Architecture (EA)</a><a href="vidensstyring-modenhed.html">Vidensstyring, SECI og modenhedsmodeller</a><a href="change-management.html">Change management – Satir, Lewin, Kotter, Huy og Design Theory Nexus</a><a href="forretningsprocesser-systemlandskaber.html">Forretningsprocesser, systemlandskaber og sekvensdiagrammer</a><a href="digital-transformation-losningsarkitektur.html" class=on>Digital transformation og løsningsarkitektur</a><a href="rapportskrivning-projektarbejde.html">Rapportskrivning og projektarbejde (inkl. Grant Thornton-casen)</a></aside>
+<article class="doc"><span class="pill">2.3</span><h1>Digital transformation og løsningsarkitektur</h1><p class="lead">Hvordan enkeltløsninger indgår i virksomhedens samlede landskab, og hvorfor arkitektur også handler om processer, ansvar og forandring – med by-planlægning som metafor.</p>
+<p class="legend">Kildemærker: <span class="badge" style="background:#e6f4ea;color:#1e6b34">Kursusmateriale</span><span class="badge" style="background:#fff4d6;color:#8a5a00">Forslag</span><span class="badge" style="background:#e8edfb;color:#2a4a9a">Uden for kursusmateriale</span><span class="badge" style="background:#fde8e8;color:#9a2a2a">Kilde ikke fastslået</span></p>
+<div class="tags"><span class=tag>digital transformation</span><span class=tag>solution architecture</span><span class=tag>enterprise architecture</span><span class=tag>system landscape</span><span class=tag>urban planning</span><span class=tag>architect</span><span class=tag>BPMN</span><span class=tag>TOGAF</span><span class=tag>ArchiMate</span></div><h2 id="kernen">Kernen</h2>
+<p>Et system er sjældent kun ét system. Digital transformation kræver overblik over landskabet og en rolle, der kobler forretning og teknologi: arkitekten.</p>
+<p class="kilde b-kursus"><span class="badge">Kursusmateriale</span> <em>Kilde: 2.3.16 - Digital transformation og løsningsarkitektur, slide 2 (hvordan skaber vi overblik over flere systemer og deres afhængigheder, så vi kan træffe gode arkitekturvalg?), slide 18 (dagens pointer: ét system indgår næsten altid i et større landskab; EA skaber overblik og fælles rammer; arkitektur handler om teknologi, processer, ansvar og forandring).</em></p>
+<h2 id="teorier-og-modeller">Teorier og modeller</h2>
+<h3 id="udvikler-vs-arkitekt">Udvikler vs. arkitekt</h3>
+<p class="kilde b-ekstern"><span class="badge">Uden for kursusmateriale</span> <em>Kilde: 2.3.16 - Digital transformation og løsningsarkitektur, slide 8–9 (IT-arkitekt-uddannelsesforløb, Teknologisk Institut); sondringen udvikler/arkitekt er en forenkling – udenfor kursusmateriale, almen faglig viden</em></p>
+<p>Udvikleren bygger løsningen; arkitekten sikrer, at løsningen passer til helheden. Teknologisk Instituts forløb (slide 9): Foundation (3 dage) → Enterprise-/Business-/System-/Technology-architect (Practitioner 4 dage, Master 6 dage for Enterprise); ArchiMate (3 dage), TOGAF 9 Level 1 &amp; 2 (5 dage), UML (2 dage), BPMN (2 dage), IT-kravspecifikation med Use Case-teknikken (2 dage), "IT-arkitektur – få overblikket" (1 dag).</p>
+<h3 id="ea-som-byplanlgning">EA som byplanlægning</h3>
+<p class="kilde b-kursus"><span class="badge">Kursusmateriale</span> <em>Kilde: 2.3.16 - Digital transformation og løsningsarkitektur, slide 10–14 (Teknologisk Institut); enterprise-definition: slide 11</em></p>
+<p>Arkitekturarbejde på enterprise-niveau svarer til byplanlægning (fra national/regional til lokal planlægning). En byplan fastsætter rammerne for byens udvikling – erhvervs- og boligområder, krav til vand, varme og el, hovedtrafikårer – og fungerer som en social overenskomst, der muliggør fornuftig byudvikling gennem lokale projekter. <strong>Systemarkitektur</strong> ≈ at opføre en bygning i byen (slide 14). <strong>Enterprise</strong> (slide 11) = organisation, partnere, kunder, lokationer, funktioner, mennesker, produkter, processer, støtteværktøjer, regler.</p>
+<h3 id="lsningsarkitektur">Løsningsarkitektur</h3>
+<p class="kilde b-ekstern"><span class="badge">Uden for kursusmateriale</span> <em>Kilde: definitionen er udenfor kursusmateriale – almen faglig viden; BPMN-eksempel: 2.3.16, slide 16; AI-eksempel (GitHub Copilot-prompt på MCBL): 2.3.16, slide 7</em></p>
+<p>Beslutter komponenter, integrationer og data for ét initiativ inden for EA's rammer. Processer vises med BPMN. Kursets AI-eksempel: Copilot-prompt på MCBL (UI-felter, API til flere bøger med ISBN13-dublettjek, "low-hanging fruit først") – AI som hjælp under arkitekturens rammer.</p>
+<h2 id="begreber">Begreber</h2>
+<ul>
+<li><strong>Solution architecture</strong> – arkitektur for én løsning.</li>
+<li><strong>System landscape</strong> – samlet portefølje og integrationer.</li>
+<li><strong>Ansvar og governance</strong> – hvem bestemmer.</li>
+</ul>
+<h2 id="eksempler">Eksempler</h2>
+<p>Sammenlægning (Grant Thornton): to CRM-/sagssystemer skal kortlægges, afhængigheder findes, og en løsningsarkitektur vælges inden for en fælles EA-ramme. <em>Kilde: forslag/anvendelse på casen (Forløb 2.3 case GTA E2026 Go Live.pdf) – ikke direkte fra 2.3.16-slides; konkrete systemer ("to CRM-/sagssystemer") er ikke fastslået i slides.</em></p>
+<h2 id="husk-til-eksamen">Husk til eksamen</h2>
+<ul>
+<li>Arkitektur er ikke kun teknologi, men også processer, ansvar og forandring.</li>
+<li>EA = overblik og fælles rammer; løsningsarkitektur = konkret design.</li>
+<li>Kobling: EA, forretningsprocesser, change management.</li>
+</ul>
+<h2 id="selvtest">Selvtest</h2>
+<ol>
+<li>Hvad er forskellen på udvikler og arkitekt?</li>
+<li>Forklar by-planlægningsmetaforen.</li>
+<li>Hvorfor er arkitektur ikke kun teknologi?</li>
+<li>Hvad indgår i definitionen af en enterprise (slide 11)?</li>
+<li>Hvilke roller findes i Teknologisk Instituts IT-arkitekt-forløb?</li>
+</ol>
+<h2 id="referencer">Referencer</h2>
+<p>Kursusfiler:</p>
+<ul>
+<li>2.3.16 - Digital transformation og løsningsarkitektur.pdf (slide 1–18)</li>
+<li>2.3.10 - Introduction to EA 2026.pdf (EA-baggrund)</li>
+<li>Forløb 2.3 case GTA E2026 Go Live.pdf (eksempel)</li>
+</ul>
+<p>Kilder nævnt i slides: Teknologisk Institut (IT-arkitekt-uddannelsesforløb, enterprise-definition, byplanlægningsmetafor, BPMN-figur; slide 9–16). Ingen akademisk litteratur citeres i disse slides.</p>
+<p class="src">Kilder: 2.3.16 - Digital transformation og løsningsarkitektur.pdf; 2.3.10 - Introduction to EA 2026.pdf</p><div class="pn"><a href="forretningsprocesser-systemlandskaber.html">← Forretningsprocesser, systemlandskaber og sekvensdiagrammer</a><a href="rapportskrivning-projektarbejde.html">Rapportskrivning og projektarbejde (inkl. Grant Thornton-casen) →</a></div></article></div></main>
+<footer class="wrap foot">Lavet ud fra undervisningsmaterialet i itslearning. Tjek altid originalkilden og de officielle krav (studieordning, WISEflow) – denne side er en genopfriskning, ikke facit.</footer>
+<script src="../assets/index.js"></script><script src="../assets/app.js"></script></body></html>

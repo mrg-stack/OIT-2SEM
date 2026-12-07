@@ -1,0 +1,120 @@
+<!doctype html><html lang="da"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Brugeroplevelser, eye tracking/iMotions og kundefeedback (VoC) · 2. semester – Videnbase</title>
+<link rel="stylesheet" href="../assets/style.css"></head>
+<body data-root="../">
+<header class="top"><div class="wrap bar">
+<a class="brand" href="../index.html"><span class="logo">Ø/IT</span><span><b>2. semester – Videnbase</b><small>PBA i Økonomi og IT · Efterår 2026</small></span></a>
+<nav><a href="../index.html">Forside</a><a href="../emner.html">Alle emner</a><a href="../begreber.html">Begreber</a><a href="../vaerktoejer.html">Værktøjer</a><a href="../eksamen.html">Eksamen</a><a href="../litteratur.html">Litteratur</a><a href="../uddannelsen.html">Uddannelsen</a></nav>
+<div class="modnav"><a href="../forloeb-2-1/index.html">2.1</a><a href="../forloeb-2-2/index.html">2.2</a><a href="../forloeb-2-3/index.html">2.3</a><a href="../forloeb-2-4/index.html">2.4</a></div>
+<div class="searchbox"><input id="q" type="search" placeholder="Søg i teorier, modeller, begreber…" autocomplete="off"><div id="results" hidden></div></div>
+</div></header>
+<main class="wrap"><div class="topicpage"><aside class="side"><a class="back" href="index.html">← 2.2 Projektstyring og IT</a><a href="investering-kapitalvaerdi.html">Investeringskalkuler og kapitalværdimetoden (NPV)</a><a href="intern-rente-irr.html">Intern rente (IRR) og kritisk værdi</a><a href="payback.html">Payback-metoden (statisk og dynamisk tilbagebetalingstid)</a><a href="foelsomhedsanalyse-maalsoegning.html">Følsomhedsanalyse og målsøgning i Excel</a><a href="cost-benefit-analyse.html">Cost-Benefit-analyse (CBA) i 6 trin</a><a href="risikostyring.html">Risikostyring og kvalitetssikring i projekter</a><a href="data-privacy.html">Data privacy – Danezis &amp; Gürses&#x27; tre linser og Nadon et al. (2018)</a><a href="brugeroplevelser-imotions.html" class=on>Brugeroplevelser, eye tracking/iMotions og kundefeedback (VoC)</a><a href="konsulentpraesentation.html">Konsulentpræsentation – Pyramid Principle, struktur og argumentation</a><a href="supply-chain-grundbegreber.html">Supply chain management – grundbegreber</a><a href="upstream-downstream-purchasing.html">Upstream, downstream og purchasing</a><a href="customer-focus-cost-management.html">Customer focus og cost management</a><a href="lean-muda-returlogistik-esg.html">Lean, muda, returlogistik og Hines et al. (2004)</a><a href="html-webarkitektur.html">HTML og webarkitektur</a><a href="python-terminal-pip.html">Python, terminal, pip/PyPI og IPO-modellen</a><a href="flask-crud-mysql.html">Flask, templates, 3-tier, CRUD og MySQL</a><a href="satair-casen.html">Satair-casen – tilgang og relevante modeller</a></aside>
+<article class="doc"><span class="pill">2.2</span><h1>Brugeroplevelser, eye tracking/iMotions og kundefeedback (VoC)</h1><p class="lead">Hvordan man indsamler data om brugeres adfærd og oplevelser – via iMotions (blikretning), og i Satair-casen via Hotjar-mikroundersøgelser og formularer – og bruger det til at prioritere udvikling (Top Tasks).</p>
+<p class="legend">Kildemærker: <span class="badge" style="background:#e6f4ea;color:#1e6b34">Kursusmateriale</span><span class="badge" style="background:#fff4d6;color:#8a5a00">Forslag</span><span class="badge" style="background:#e8edfb;color:#2a4a9a">Uden for kursusmateriale</span><span class="badge" style="background:#fde8e8;color:#9a2a2a">Kilde ikke fastslået</span></p>
+<div class="tags"><span class=tag>iMotions</span><span class=tag>eye tracking</span><span class=tag>webcam eye tracking</span><span class=tag>user experience</span><span class=tag>UX</span><span class=tag>brugeradfærd</span><span class=tag>Voice of the Customer</span><span class=tag>VoC</span><span class=tag>CSAT</span><span class=tag>NPS</span><span class=tag>CES</span><span class=tag>Hotjar</span><span class=tag>Top Tasks</span><span class=tag>McGovern</span><span class=tag>feedback loop</span><span class=tag>prototyping</span><span class=tag>Figma</span></div><h2 id="kernen">Kernen</h2>
+<p>Forløbet kobler projektstyring og IT med brugeroplevelser: man skal forstå, hvilke data der kan indsamles om brugere, og hvordan de bruges i udvikling af digitale løsninger. I workshoppen (Tech &amp; Story Lab, dag 3) introduceres <strong>iMotions</strong> til analyse af <strong>blikretning, opmærksomhed og brugerreaktioner</strong> på et konkret website, samt diskussion af digitale spor og privatliv. (Kildematerialet indeholder kun forløbsbeskrivelsen af workshoppen, ikke detaljerede iMotions-slides – dybden her er derfor begrænset.)</p>
+<p class="kilde b-kursus"><span class="badge">Kursusmateriale</span> <em>Kilde: 2.2.pdf, side 2 (Dag 3 – Test af brugeroplevelser med iMotions); 2.2.1 - Præsentation af forløb 2.2.pdf, slide 10 (faglige hovedpunkter: Prototyping, Figma + HTML, iMotions)</em></p>
+<h2 id="teorier-og-modeller">Teorier og modeller</h2>
+<h3 id="eye-tracking-generelt-og-fra-forlbsplanen">Eye tracking (generelt og fra forløbsplanen)</h3>
+<p class="kilde b-ekstern"><span class="badge">Uden for kursusmateriale</span> <em>Kilde: 2.2.pdf, side 2 (forberedelse: "Webcam vs. Infrared Eye Tracking. How accurate is it?"); outputs: udenfor kursusmateriale – almen faglig viden. iMotions-slides er ikke i det udtrækkelige kildemateriale.</em></p>
+<ul>
+<li>Måler hvor brugeren kigger, hvor længe, og i hvilken rækkefølge (opmærksomhed).</li>
+<li>Forberedelse: sammenligning Webcam vs. Infrared eye tracking (nøjagtighed).</li>
+<li>Typiske outputs (generel viden): heatmaps, gaze plots, areas of interest. Kombineres med reaktioner/interviews.</li>
+</ul>
+<h3 id="top-tasks-mcgovern-2018">Top Tasks (McGovern, 2018)</h3>
+<p class="kilde b-kursus"><span class="badge">Kursusmateriale</span> <em>Kilde: Forløb 2.2 case - Satair 2026E GOLIVE.pdf, side 2 og side 6; McGovern (2018, s. 108)</em></p>
+<p>"It has never been more important to understand what matters most to customers": identificér kundens <strong>top tasks</strong> – hovedprioriteterne i beslutningsprocessen – og prioritér funktionalitet derefter. Styrker tillid, tilfredshed og loyalitet. Satair-opgaven kræver at feedback struktureres, så den kan bruges til prioritering efter Top Tasks eller tilsvarende.</p>
+<h3 id="feedback-malinger-satair-casen">Feedback-målinger (Satair-casen)</h3>
+<p class="kilde b-ekstern"><span class="badge">Uden for kursusmateriale</span> <em>Kilde: Forløb 2.2 case - Satair 2026E GOLIVE.pdf; definitionerne af CSAT/NPS/CES er almen faglig viden (udenfor kursusmateriale)</em></p>
+<table>
+<thead>
+<tr>
+<th>Mål</th>
+<th>Betydning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>CSAT</strong> (Customer Satisfaction Score)</td>
+<td>Tilfredshed; Satairs årlige CSIP-undersøgelse bygger på det</td>
+</tr>
+<tr>
+<td><strong>NPS</strong> (Net Promoter Score)</td>
+<td>Villighed til at anbefale</td>
+</tr>
+<tr>
+<td><strong>CES</strong> (Customer Effort Score)</td>
+<td>Hvor meget besvær brugeren oplevede (casen skriver "Customer Effect Score")</td>
+</tr>
+</tbody>
+</table>
+<h3 id="hotjar-vs-egen-formular-brown-2025">Hotjar vs. egen formular (Brown, 2025)</h3>
+<p class="kilde b-kursus"><span class="badge">Kursusmateriale</span> <em>Kilde: Forløb 2.2 case - Satair 2026E GOLIVE.pdf, side 3-5; Brown (2025)</em></p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Hotjar Surveys</th>
+<th>Satair Market-formular</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Karakteristik</td>
+<td>Høj frekvens, lav indvirkning; micro-surveys udløst af events (fx order_AOG_submitted, search_results_zero, part_not_found)</td>
+<td>Strukturerede data til komplekse scenarier, fx integreret sporing/AOG-proces efter checkout</td>
+</tr>
+<tr>
+<td>Fordel</td>
+<td>Nem; afbryder ikke brugerflow; kan sende UserType, region, customername</td>
+<td>Høj indvirkning; integration til Freshdesk → automatisk Service Ticket til CRS med URL, bruger-ID, tekst</td>
+</tr>
+<tr>
+<td>Ulempe</td>
+<td>Mindre dybde</td>
+<td>Højere udviklings- og implementeringsomkostning</td>
+</tr>
+<tr>
+<td>Data lagres som KPI'er i Adobe Analytics (eksisterende Hotjar-integration).</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h2 id="begreber">Begreber</h2>
+<ul>
+<li><strong>VoC (Voice of the Customer)</strong> – struktureret kundefeedback.</li>
+<li><strong>Feedback loop</strong> – kunde → indsigt → udvikling → kunde.</li>
+<li><strong>Event-triggered survey</strong> – spørgeskema udløst af bestemt brugerhandling.</li>
+<li><strong>Prototyping (Figma + HTML)</strong> – hurtig visualisering og test af løsning.</li>
+<li><strong>Agil produktudvikling</strong> – kontinuerlig iterativ videreudvikling med brugertest.</li>
+</ul>
+<h2 id="eksempler">Eksempler</h2>
+<p>Satair har ~1.000 supportanmodninger/dag og en årlig CSIP; ønsker realtime feedback. AOG-ordrer sendes typisk inden 4 timer, men kunder er alligevel utilfredse med leveringstiden – uden specifik feedback kan årsagen ikke identificeres.</p>
+<h2 id="husk-til-eksamen">Husk til eksamen</h2>
+<ul>
+<li>Argumentér for valg af feedbackmetode i forhold til kunderejse, design og omkostning (kobl til CBA).</li>
+<li>Nævn privacy-aspekter ved at indsamle brugerdata (kobl til Danezis &amp; Gürses).</li>
+<li>Struktureret lagring af feedback (databasen) muliggør Top Tasks-prioritering.</li>
+</ul>
+<h2 id="selvtest">Selvtest</h2>
+<ol>
+<li>Hvad kan eye tracking fortælle om en brugeroplevelse?</li>
+<li>Forklar CSAT, NPS og CES.</li>
+<li>Hvornår vælger man Hotjar frem for en egen formular i Satair-casen?</li>
+<li>Hvad er "top tasks"?</li>
+<li>Hvorfor er årlig CSIP ikke nok til produktprioritering?</li>
+</ol>
+<h2 id="referencer">Referencer</h2>
+<ul>
+<li>2.2.pdf (forløbsplan, dag 1 og dag 3).</li>
+<li>2.2.1 - Præsentation af forløb 2.2.pdf, slide 9-10.</li>
+<li>Forløb 2.2 case - Satair 2026E GOLIVE.pdf (inkl. Brown, 2025).</li>
+<li>McGovern, G. (2018). Top tasks (citeret i Satair-casen).</li>
+<li>Danezis &amp; Gürses (2010): se siden 07-data-privacy.</li>
+</ul>
+<p class="src">Kilder: 2.2.pdf (forløbsplan, dag 1 og dag 3); 2.2.1 - Præsentation af forløb 2.2.pdf (slide 10); Forløb 2.2 case - Satair 2026E GOLIVE.pdf (side 2-6)</p><div class="pn"><a href="data-privacy.html">← Data privacy – Danezis &amp; Gürses&#x27; tre linser og Nadon et al. (2018)</a><a href="konsulentpraesentation.html">Konsulentpræsentation – Pyramid Principle, struktur og argumentation →</a></div></article></div></main>
+<footer class="wrap foot">Lavet ud fra undervisningsmaterialet i itslearning. Tjek altid originalkilden og de officielle krav (studieordning, WISEflow) – denne side er en genopfriskning, ikke facit.</footer>
+<script src="../assets/index.js"></script><script src="../assets/app.js"></script></body></html>

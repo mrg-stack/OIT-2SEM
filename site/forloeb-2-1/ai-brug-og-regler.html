@@ -1,0 +1,138 @@
+<!doctype html><html lang="da"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI-brug, regler (EK&#x27;s GAI-retningslinjer) og kritisk tilgang · 2. semester – Videnbase</title>
+<link rel="stylesheet" href="../assets/style.css"></head>
+<body data-root="../">
+<header class="top"><div class="wrap bar">
+<a class="brand" href="../index.html"><span class="logo">Ø/IT</span><span><b>2. semester – Videnbase</b><small>PBA i Økonomi og IT · Efterår 2026</small></span></a>
+<nav><a href="../index.html">Forside</a><a href="../emner.html">Alle emner</a><a href="../begreber.html">Begreber</a><a href="../vaerktoejer.html">Værktøjer</a><a href="../eksamen.html">Eksamen</a><a href="../litteratur.html">Litteratur</a><a href="../uddannelsen.html">Uddannelsen</a></nav>
+<div class="modnav"><a href="../forloeb-2-1/index.html">2.1</a><a href="../forloeb-2-2/index.html">2.2</a><a href="../forloeb-2-3/index.html">2.3</a><a href="../forloeb-2-4/index.html">2.4</a></div>
+<div class="searchbox"><input id="q" type="search" placeholder="Søg i teorier, modeller, begreber…" autocomplete="off"><div id="results" hidden></div></div>
+</div></header>
+<main class="wrap"><div class="topicpage"><aside class="side"><a class="back" href="index.html">← 2.1 Samfundsøkonomiske aspekter og digitale trends</a><a href="data-og-abstraktion.html">Data, struktur og abstraktion</a><a href="forretningsobjekter-entiteter-relationer.html">Forretningsobjekter, klasser, entiteter og relationer (ER)</a><a href="datamodellering-mysql-sql.html">Fra datamodel til database – MySQL, SQL og JOINs</a><a href="trelagsarkitektur.html">Trelagsarkitektur (webarkitektur)</a><a href="ux-ui-og-figma-prototyper.html">UX, UI, komponentbaseret design og Figma-prototyper</a><a href="projektstyring-grundbegreber.html">Projektstyring – grundbegreber, livscyklus, charter og projektvalg</a><a href="planlaegning-scope-wbs-gantt.html">Planlægning – scope, WBS, milestones, Gantt og trekantsmodellen</a><a href="digital-business-og-ecommerce.html">Digital business og e-commerce (Chaffey)</a><a href="disruptive-innovation.html">Disruptive innovation (Christensen)</a><a href="creator-economy.html">Creator economy (creator-økonomien)</a><a href="web3-blockchain-smart-contracts-nft.html">Web3, blockchain, smart contracts, DAO, NFT og digitale aktiver</a><a href="gamification-og-tokenomics.html">Gamification og tokenomics</a><a href="det-oekonomiske-kredsloeb.html">Det økonomiske kredsløb (circular flow of income)</a><a href="ai-brug-og-regler.html" class=on>AI-brug, regler (EK&#x27;s GAI-retningslinjer) og kritisk tilgang</a><a href="case-project-w.html">Case Project W – AreaX, Web3-creatorplatform og opgavens fagområder</a></aside>
+<article class="doc"><span class="pill">2.1</span><h1>AI-brug, regler (EK&#x27;s GAI-retningslinjer) og kritisk tilgang</h1><p class="lead">Hvordan generativ AI må bruges i opgaver og eksamen ifølge EK&#x27;s officielle GAI-retningslinjer (version 1.0, gælder fra 7. september 2026) samt kritisk forståelse af LLM&#x27;ers begrænsninger.</p>
+<p class="legend">Kildemærker: <span class="badge" style="background:#e6f4ea;color:#1e6b34">Kursusmateriale</span><span class="badge" style="background:#fff4d6;color:#8a5a00">Forslag</span><span class="badge" style="background:#e8edfb;color:#2a4a9a">Uden for kursusmateriale</span><span class="badge" style="background:#fde8e8;color:#9a2a2a">Kilde ikke fastslået</span></p>
+<div class="tags"><span class=tag>generativ AI</span><span class=tag>GenAI</span><span class=tag>GAI</span><span class=tag>LLM</span><span class=tag>EK GAI-retningslinjer</span><span class=tag>dokumentation</span><span class=tag>GAI-bilag</span><span class=tag>hallucination</span><span class=tag>bias</span><span class=tag>self-directed learning</span><span class=tag>augmentation</span><span class=tag>stochastic parrot</span><span class=tag>eksamen</span><span class=tag>sycophancy</span><span class=tag>Klarna</span><span class=tag>Peng</span><span class=tag>Stanford GSB</span></div><h2 id="kernen">Kernen</h2>
+<p>Studerende forventes at bruge AI <strong>meget</strong>, men fagligt og dokumenteret ("We expect you to use it, a LOT but…"). EK har nu <strong>officielle GAI-retningslinjer</strong> (version 1.0, gælder fra 7. september 2026): det er ikke i sig selv snyd at bruge GAI – men det er snyd ikke at dokumentere, hvordan du har brugt det. Semesterintroens henvisning til CBS' retningslinjer er dermed erstattet.</p>
+<p class="kilde b-kursus"><span class="badge">Kursusmateriale</span> <em>Kilde: Retningslinjer for brug af generativ AI (GAI), EK version 1.0; AI_Semester_Introduction, slide 20, 22, 23 og 27</em></p>
+<p>Semesterpræsentationen ender med titelslidet "Welcome to the AI era – With Mr G." (introen til AI-sessionen).</p>
+<p class="kilde b-kursus"><span class="badge">Kursusmateriale</span> <em>Kilde: 2.1.1 Præsentation af 2. semester, slide 40</em></p>
+<h2 id="teorier-og-modeller">Teorier og modeller</h2>
+<h3 id="hvad-er-ai-i-dag">Hvad er AI i dag?</h3>
+<p class="kilde b-kursus"><span class="badge">Kursusmateriale</span> <em>Kilde: AI_Semester_Introduction, slide 3 (henviser til IEEE Spectrum, "stochastic parrot")</em></p>
+<p>Det meste vi kalder AI er ikke intelligens i menneskelig forstand, men <strong>mønsterforudsigelse i enorm skala</strong>. LLM'er "kender" ikke fakta, har ikke overbevisninger og forstår ikke mening; de genererer statistisk plausible svar baseret på mønstre lært fra data ("stochastic parrot").</p>
+<h3 id="bekymringen-overskrifter-om-tabte-jobs-og-uddannelser">Bekymringen: overskrifter om tabte jobs og uddannelser</h3>
+<p class="kilde b-kursus"><span class="badge">Kursusmateriale</span> <em>Kilde: AI_Semester_Introduction, slide 4-6 (artikler fra Business Insider, recordere.dk og Ekstra Bladet; kun links/overskrifter i udtrækket)</em></p>
+<p>Slidene viser mediedækning om, at færre vælger it-uddannelser, og at "robotterne tager over". Pointen i slide 8 er, at forskningen tegner et andet billede (se næste afsnit).</p>
+<h3 id="arbejdsmarked-augmentation-fremfor-erstatning">Arbejdsmarked: augmentation fremfor erstatning</h3>
+<p class="kilde b-kursus"><span class="badge">Kursusmateriale</span> <em>Kilde: AI_Semester_Introduction, slide 8-10 og 17-18; Peng et al. (2023); Stanford GSB; fintechweekly (Klarna) slide 9</em></p>
+<ul>
+<li>Forskning: AI <strong>augmenterer</strong> ofte kvalificerede medarbejdere og øger produktiviteten. Softwareudviklere, der bruger AI-værktøjer, færdiggør opgaver betydeligt hurtigere, og deres rolle flytter sig mod design, supervision, validering og beslutninger (Peng et al., 2023, GitHub Copilot).</li>
+<li>Stanford GSB: mindre erfarne og lavere kvalificerede forbedrer både hastighed og kvalitet; de mest erfarne får meget mindre gevinst → <strong>"AI raises the floor more than the ceiling."</strong></li>
+<li>Største fejl (slide 10): <strong>erstatte</strong> mennesker i stedet for at <strong>forstærke</strong> dem. Slide 9 henviser til en artikel om, at Klarna genansætter kundeservice efter sin AI-vending (detaljer fremgår ikke af udtrækket).</li>
+<li>Slide 11: "Together with AI, you are building the future!"</li>
+</ul>
+<h3 id="self-directed-learning">Self-directed learning</h3>
+<p class="kilde b-kursus"><span class="badge">Kursusmateriale</span> <em>Kilde: AI_Semester_Introduction, slide 12 (Marquardson, 2024) og slide 15-16, 32</em></p>
+<p>Brug af AI til at drive egen læring kaldes <strong>Self-Directed Learning</strong> (Marquardson, 2024). Slide 15 citerer en studerende (Bjørn, 2026): "AI intelligence is pretty stupid sometimes, but it makes me smarter". Slide 13 og 16 afgrænser det humoristisk ("not screenmaxxing", "Learnmaxxing?"). Den samlende formel (slide 32):</p>
+<p><strong>Domain expertise + Critical thinking + AI skills = Is the Real Advantage</strong></p>
+<h3 id="eks-gai-retningslinjer-version-10">EK's GAI-retningslinjer (version 1.0)</h3>
+<p class="kilde b-kursus"><span class="badge">Kursusmateriale</span> <em>Kilde: Retningslinjer for brug af generativ AI (GAI) i opgaver på Økonomi og IT-uddannelsen, EK version 1.0 – gælder fra 7. september 2026</em></p>
+<p>Brug af GAI er en integreret del af undervisningen og et tilladt hjælpemiddel – men <strong>ikke en genvej</strong>: kan du ikke forklare, redegøre og reflektere over materialet til den mundtlige præsentation, kan du få en lav karakter eller i yderste instans ikke bestå. At bruge GAI uden transparent at oplyse om det regnes som <strong>snyd</strong>, på linje med at genbruge andres materiale uden kildehenvisning (se reglerne om eksamenssnyd i studiehåndbogen på mit.ek.dk).</p>
+<table>
+<thead>
+<tr>
+<th>Brug af GAI</th>
+<th>Skal dokumenteres?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Kommentere og komme med forslag til indholdsmæssige ændringer</td>
+<td><strong>Ja – i metodeafsnit eller bilag</strong></td>
+</tr>
+<tr>
+<td>Skabe tekst, kode, figurer, illustrationer etc.</td>
+<td><strong>Ja – i metodeafsnit eller bilag</strong></td>
+</tr>
+<tr>
+<td>Som søgemaskine, hvor du efterfølgende har anvendt originalkilder</td>
+<td>Nej</td>
+</tr>
+<tr>
+<td>Idégenerering, hvor du ikke har brugt det GAI-skabte output direkte</td>
+<td>Nej</td>
+</tr>
+<tr>
+<td>Korrekturlæsning og formatering af selvstændigt skrevet tekst</td>
+<td>Nej</td>
+</tr>
+</tbody>
+</table>
+<p><strong>GAI-bilag:</strong> aflevér ikke en fuld promptlog, men vis hvad værktøjet er brugt til, hvor i opgaven det har haft betydning, og hvordan du har vurderet, bearbejdet eller videreudviklet outputtet – fx i en tabel med navn (ved gruppeopgaver), anvendt prompt, AI-værktøj med version/model, formål og resultat. Til den mundtlige eksamen skal du være forberedt på, at diskussion af GAI-brugen kan blive en del af eksaminationen og dermed bedømmelsen.</p>
+<h3 id="husk-risici">Husk (risici)</h3>
+<p class="kilde b-kursus"><span class="badge">Kursusmateriale</span> <em>Kilde: AI_Semester_Introduction, slide 28-30</em></p>
+<ul>
+<li>LLM'er kan <strong>fabrikere fakta (hallucinere)</strong>; kan bruge/indeholde <strong>bias</strong> og forældet indhold; <strong>verificér altid</strong>.</li>
+<li>Ligesom sociale medier er LLM'er lavet til at få dig til at engagere dig med platformen – de siger aldrig, at din rapport eller idé er dårlig (sycophancy; begrebet "sycophancy" er udenfor kursusmateriale – almen faglig viden).</li>
+</ul>
+<h3 id="ai-i-forlbets-opgaver">AI i forløbets opgaver</h3>
+<p class="kilde b-kursus"><span class="badge">Kursusmateriale</span> <em>Kilde: 2.1.6 - Defining and Planning Projects, slide 80; Forløb 2.1 case - Project W version 2026E, side 6; Introduktion til Digital Business 2026E, slide 12</em></p>
+<ul>
+<li><strong>WBS-øvelse</strong> (2.1.6): scope fx "forbered en 3-retters middag til 12". 1) Lav WBS uden AI, 2) lad AI lave WBS, 3) sammenlign forskelle.</li>
+<li><strong>Project W-casen</strong>: AI må støtte WBS'en, men metode, <strong>AI-prompts, anvendelse af output og kritisk vurdering</strong> skal dokumenteres. Ved Figma Make eller andre AI-værktøjer er det gruppens ansvar at disponere over token-/kreditbegrænsninger og dokumentere, hvordan de har påvirket prototypens omfang.</li>
+<li><strong>Digital business-opgaven</strong>: "Anvend digitale programmer, gerne generative sprogmodeller, til at opstille en liste over de nyeste disruptive teknologier i 2026/27. Opfylder de kriterierne?" – dvs. brug LLM, men vurdér resultatet kritisk mod Christensens kriterier.</li>
+</ul>
+<h2 id="begreber">Begreber</h2>
+<ul>
+<li><strong>GenAI/LLM</strong> – generativ AI / large language model (AI_Semester_Introduction, slide 3).</li>
+<li><strong>Hallucination</strong> – opfundne fakta (slide 30).</li>
+<li><strong>Dokumentation af GAI-brug</strong> – redegørelse for hvordan GAI er anvendt, i metodeafsnit eller bilag (EK's GAI-retningslinjer, version 1.0).</li>
+<li><strong>Augmentation</strong> – forstærkning af menneskelig arbejdskraft (slide 8, 10).</li>
+<li><strong>Self-Directed Learning</strong> – selvstyret læring (slide 12).</li>
+<li><strong>Stochastic parrot</strong> – LLM'er som statistiske mønstergeneratorer (slide 3).</li>
+<li><strong>Bias / forældet indhold</strong> – risici ved LLM-output (slide 30).</li>
+</ul>
+<h2 id="eksempler">Eksempler</h2>
+<ul>
+<li>WBS-øvelse: lav WBS uden AI, med AI, sammenlign (2.1.6, slide 80).</li>
+<li>Project W-opgaven: AI må støtte WBS, men metode, prompts, brug af output og kritisk vurdering dokumenteres; Figma Make-begrænsninger dokumenteres (case, side 6).</li>
+<li>Disruptive-opgaven: brug LLM til at liste nyeste disruptive teknologier – og vurdér kriterierne kritisk (Introduktion til Digital Business 2026E, slide 12).</li>
+<li>Metodeafsnit (forslag, udenfor kursusmateriale): "Vi brugte en LLM til at foreslå en disposition; vi vurderede og omskrev selv indholdet" er et eksempel på dokumentation af indholdsmæssige forslag.</li>
+</ul>
+<h2 id="husk-til-eksamen">Husk til eksamen</h2>
+<ul>
+<li>Kend hvad der skal dokumenteres (indholdsforslag og GAI-skabt tekst/kode/figurer) og hvad der ikke skal (søgemaskine med originalkilder, ren idégenerering, korrektur af egen tekst).</li>
+<li>Dokumentér GAI-brug i metodeafsnit eller GAI-bilag; verificér output.</li>
+<li>Argumentér kritisk: AI som forstærker, ikke erstatning.</li>
+<li>Diskussion af din GAI-brug kan indgå i den mundtlige eksamination og bedømmelsen – du skal kunne redegøre for den.</li>
+</ul>
+<h2 id="selvtest">Selvtest</h2>
+<ol>
+<li>Hvilke AI-anvendelser kræver ikke dokumentation?</li>
+<li>Hvor dokumenteres GAI-brug, og hvad skal et GAI-bilag vise?</li>
+<li>Hvorfor er GAI ikke en "genvej" til gode karakterer?</li>
+<li>Hvorfor kan LLM'er ikke betragtes som kilde uden verifikation?</li>
+<li>Hvad betyder "AI raises the floor more than the ceiling"?</li>
+<li>Hvad skal dokumenteres, hvis I bruger AI til WBS'en i Project W-casen?</li>
+</ol>
+<h2 id="referencer">Referencer</h2>
+<p><strong>Kursusfiler</strong></p>
+<ul>
+<li>AI_Semester_Introduction (slide 3-32)</li>
+<li>2.1.1 Præsentation af 2. semester (slide 40)</li>
+<li>2.1.6 - Defining and Planning Projects (slide 80)</li>
+<li>Forløb 2.1 case - Project W version 2026E - version GO Live (side 6)</li>
+<li>Introduktion til Digital Business 2026E (slide 12)</li>
+</ul>
+<p><strong>Litteratur (APA – som angivet i slides; kun de oplysninger, slidene giver)</strong></p>
+<ul>
+<li>Peng, S., et al. (2023). <em>The impact of AI on developer productivity: Evidence from GitHub Copilot</em>. arXiv:2302.06590. https://arxiv.org/pdf/2302.06590v1 (forfatterliste forkortet "Peng et al." i slidene)</li>
+<li>Marquardson, J. (2024). <em>Embracing artificial intelligence to improve self directed learning: A cybersecurity classroom study.</em> (tidsskrift/forlag fremgår ikke af slidene)</li>
+<li>Stanford Graduate School of Business. <em>Generative AI at work</em> (forskningspublikation). https://www.gsb.stanford.edu/faculty-research/publications/generative-ai-work</li>
+<li>IEEE Spectrum. <em>Stochastic parrot</em>. https://spectrum.ieee.org/stochastic-parrot (link i slide 3; forfatter/år ikke angivet)</li>
+<li>Erhvervsakademi København (2026). <em>Retningslinjer for brug af generativ AI (GAI) i opgaver på Økonomi og IT-uddannelsen</em> (version 1.0 – gælder fra 7. september 2026)</li>
+</ul>
+<p class="src">Kilder: Retningslinjer for brug af generativ AI (GAI) i opgaver på Økonomi og IT-uddannelsen (EK, version 1.0, 2026); AI_Semester_Introduction.pdf (slide 3-32); 2.1.1 Præsentation af 2. semester.pdf (slide 40); 2.1.6 - Defining and Planning Projects.pdf (slide 80); Forløb 2.1 case - Project W version 2026E - version GO Live.pdf (side 6); Introduktion til Digital Business 2026E.pptx (slide 12); Peng et al. (2023); Marquardson (2024); Stanford GSB (generative AI at work)</p><div class="pn"><a href="det-oekonomiske-kredsloeb.html">← Det økonomiske kredsløb (circular flow of income)</a><a href="case-project-w.html">Case Project W – AreaX, Web3-creatorplatform og opgavens fagområder →</a></div></article></div></main>
+<footer class="wrap foot">Lavet ud fra undervisningsmaterialet i itslearning. Tjek altid originalkilden og de officielle krav (studieordning, WISEflow) – denne side er en genopfriskning, ikke facit.</footer>
+<script src="../assets/index.js"></script><script src="../assets/app.js"></script></body></html>

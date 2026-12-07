@@ -1,0 +1,100 @@
+<!doctype html><html lang="da"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Supply chain management – grundbegreber · 2. semester – Videnbase</title>
+<link rel="stylesheet" href="../assets/style.css"></head>
+<body data-root="../">
+<header class="top"><div class="wrap bar">
+<a class="brand" href="../index.html"><span class="logo">Ø/IT</span><span><b>2. semester – Videnbase</b><small>PBA i Økonomi og IT · Efterår 2026</small></span></a>
+<nav><a href="../index.html">Forside</a><a href="../emner.html">Alle emner</a><a href="../begreber.html">Begreber</a><a href="../vaerktoejer.html">Værktøjer</a><a href="../eksamen.html">Eksamen</a><a href="../litteratur.html">Litteratur</a><a href="../uddannelsen.html">Uddannelsen</a></nav>
+<div class="modnav"><a href="../forloeb-2-1/index.html">2.1</a><a href="../forloeb-2-2/index.html">2.2</a><a href="../forloeb-2-3/index.html">2.3</a><a href="../forloeb-2-4/index.html">2.4</a></div>
+<div class="searchbox"><input id="q" type="search" placeholder="Søg i teorier, modeller, begreber…" autocomplete="off"><div id="results" hidden></div></div>
+</div></header>
+<main class="wrap"><div class="topicpage"><aside class="side"><a class="back" href="index.html">← 2.2 Projektstyring og IT</a><a href="investering-kapitalvaerdi.html">Investeringskalkuler og kapitalværdimetoden (NPV)</a><a href="intern-rente-irr.html">Intern rente (IRR) og kritisk værdi</a><a href="payback.html">Payback-metoden (statisk og dynamisk tilbagebetalingstid)</a><a href="foelsomhedsanalyse-maalsoegning.html">Følsomhedsanalyse og målsøgning i Excel</a><a href="cost-benefit-analyse.html">Cost-Benefit-analyse (CBA) i 6 trin</a><a href="risikostyring.html">Risikostyring og kvalitetssikring i projekter</a><a href="data-privacy.html">Data privacy – Danezis &amp; Gürses&#x27; tre linser og Nadon et al. (2018)</a><a href="brugeroplevelser-imotions.html">Brugeroplevelser, eye tracking/iMotions og kundefeedback (VoC)</a><a href="konsulentpraesentation.html">Konsulentpræsentation – Pyramid Principle, struktur og argumentation</a><a href="supply-chain-grundbegreber.html" class=on>Supply chain management – grundbegreber</a><a href="upstream-downstream-purchasing.html">Upstream, downstream og purchasing</a><a href="customer-focus-cost-management.html">Customer focus og cost management</a><a href="lean-muda-returlogistik-esg.html">Lean, muda, returlogistik og Hines et al. (2004)</a><a href="html-webarkitektur.html">HTML og webarkitektur</a><a href="python-terminal-pip.html">Python, terminal, pip/PyPI og IPO-modellen</a><a href="flask-crud-mysql.html">Flask, templates, 3-tier, CRUD og MySQL</a><a href="satair-casen.html">Satair-casen – tilgang og relevante modeller</a></aside>
+<article class="doc"><span class="pill">2.2</span><h1>Supply chain management – grundbegreber</h1><p class="lead">Hvad en supply chain er, hvorfor SCM er vigtigt, og hvordan koordinering af produkt-, penge- og informationsflow skaber værdi – og hvorfor manglende koordinering giver bullwhip-effekt.</p>
+<p class="legend">Kildemærker: <span class="badge" style="background:#e6f4ea;color:#1e6b34">Kursusmateriale</span><span class="badge" style="background:#fff4d6;color:#8a5a00">Forslag</span><span class="badge" style="background:#e8edfb;color:#2a4a9a">Uden for kursusmateriale</span><span class="badge" style="background:#fde8e8;color:#9a2a2a">Kilde ikke fastslået</span></p>
+<div class="tags"><span class=tag>supply chain management</span><span class=tag>SCM</span><span class=tag>logistics</span><span class=tag>7 Rs</span><span class=tag>supply network</span><span class=tag>supply chain surplus</span><span class=tag>bullwhip effect</span><span class=tag>coordination</span><span class=tag>beer game</span><span class=tag>flows</span><span class=tag>Tetris</span><span class=tag>Dell</span></div><h2 id="kernen">Kernen</h2>
+<p class="kilde b-kursus"><span class="badge">Kursusmateriale</span> <em>Kilde: 2.2.7 - Introduction to Supply Chain Management.pdf, s. 12, 30-36, 50</em></p>
+<p><strong>SCM</strong> (definition fra The Ohio State University, s. 12): integrationen af centrale forretningsprocesser fra slutbruger gennem de oprindelige leverandører, som leverer produkter, services og information, der skaber værdi for kunder og andre interessenter.</p>
+<p>En supply chain er kæden af alle aktiviteter fra producent til kunde (s. 29). <strong>Alle</strong> led er direkte eller indirekte involveret i at opfylde en kundes ønske (s. 30): producenter, leverandører, transportører, lagre, detailhandel og kunder (s. 31), samt produktudvikling, marketing, drift, distribution, finans og kundeservice (s. 32). Kunden er en integreret del af kæden (s. 33). Det er i dag mere præcist at tale om et <strong>supply network / supply web</strong> (s. 35). Typiske led: kunder, detailhandlere, distributører, producenter, leverandører (s. 36) – men ikke alle led findes i alle kæder, fx ingen detailhandler eller distributør hos Dell (s. 38). <strong>Kunden er den eneste kilde til indtægt</strong> (s. 50).</p>
+<h2 id="teorier-og-modeller">Teorier og modeller</h2>
+<h3 id="tre-flow">Tre flow</h3>
+<p class="kilde b-ekstern"><span class="badge">Uden for kursusmateriale</span> <em>Kilde: 2.2.7 - Introduction to Supply Chain Management.pdf, s. 34, 48-49, 72; flowretningerne for penge er suppleret fra almen viden (Chopra &amp; Meindl 2013)</em></p>
+<p>Kæden omfatter bevægelse af produkter fra leverandør til producent til distributør, og information, penge og produkter <strong>i begge retninger</strong> (s. 34). Ølkæde-eksemplet (s. 47-49) viser produktflow fra råvarer mod kunden og penge-/informationsflow tilbage. Supply chains er dynamiske netværkssystemer, der kræver effektiv koordinering af information op og ned ad kæden (s. 49). Hvert led skaber et vitalt informationsflow, som kæden har brug for for at fungere (s. 62, 72).</p>
+<h3 id="supply-chain-surplus">Supply chain surplus</h3>
+<p class="kilde b-ekstern"><span class="badge">Uden for kursusmateriale</span> <em>Kilde: 2.2.7 - Introduction to Supply Chain Management.pdf, s. 43, 51-52; formlen "værdi minus omkostning" er udenfor kursusmateriale – almen faglig viden (Chopra &amp; Meindl 2013)</em></p>
+<p>Omkostninger opstår ved flow af information, produkter eller penge mellem leddene (s. 51). Effektiv SCM er styring af flowene mellem og inden for leddene for at <strong>maksimere den samlede supply chain surplus</strong> (s. 52); målet er at maksimere den samlede skabte værdi (s. 43). Surplus = kundens opfattede værdi minus omkostningerne i hele kæden (Chopra &amp; Meindl). Fokus er altså hele kæden – ikke enkeltvirksomhedens profit (undgå suboptimering).</p>
+<h3 id="hvorfor-scm-er-blevet-vigtigere">Hvorfor SCM er blevet vigtigere</h3>
+<p class="kilde b-kursus"><span class="badge">Kursusmateriale</span> <em>Kilde: 2.2.7 - Introduction to Supply Chain Management.pdf, s. 53-57</em></p>
+<ul>
+<li>Turbulente, dynamiske markeder hvor kundekrav ændrer sig hurtigt og uforudsigeligt (s. 54)</li>
+<li>Stærkt segmenterede markeder med forskellige krav (s. 55)</li>
+<li>Krav om mange varianter og tilpasning af produkter og services, fx Nike By You (s. 56)</li>
+<li>Global konkurrence, der tvinger virksomheder til at blive hurtigere, bedre og billigere (s. 57)</li>
+</ul>
+<p class="kilde b-ekstern"><span class="badge">Uden for kursusmateriale</span> <em>Kilde: udenfor kursusmateriale – almen faglig viden:</em> tesen "konkurrence sker mellem supply chains, ikke virksomheder" er en udbredt formulering, ikke fra slides.</p>
+<h3 id="logistik-og-de-7-rs">Logistik og de 7 Rs</h3>
+<p><em>Kilde: 2.2.7 - Introduction to Supply Chain Management.pdf, s. 60-62; Council of Logistics Management</em></p>
+<p>Definition (s. 60): den del af SCM, der planlægger, implementerer og styrer det effektive <strong>forward og reverse</strong> flow og lagring af varer, services og relateret information mellem oprindelsespunkt og forbrugspunkt for at opfylde kundens krav. <strong>7 Rs</strong> (s. 61): rigtigt produkt, til rigtig kunde, i rigtig mængde, i rigtig stand, på rigtigt sted, til rigtig tid og til rigtig pris. At logistik er en del af (ikke hele) SCM fremgår af definitionen.</p>
+<h3 id="mal-kontinuert-og-synkront-flow">Mål: kontinuert og synkront flow</h3>
+<p class="kilde b-kursus"><span class="badge">Kursusmateriale</span> <em>Kilde: 2.2.7 - Introduction to Supply Chain Management.pdf, s. 78-81</em></p>
+<p>Målet er <strong>kontinuert</strong> (ingen afbrydelser, ingen unødvendige lagerophobninger, s. 80) og <strong>synkront</strong> flow (som en ballet: dele og komponenter leveres til tiden, i rigtig rækkefølge, præcis hvor de skal bruges, s. 81). Gevinster (s. 81): øget fleksibilitet over for kundens ønsker, hurtigere og mere præcis levering, større loyalitet og salg, færre restordrer/udsolgt-situationer, lavere totalomkostninger, motiverede og fokuserede leverandører.</p>
+<h3 id="koordinering">Koordinering</h3>
+<p class="kilde b-kursus"><span class="badge">Kursusmateriale</span> <em>Kilde: 2.2.7 - Introduction to Supply Chain Management.pdf, s. 83-84</em></p>
+<p>Manglende koordinering kan påvirke (s. 83): produktionsomkostning, lageromkostning, genopfyldningsledetid, transportomkostning, afsendelses-/modtagelsesomkostning, produkttilgængelighed og profitabilitet. <strong>Supply chain coordination</strong> = alle led handler på en måde, der er afstemt og øger den samlede surplus; kræver at hvert led deler information og tager højde for sine handlingers effekt på de andre (s. 84). Manglende koordinering opstår når leddenes mål er i konflikt, eller information mellem led er forsinket eller forvrænget – og det skaber <strong>bullwhip-effekten</strong> (s. 84).</p>
+<h3 id="bullwhip-effect">Bullwhip effect</h3>
+<p class="kilde b-kursus"><span class="badge">Kursusmateriale</span> <em>Kilde: 2.2.7 - Introduction to Supply Chain Management.pdf, s. 85-91; Martin, Gonzalez &amp; Lebiere (2004) om Beer Game</em></p>
+<p>Definition (s. 87): et fænomen i distributionskanaler, hvor prognoser giver ineffektivitet; stigende udsving i lager som reaktion på ændringer i kundeefterspørgsel, jo længere opstrøms man kommer. Spørgsmål der stilles (s. 87): er det en kampagne, et pres på et produkt eller faktisk salg? Kontekst er vigtig.</p>
+<p>Mekanismen (s. 89): en lille ændring i kundeefterspørgsel forstørres opstrøms i form af kundeordrer. Detailhandleren kan tolke en tilfældig stigning som en væksttendens; grossisten kan slet ikke tolke ordrestigningen korrekt og ser blot et hop i ordrestørrelse, som tolkes som vækst. Slides slutter med "Structure creates behaviour" (s. 90) og en sammenligning af <em>actual orders</em> vs. <em>customer demand</em> (s. 91). Referencen Martin et al. (2004) handler om Beer Game.</p>
+<p class="kilde b-ekstern"><span class="badge">Uden for kursusmateriale</span> <em>Kilde: udenfor kursusmateriale – almen faglig viden:</em> typiske modtræk er informationsdeling, fælles prognoser, kortere ledetid og mindre batches; slides nævner dem ikke eksplicit.</p>
+<h3 id="tetris-analogi">Tetris-analogi</h3>
+<p><em>Kilde: 2.2.7 - Introduction to Supply Chain Management.pdf, s. 63-75</em></p>
+<p>Øvelse: man producerer linjer af Tetris-blokke; blokke ankommer i 7 former; man kender kun nuværende og næste blok; jo flere linjer, jo hurtigere går det (s. 66). Problemområder (s. 69): for mange eksotiske former, næsten umuligt at forecaste type og mængde, kunne automatiseres, straffende model (jo mere produktivt, jo hurtigere) bør være mere adaptiv. Pointen (s. 74): der er intet informationsflow i Tetris – i en rigtig supply chain er der. "Very important tool alert": brug supply chain som analyseværktøj ud fra et netværksperspektiv (s. 76).</p>
+<h2 id="begreber">Begreber</h2>
+<p class="kilde b-ekstern"><span class="badge">Uden for kursusmateriale</span> <em>Kilde: 2.2.7 - Introduction to Supply Chain Management.pdf, s. 35-36, 38, 78-81; lead time er udenfor kursusmateriale – almen faglig viden</em></p>
+<ul>
+<li><strong>Supply network / web</strong> – netværk af indbyrdes forbundne virksomheder (s. 35).</li>
+<li><strong>Upstream/downstream</strong> – mod leverandører / mod kunder (uddybes i emnesiden 11-upstream-downstream-purchasing).</li>
+<li><strong>Lead time</strong> – tid fra ordre til levering.</li>
+<li><strong>Synchronous / continuous flow</strong> – s. 80-81.</li>
+<li><strong>Supply chain surplus</strong> – s. 52.</li>
+</ul>
+<h2 id="eksempler">Eksempler</h2>
+<p class="kilde b-forslag"><span class="badge">Forslag</span> <em>Kilde: 2.2.7 - Introduction to Supply Chain Management.pdf, s. 17-33, 38-41, 47-48; Satair-eksemplet er forslag baseret på Forløb 2.2 case - Satair 2026E GOLIVE.pdf og 100 feedback points.pdf</em></p>
+<ul>
+<li><strong>StarCraft</strong> (s. 18-24): spilleren skal løbende overvåge/forecaste og optimere nøgleprocesser for at have ressourcer til at producere enheder – "strategi og effektivitet som i virkeligheden".</li>
+<li><strong>Dell</strong> (s. 38-41): ikke alle led er til stede (ingen detailhandler/distributør).</li>
+<li><strong>Øl</strong> (s. 47-49): simpelt eksempel på produkt- og pengeflow/informationsflow.</li>
+<li><strong>Satair</strong> (forslag): reservedele til flyindustrien – lange ledetider, AOG-ordrer (aircraft on ground), mange led og kundeudsagn i 100 feedback points kan pege på koordineringsproblemer.</li>
+</ul>
+<h2 id="husk-til-eksamen">Husk til eksamen</h2>
+<ul>
+<li>Brug flow-begreberne til at kortlægge en case.</li>
+<li>Peg på suboptimering og bullwhip som koordineringsproblemer.</li>
+<li>Kobl til Lean (spild), purchasing (Kraljic) og IT-systemer (informationsflow).</li>
+</ul>
+<h2 id="selvtest">Selvtest</h2>
+<ol>
+<li>Definér SCM og supply network. (s. 12, 35)</li>
+<li>Hvilke tre flow findes, og i hvilke retninger går de? (s. 34)</li>
+<li>Hvad er 7 Rs? (s. 61)</li>
+<li>Forklar bullwhip effect og hvordan en lille efterspørgselsændring forstørres. (s. 87-89)</li>
+<li>Hvorfor er kunden eneste indtægtskilde? (s. 50)</li>
+<li>Hvad betyder kontinuert og synkront flow? (s. 80-81)</li>
+<li>Hvad viser Tetris-øvelsen om informationsflow? (s. 74)</li>
+</ol>
+<h2 id="referencer">Referencer</h2>
+<p><strong>Kursusfiler</strong></p>
+<ul>
+<li>2.2.7 - Introduction to Supply Chain Management.pdf (Nadon, 2026)</li>
+<li>Forløb 2.2 case - Satair 2026E GOLIVE.pdf</li>
+<li>100 feedback points.pdf</li>
+</ul>
+<p><strong>Litteratur (fra slides, s. 92)</strong></p>
+<ul>
+<li>Dinitzen, B., Bohlbro, H., &amp; Bohlbro, D. (2013). <em>Value-Added Logistics in Supply Chain Management</em>. Aarhus: Academica.</li>
+<li>Martin, M. K., Gonzalez, C., &amp; Lebiere, C. (2004). Learning to make decisions in dynamic environments: ACT-R plays the Beer Game. <em>Proceedings of the 6th International Conference on Cognitive Modeling</em>. Pittsburgh, PA.</li>
+<li>Chopra, S., &amp; Meindl, P. (2013). <em>Supply Chain Management: Strategy, Planning, and Operation</em> (5th ed.). Boston: Pearson. (Slides skriver "Sunil, C., &amp; Meindl P.")</li>
+</ul>
+<p class="src">Kilder: 2.2.7 - Introduction to Supply Chain Management.pdf; Forløb 2.2 case - Satair 2026E GOLIVE.pdf; 100 feedback points.pdf; Dinitzen, Bohlbro &amp; Bohlbro (2013); Martin, Gonzalez &amp; Lebiere (2004); Chopra &amp; Meindl (2013)</p><div class="pn"><a href="konsulentpraesentation.html">← Konsulentpræsentation – Pyramid Principle, struktur og argumentation</a><a href="upstream-downstream-purchasing.html">Upstream, downstream og purchasing →</a></div></article></div></main>
+<footer class="wrap foot">Lavet ud fra undervisningsmaterialet i itslearning. Tjek altid originalkilden og de officielle krav (studieordning, WISEflow) – denne side er en genopfriskning, ikke facit.</footer>
+<script src="../assets/index.js"></script><script src="../assets/app.js"></script></body></html>

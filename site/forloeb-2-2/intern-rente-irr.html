@@ -1,0 +1,114 @@
+<!doctype html><html lang="da"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Intern rente (IRR) og kritisk værdi · 2. semester – Videnbase</title>
+<link rel="stylesheet" href="../assets/style.css"></head>
+<body data-root="../">
+<header class="top"><div class="wrap bar">
+<a class="brand" href="../index.html"><span class="logo">Ø/IT</span><span><b>2. semester – Videnbase</b><small>PBA i Økonomi og IT · Efterår 2026</small></span></a>
+<nav><a href="../index.html">Forside</a><a href="../emner.html">Alle emner</a><a href="../begreber.html">Begreber</a><a href="../vaerktoejer.html">Værktøjer</a><a href="../eksamen.html">Eksamen</a><a href="../litteratur.html">Litteratur</a><a href="../uddannelsen.html">Uddannelsen</a></nav>
+<div class="modnav"><a href="../forloeb-2-1/index.html">2.1</a><a href="../forloeb-2-2/index.html">2.2</a><a href="../forloeb-2-3/index.html">2.3</a><a href="../forloeb-2-4/index.html">2.4</a></div>
+<div class="searchbox"><input id="q" type="search" placeholder="Søg i teorier, modeller, begreber…" autocomplete="off"><div id="results" hidden></div></div>
+</div></header>
+<main class="wrap"><div class="topicpage"><aside class="side"><a class="back" href="index.html">← 2.2 Projektstyring og IT</a><a href="investering-kapitalvaerdi.html">Investeringskalkuler og kapitalværdimetoden (NPV)</a><a href="intern-rente-irr.html" class=on>Intern rente (IRR) og kritisk værdi</a><a href="payback.html">Payback-metoden (statisk og dynamisk tilbagebetalingstid)</a><a href="foelsomhedsanalyse-maalsoegning.html">Følsomhedsanalyse og målsøgning i Excel</a><a href="cost-benefit-analyse.html">Cost-Benefit-analyse (CBA) i 6 trin</a><a href="risikostyring.html">Risikostyring og kvalitetssikring i projekter</a><a href="data-privacy.html">Data privacy – Danezis &amp; Gürses&#x27; tre linser og Nadon et al. (2018)</a><a href="brugeroplevelser-imotions.html">Brugeroplevelser, eye tracking/iMotions og kundefeedback (VoC)</a><a href="konsulentpraesentation.html">Konsulentpræsentation – Pyramid Principle, struktur og argumentation</a><a href="supply-chain-grundbegreber.html">Supply chain management – grundbegreber</a><a href="upstream-downstream-purchasing.html">Upstream, downstream og purchasing</a><a href="customer-focus-cost-management.html">Customer focus og cost management</a><a href="lean-muda-returlogistik-esg.html">Lean, muda, returlogistik og Hines et al. (2004)</a><a href="html-webarkitektur.html">HTML og webarkitektur</a><a href="python-terminal-pip.html">Python, terminal, pip/PyPI og IPO-modellen</a><a href="flask-crud-mysql.html">Flask, templates, 3-tier, CRUD og MySQL</a><a href="satair-casen.html">Satair-casen – tilgang og relevante modeller</a></aside>
+<article class="doc"><span class="pill">2.2</span><h1>Intern rente (IRR) og kritisk værdi</h1><p class="lead">Den interne rentefod er den rente, hvor kapitalværdien er nul; den bruges til at vurdere og rangere investeringer og til at finde &quot;kritiske værdier&quot; for forudsætninger. Vigtig supplerende kalkule til NPV.</p>
+<p class="legend">Kildemærker: <span class="badge" style="background:#e6f4ea;color:#1e6b34">Kursusmateriale</span><span class="badge" style="background:#fff4d6;color:#8a5a00">Forslag</span><span class="badge" style="background:#e8edfb;color:#2a4a9a">Uden for kursusmateriale</span><span class="badge" style="background:#fde8e8;color:#9a2a2a">Kilde ikke fastslået</span></p>
+<div class="tags"><span class=tag>IRR</span><span class=tag>internal rate of return</span><span class=tag>intern rentefod</span><span class=tag>lineær interpolation</span><span class=tag>kritisk værdi</span><span class=tag>RENTE</span><span class=tag>IA</span><span class=tag>målsøgning</span><span class=tag>goal seek</span><span class=tag>investeringskalkyle</span></div><h2 id="kernen">Kernen</h2>
+<p><strong>Intern rentefod (IRR)</strong> er den rentesats, hvor nutidsværdien af alle pengestrømme (positive og negative) er lig med nul, dvs. kapitalværdi = 0. Er IRR ≥ kalkulationsrenten, er investeringen rentabel. IRR kan bruges til at rangere flere projekter på ensartet grundlag; er investeringssummerne ens, vælges typisk projektet med højeste IRR (slides' forbehold).</p>
+<h2 id="teorier-og-modeller">Teorier og modeller</h2>
+<h3 id="definition">Definition</h3>
+<p class="kilde b-uvis"><span class="badge">Kilde ikke fastslået</span> <em>Kilde: Forløb 2.2 - Intro til investering - Kapitalmetode - Intern rentefodsmetode Dag 1 Student 2.pptx; Opg 9.24 intern rente og kritiske værdi løsning Student.xlsx (slide-/arknummer ikke angivet – kilden er læst som helhed)</em></p>
+<p>Find r så: −I₀ + Σ NBSₜ/(1+r)ᵗ = 0.
+Ikke løsbar ved en lukket formel for flere perioder – man bruger iteration (Excel) eller <strong>lineær interpolation</strong>.</p>
+<h3 id="excel">Excel</h3>
+<p class="kilde b-uvis"><span class="badge">Kilde ikke fastslået</span> <em>Kilde: Forløb 2.2 - Intro til investering - Kapitalmetode - Intern rentefodsmetode Dag 1 Student 2.pptx; Opg 9.24 intern rente og kritiske værdi løsning Student.xlsx (slide-/arknummer ikke angivet – kilden er læst som helhed)</em></p>
+<ul>
+<li>Funktionen <strong>IA</strong> (engelsk IRR): marker alle celler med nettobetalingsstrømmen (år 0 til n).</li>
+<li>Ved en fast ydelse: <code>=RENTE(Nper; PMT; PV; FV; Type)</code> (engelsk RATE). Multiplicér med 100 for procent.</li>
+</ul>
+<h3 id="manuel-beregning-liner-interpolation">Manuel beregning – lineær interpolation</h3>
+<p class="kilde b-uvis"><span class="badge">Kilde ikke fastslået</span> <em>Kilde: Forløb 2.2 - Intro til investering - Kapitalmetode - Intern rentefodsmetode Dag 1 Student 2.pptx; Opg 9.24 intern rente og kritiske værdi løsning Student.xlsx (slide-/arknummer ikke angivet – kilden er læst som helhed)</em></p>
+<ol>
+<li>Beregn kapitalværdi ved to renter, hvor den ene giver positiv og den anden negativ kapitalværdi.</li>
+<li>Interpolér: IRR ≈ r₁ + KV₁ / (KV₁ − KV₂) · (r₂ − r₁).</li>
+</ol>
+<p>Slides' eksempel (bogen): KV(13 %) = 35,77 og KV(15 %) = −25,03:
+IRR ≈ 13 % + 35,77/(35,77 + 25,03) · 2 % = 13 % + 1,18 % ≈ <strong>14,18 %</strong>. (Slidens tekst viser "4,17 %" – tydeligt en slåfejl.) Interpolationen rammer tæt på Excels iterationsresultat.</p>
+<h3 id="kritisk-vrdi">Kritisk værdi</h3>
+<p class="kilde b-uvis"><span class="badge">Kilde ikke fastslået</span> <em>Kilde: Forløb 2.2 - Intro til investering - Kapitalmetode - Intern rentefodsmetode Dag 1 Student 2.pptx; Opg 9.24 intern rente og kritiske værdi løsning Student.xlsx (slide-/arknummer ikke angivet – kilden er læst som helhed)</em></p>
+<p>En <strong>kritisk værdi</strong> er den værdi af en forudsætning (rente, ydelse, investeringssum, antal år), hvor kapitalværdien lige præcis er nul. Findes med <strong>målsøgning</strong> i Excel eller ved at vende formlen (se følsomhedsanalyse).</p>
+<h3 id="styrker-og-begrnsninger">Styrker og begrænsninger</h3>
+<p class="kilde b-uvis"><span class="badge">Kilde ikke fastslået</span> <em>Kilde: Forløb 2.2 - Intro til investering - Kapitalmetode - Intern rentefodsmetode Dag 1 Student 2.pptx; Opg 9.24 intern rente og kritiske værdi løsning Student.xlsx (slide-/arknummer ikke angivet – kilden er læst som helhed)</em></p>
+<ul>
+<li>Giver et procenttal, der er let at sammenligne med kalkulationsrenten; kræver ikke at renten er fastlagt på forhånd.
+− Kan ikke alene sige noget om projektets størrelse (kroner); ens investeringssum forudsættes ved rangering; flere fortegnsskift kan give flere løsninger (generel viden).</li>
+</ul>
+<h2 id="begreber">Begreber</h2>
+<ul>
+<li><strong>IRR / intern rente</strong> – rente hvor NPV = 0.</li>
+<li><strong>Kritisk værdi</strong> – forudsætningsværdi hvor investeringen er på vippen.</li>
+<li><strong>Iteration</strong> – prøve sig frem med gradvis forbedring (Excel).</li>
+<li><strong>PMT/ydelse, PV, Nper, FV, Type</strong> – Excels annuitetsfunktioner; Type 0 = betaling ved periodens slutning.</li>
+</ul>
+<h2 id="eksempler">Eksempler</h2>
+<p><strong>Opg. 9.6 (løsningsark)</strong>: investering −1.000.000; indtjeningsbidrag 125.000; 300.000; 375.000; 500.000; 265.000 → netto samme; <strong>intern rente = 14,99 %</strong> (≈ 15 %). Indtjeningsbidrag = DB i alt − markedsføring − vedligeholdelse (fx år 1: 375.000 − 200.000 − 50.000 = 125.000; DB pr. stk. = 75 − 70 = 5).</p>
+<p><strong>Gruppeopgave 2 / eksempel (egen kontrol)</strong>: strømmen fra gruppeopgave 1 giver IRR ≈ 7,4 % – lidt over 7 %, så kapitalværdien er svagt positiv (+159.608 kr.).</p>
+<p><strong>Opg. 9.24</strong> (investering 600.000, 6 år, årlig ydelse 170.000, <code>RENTE(6;170000;-600000;0;0)</code>):</p>
+<table>
+<thead>
+<tr>
+<th>Spørgsmål</th>
+<th>Resultat</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Intern rente ved ydelse 170.000</td>
+<td><strong>17,65 %</strong></td>
+</tr>
+<tr>
+<td>Ydelse 169.000</td>
+<td>17,42 %</td>
+</tr>
+<tr>
+<td>Kritisk ydelse ved 15 % kalkulationsrente (målsøgning)</td>
+<td>ca. <strong>158.542 kr.</strong> pr. år</td>
+</tr>
+<tr>
+<td>Kritisk investering (PV) ved ydelse 170.000 og 15 %</td>
+<td>ca. <strong>643.362 kr.</strong></td>
+</tr>
+<tr>
+<td>Kritisk antal år ved 15 % (Nper)</td>
+<td>ca. <strong>5,39 år</strong></td>
+</tr>
+<tr>
+<td>Kritisk værdi nås, når kapitalværdien er nul, dvs. renten = 15 %.</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h2 id="husk-til-eksamen">Husk til eksamen</h2>
+<ul>
+<li>Sammenlign altid IRR med kalkulationsrenten, ikke med nul.</li>
+<li>Brug IRR sammen med NPV; ved ranking af projekter af forskellig størrelse er NPV mest informativ (generel viden).</li>
+<li>Forklar hvad kritisk værdi betyder for risiko: jo tættere på kritisk værdi, des mere sårbar er investeringen.</li>
+<li>Kobl til følsomhedsanalyse og målsøgning.</li>
+</ul>
+<h2 id="selvtest">Selvtest</h2>
+<ol>
+<li>Definér intern rente og angiv beslutningsreglen.</li>
+<li>Hvordan finder du IRR manuelt med lineær interpolation?</li>
+<li>Hvilken Excel-funktion bruges ved ujævne betalinger, og hvilken ved fast ydelse?</li>
+<li>Hvad er en kritisk værdi, og hvordan findes den?</li>
+<li>Beregn IRR-interpolation: KV(10 %) = 20, KV(12 %) = −10.</li>
+</ol>
+<h2 id="referencer">Referencer</h2>
+<ul>
+<li>Forløb 2.2 - Intro til investering - Kapitalmetode - Intern rentefodsmetode Dag 1 Student 2.pptx</li>
+<li>Opg 9.24 intern rente og kritiske værdi løsning Student.xlsx</li>
+<li>opgaver med løsning.xlsx</li>
+<li>Bang et al. (2019), kap. 9</li>
+</ul>
+<p class="src">Kilder: Forløb 2.2 - Intro til investering (Dag 1, pptx, slides om intern rente); Opg 9.24 intern rente og kritiske værdi (opgave + løsning, xlsx); opgaver med løsning.xlsx (9.6); Bang et al. (2019) kap. 9</p><div class="pn"><a href="investering-kapitalvaerdi.html">← Investeringskalkuler og kapitalværdimetoden (NPV)</a><a href="payback.html">Payback-metoden (statisk og dynamisk tilbagebetalingstid) →</a></div></article></div></main>
+<footer class="wrap foot">Lavet ud fra undervisningsmaterialet i itslearning. Tjek altid originalkilden og de officielle krav (studieordning, WISEflow) – denne side er en genopfriskning, ikke facit.</footer>
+<script src="../assets/index.js"></script><script src="../assets/app.js"></script></body></html>

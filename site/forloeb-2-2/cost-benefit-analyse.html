@@ -1,0 +1,109 @@
+<!doctype html><html lang="da"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cost-Benefit-analyse (CBA) i 6 trin · 2. semester – Videnbase</title>
+<link rel="stylesheet" href="../assets/style.css"></head>
+<body data-root="../">
+<header class="top"><div class="wrap bar">
+<a class="brand" href="../index.html"><span class="logo">Ø/IT</span><span><b>2. semester – Videnbase</b><small>PBA i Økonomi og IT · Efterår 2026</small></span></a>
+<nav><a href="../index.html">Forside</a><a href="../emner.html">Alle emner</a><a href="../begreber.html">Begreber</a><a href="../vaerktoejer.html">Værktøjer</a><a href="../eksamen.html">Eksamen</a><a href="../litteratur.html">Litteratur</a><a href="../uddannelsen.html">Uddannelsen</a></nav>
+<div class="modnav"><a href="../forloeb-2-1/index.html">2.1</a><a href="../forloeb-2-2/index.html">2.2</a><a href="../forloeb-2-3/index.html">2.3</a><a href="../forloeb-2-4/index.html">2.4</a></div>
+<div class="searchbox"><input id="q" type="search" placeholder="Søg i teorier, modeller, begreber…" autocomplete="off"><div id="results" hidden></div></div>
+</div></header>
+<main class="wrap"><div class="topicpage"><aside class="side"><a class="back" href="index.html">← 2.2 Projektstyring og IT</a><a href="investering-kapitalvaerdi.html">Investeringskalkuler og kapitalværdimetoden (NPV)</a><a href="intern-rente-irr.html">Intern rente (IRR) og kritisk værdi</a><a href="payback.html">Payback-metoden (statisk og dynamisk tilbagebetalingstid)</a><a href="foelsomhedsanalyse-maalsoegning.html">Følsomhedsanalyse og målsøgning i Excel</a><a href="cost-benefit-analyse.html" class=on>Cost-Benefit-analyse (CBA) i 6 trin</a><a href="risikostyring.html">Risikostyring og kvalitetssikring i projekter</a><a href="data-privacy.html">Data privacy – Danezis &amp; Gürses&#x27; tre linser og Nadon et al. (2018)</a><a href="brugeroplevelser-imotions.html">Brugeroplevelser, eye tracking/iMotions og kundefeedback (VoC)</a><a href="konsulentpraesentation.html">Konsulentpræsentation – Pyramid Principle, struktur og argumentation</a><a href="supply-chain-grundbegreber.html">Supply chain management – grundbegreber</a><a href="upstream-downstream-purchasing.html">Upstream, downstream og purchasing</a><a href="customer-focus-cost-management.html">Customer focus og cost management</a><a href="lean-muda-returlogistik-esg.html">Lean, muda, returlogistik og Hines et al. (2004)</a><a href="html-webarkitektur.html">HTML og webarkitektur</a><a href="python-terminal-pip.html">Python, terminal, pip/PyPI og IPO-modellen</a><a href="flask-crud-mysql.html">Flask, templates, 3-tier, CRUD og MySQL</a><a href="satair-casen.html">Satair-casen – tilgang og relevante modeller</a></aside>
+<article class="doc"><span class="pill">2.2</span><h1>Cost-Benefit-analyse (CBA) i 6 trin</h1><p class="lead">CBA sammenligner et projekts omkostninger og fordele i penge over tid for at understøtte en evidensbaseret beslutning. Forløbet bruger Lucidcharts seks-trinsmodel og kobler den til NPV, ROI, benefit-cost ratio og payback.</p>
+<p class="legend">Kildemærker: <span class="badge" style="background:#e6f4ea;color:#1e6b34">Kursusmateriale</span><span class="badge" style="background:#fff4d6;color:#8a5a00">Forslag</span><span class="badge" style="background:#e8edfb;color:#2a4a9a">Uden for kursusmateriale</span><span class="badge" style="background:#fde8e8;color:#9a2a2a">Kilde ikke fastslået</span></p>
+<div class="tags"><span class=tag>cost-benefit analysis</span><span class=tag>CBA</span><span class=tag>Lucidchart</span><span class=tag>six-step model</span><span class=tag>benefit cost ratio</span><span class=tag>ROI</span><span class=tag>NPV</span><span class=tag>SMART goals</span><span class=tag>CLEAR goals</span><span class=tag>status quo</span><span class=tag>immaterielle fordele</span><span class=tag>business case</span></div><h2 id="kernen">Kernen</h2>
+<p>Cost-benefit-analyse er en proces, hvor man identificerer en beslutnings fordele og omkostninger og trækker omkostningerne fra fordelene for at vurdere gennemførlighed og hensigtsmæssighed (Smartsheet/Weller, 2016). Den giver et "agnostisk", evidensbaseret billede uden bias, og bruges til investeringsvurdering, igangsætning af projekter, sammenligning af alternativer, forandringsinitiativer, ansættelser og måling af sociale fordele/eksternaliteter. Oprindelse: Jules Dupuit (1848, bropriser), udviklet af Alfred Marshall (1890).</p>
+<h2 id="teorier-og-modeller">Teorier og modeller</h2>
+<h3 id="lucidcharts-seks-trin-kursets-model">Lucidcharts seks trin (kursets model)</h3>
+<p class="kilde b-uvis"><span class="badge">Kilde ikke fastslået</span> <em>Kilde: Cost-Benefit Analyse.pptx; jysk Cost-benefit analyse - opgave 1 - STUDENT v.2.docx (slide-/arknummer ikke angivet – kilden er læst som helhed)</em></p>
+<table>
+<thead>
+<tr>
+<th>Trin</th>
+<th>Indhold</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. Status quo</td>
+<td>Forstå omkostningen ved at <strong>ikke</strong> gøre noget (fx ineffektiv lagerstyring: tabt omsætning, øgede driftsomkostninger, strategisk risiko) – estimér realistisk pr. område</td>
+</tr>
+<tr>
+<td>2. Identificér omkostninger</td>
+<td>Opstart, materielle, immaterielle, uventede, løbende/fremtidige, potentielle risici. Direkte (interne ressourcer, konsulenter, software/hardware, projektstyring, uddannelse, kommunikation/forandringsledelse) og indirekte (nedsat produktivitet under implementering). Brug mindmap</td>
+</tr>
+<tr>
+<td>3. Identificér fordele</td>
+<td>Definér "benefit" (omsætning, effektivitet, markedsandel); yderligere fordele; hvor langt frem – jo længere horisont, jo mere usikkerhed</td>
+</tr>
+<tr>
+<td>4. Monetær værdi</td>
+<td>Samme valuta for alt; medregn menneskelige omkostninger (personer, nyansættelser, udstyr, træningstid). Fordele sværest (skøn med solidt empirisk grundlag: primære/sekundære data + forretningsanalyser). <strong>Uhåndgribelige</strong> (goodwill, brand, arbejdsmoral) estimeres med troværdige antagelser; kun hvis umuligt beskrives de kvalitativt</td>
+</tr>
+<tr>
+<td>5. Tidslinje</td>
+<td>Hvornår opstår omkostninger/fordele; omsætning = afsætning · pris; variable og faste omkostninger periodiseres → nettoindbetalinger</td>
+</tr>
+<tr>
+<td>6. Sammenhold</td>
+<td>Vurdér om fordele opvejer omkostninger – tag højde for inflation, tabt alternativt afkast, payback</td>
+</tr>
+</tbody>
+</table>
+<h3 id="beslutningskriterier-i-trin-6">Beslutningskriterier i trin 6</h3>
+<p class="kilde b-uvis"><span class="badge">Kilde ikke fastslået</span> <em>Kilde: Cost-Benefit Analyse.pptx; jysk Cost-benefit analyse - opgave 1 - STUDENT v.2.docx (slide-/arknummer ikke angivet – kilden er læst som helhed)</em></p>
+<ul>
+<li><strong>NPV</strong> (nutidsværdi): vælg højest positive.</li>
+<li><strong>ROI</strong> = NPV / investeringssum (slides' definition).</li>
+<li><strong>Benefit Cost Ratio</strong> = fordele / omkostninger (150.000/100.000 = 1,5; &gt; 1 fordelagtigt; kræver ikke kalkulationsrente).</li>
+<li><strong>Payback</strong>: hurtigste tilbagebetaling.
+Alle (undtagen BCR) kræver investeringssum, levetid, nettostrømme og kalkulationsrente (inflation + evt. risikopræmie + lånerentetillæg).
+NPV-formel: NPV = Σ Cₙ/(1+i)ⁿ − initial investering (C = indtægter − omkostninger i år n).</li>
+</ul>
+<h3 id="mal-smart-og-clear">Mål: SMART og CLEAR</h3>
+<p class="kilde b-uvis"><span class="badge">Kilde ikke fastslået</span> <em>Kilde: Cost-Benefit Analyse.pptx; jysk Cost-benefit analyse - opgave 1 - STUDENT v.2.docx (slide-/arknummer ikke angivet – kilden er læst som helhed)</em></p>
+<p>Før CBA: "Hvad vil vi opnå?" <strong>SMART</strong> (specific, measurable, achievable/attainable, relevant, time-bound). <strong>CLEAR</strong> (Adam Kreek): Collaborative, Limited, Emotional, Appreciable, Refinable.</p>
+<h3 id="styrker-og-begrnsninger">Styrker og begrænsninger</h3>
+<p class="kilde b-uvis"><span class="badge">Kilde ikke fastslået</span> <em>Kilde: Cost-Benefit Analyse.pptx; jysk Cost-benefit analyse - opgave 1 - STUDENT v.2.docx (slide-/arknummer ikke angivet – kilden er læst som helhed)</em></p>
+<ul>
+<li>Struktureret, sammenligneligt, understøtter dokumentation af anbefaling.
+− Afhænger af skøn; immaterielle effekter svære at værdisætte; risiko skal håndteres via følsomhedsanalyse.</li>
+</ul>
+<h2 id="begreber">Begreber</h2>
+<ul>
+<li><strong>Status quo-omkostning</strong> – pris for ikke at handle.</li>
+<li><strong>Eksternaliteter / immaterielle fordele</strong> – effekter uden markedspris.</li>
+<li><strong>Benefit Cost Ratio, ROI, NPV, payback</strong> – sammenligningsmål.</li>
+<li><strong>CAPEX/OPEX</strong> – engangs- vs. driftsudgifter.</li>
+<li><strong>Gustimates</strong> – grove, men begrundede skøn (slides' ord).</li>
+</ul>
+<h2 id="eksempler">Eksempler</h2>
+<p><strong>Jysk Møbelproduktion A/S (12 %, 5 år):</strong> CAPEX 1.950.000 (maskine + træning) + 50.000 (afmontering) + 500.000 (installation + lager) = 2.500.000. Indbetalinger 950; 950; 1.000; 1.200; 800 (tkr.). OPEX 250.000/år (licenser 75.000 + hardware-support 175.000). Scrap 200.000 år 5. Netto: 700; 700; 750; 950; 750 (tkr.). Kapitalværdi (egen beregning) ≈ <strong>+246.000 kr.</strong> → rentabel; dynamisk payback ca. 5 år og 5 mdr. Opgaven: udregn nettoindbetalinger, kapitalværdi, tilbagebetalingskurve og eksakt dato (trin 1, 2 og 6).</p>
+<p><strong>Satair (bilag A):</strong> besparelse = 1.000 tickets/dag · 5 % · 365 · 45 min tidsbesparelse (omregnes til timer og timeløn); omkostninger = FTE-indsats (CRS, backend-, frontend-, Adobe-, Freshdesk-udviklere, test, projektledelse, QA) – lønniveauer skal gruppen selv antage og begrunde. Sammenlign Hotjar vs. egen formular.</p>
+<h2 id="husk-til-eksamen">Husk til eksamen</h2>
+<ul>
+<li>Følg og navngiv de 6 trin eksplicit; vis fulde beregninger i bilag, resultater i hoveddelen.</li>
+<li>Begrund kalkulationsrente, antagelser og kilder; skeln CAPEX/OPEX.</li>
+<li>Medtag immaterielle fordele kvalitativt og følsomhedsanalyse.</li>
+<li>Kobl til risikostyring og iMotions/feedback-data som empirisk grundlag for benefits.</li>
+</ul>
+<h2 id="selvtest">Selvtest</h2>
+<ol>
+<li>Nævn de seks trin i Lucidcharts CBA-model.</li>
+<li>Hvorfor starter man med status quo?</li>
+<li>Hvordan beregnes Benefit Cost Ratio, og hvad betyder 1,5?</li>
+<li>Forskellen på direkte og indirekte omkostninger i IT-projekter?</li>
+<li>Hvad står CLEAR for?</li>
+<li>Hvilke fire ting kræver NPV, ROI og payback?</li>
+</ol>
+<h2 id="referencer">Referencer</h2>
+<ul>
+<li>Cost-Benefit Analyse.pptx</li>
+<li>jysk Cost-benefit analyse - opgave 1 - STUDENT v.2.docx</li>
+<li>Løsning Fix af Cost-benefit analyse - student.xlsx</li>
+<li>Forløb 2.2 case - Satair 2026E GOLIVE.pdf</li>
+</ul>
+<p class="src">Kilder: Cost-Benefit Analyse (pptx, to versioner); jysk Cost-benefit analyse - opgave 1 (docx); Løsning Fix af Cost-benefit analyse (xlsx); Satair case (opgavebeskrivelse + bilag A); Lucidchart.com og Smartsheet (Weller, 2016) som refereret i slides</p><div class="pn"><a href="foelsomhedsanalyse-maalsoegning.html">← Følsomhedsanalyse og målsøgning i Excel</a><a href="risikostyring.html">Risikostyring og kvalitetssikring i projekter →</a></div></article></div></main>
+<footer class="wrap foot">Lavet ud fra undervisningsmaterialet i itslearning. Tjek altid originalkilden og de officielle krav (studieordning, WISEflow) – denne side er en genopfriskning, ikke facit.</footer>
+<script src="../assets/index.js"></script><script src="../assets/app.js"></script></body></html>

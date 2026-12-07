@@ -1,0 +1,110 @@
+<!doctype html><html lang="da"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>UX, UI, komponentbaseret design og Figma-prototyper · 2. semester – Videnbase</title>
+<link rel="stylesheet" href="../assets/style.css"></head>
+<body data-root="../">
+<header class="top"><div class="wrap bar">
+<a class="brand" href="../index.html"><span class="logo">Ø/IT</span><span><b>2. semester – Videnbase</b><small>PBA i Økonomi og IT · Efterår 2026</small></span></a>
+<nav><a href="../index.html">Forside</a><a href="../emner.html">Alle emner</a><a href="../begreber.html">Begreber</a><a href="../vaerktoejer.html">Værktøjer</a><a href="../eksamen.html">Eksamen</a><a href="../litteratur.html">Litteratur</a><a href="../uddannelsen.html">Uddannelsen</a></nav>
+<div class="modnav"><a href="../forloeb-2-1/index.html">2.1</a><a href="../forloeb-2-2/index.html">2.2</a><a href="../forloeb-2-3/index.html">2.3</a><a href="../forloeb-2-4/index.html">2.4</a></div>
+<div class="searchbox"><input id="q" type="search" placeholder="Søg i teorier, modeller, begreber…" autocomplete="off"><div id="results" hidden></div></div>
+</div></header>
+<main class="wrap"><div class="topicpage"><aside class="side"><a class="back" href="index.html">← 2.1 Samfundsøkonomiske aspekter og digitale trends</a><a href="data-og-abstraktion.html">Data, struktur og abstraktion</a><a href="forretningsobjekter-entiteter-relationer.html">Forretningsobjekter, klasser, entiteter og relationer (ER)</a><a href="datamodellering-mysql-sql.html">Fra datamodel til database – MySQL, SQL og JOINs</a><a href="trelagsarkitektur.html">Trelagsarkitektur (webarkitektur)</a><a href="ux-ui-og-figma-prototyper.html" class=on>UX, UI, komponentbaseret design og Figma-prototyper</a><a href="projektstyring-grundbegreber.html">Projektstyring – grundbegreber, livscyklus, charter og projektvalg</a><a href="planlaegning-scope-wbs-gantt.html">Planlægning – scope, WBS, milestones, Gantt og trekantsmodellen</a><a href="digital-business-og-ecommerce.html">Digital business og e-commerce (Chaffey)</a><a href="disruptive-innovation.html">Disruptive innovation (Christensen)</a><a href="creator-economy.html">Creator economy (creator-økonomien)</a><a href="web3-blockchain-smart-contracts-nft.html">Web3, blockchain, smart contracts, DAO, NFT og digitale aktiver</a><a href="gamification-og-tokenomics.html">Gamification og tokenomics</a><a href="det-oekonomiske-kredsloeb.html">Det økonomiske kredsløb (circular flow of income)</a><a href="ai-brug-og-regler.html">AI-brug, regler (EK&#x27;s GAI-retningslinjer) og kritisk tilgang</a><a href="case-project-w.html">Case Project W – AreaX, Web3-creatorplatform og opgavens fagområder</a></aside>
+<article class="doc"><span class="pill">2.1</span><h1>UX, UI, komponentbaseret design og Figma-prototyper</h1><p class="lead">Hvordan data og forretningsobjekter bliver til brugeroplevelser: forskellen på UX og UI, komponentbaseret design og klikbare prototyper i Figma. Vigtigt for at kunne visualisere og diskutere løsninger før de udvikles.</p>
+<p class="legend">Kildemærker: <span class="badge" style="background:#e6f4ea;color:#1e6b34">Kursusmateriale</span><span class="badge" style="background:#fff4d6;color:#8a5a00">Forslag</span><span class="badge" style="background:#e8edfb;color:#2a4a9a">Uden for kursusmateriale</span><span class="badge" style="background:#fde8e8;color:#9a2a2a">Kilde ikke fastslået</span></p>
+<div class="tags"><span class=tag>UX</span><span class=tag>UI</span><span class=tag>user experience</span><span class=tag>user interface</span><span class=tag>Figma</span><span class=tag>prototype</span><span class=tag>wireframe</span><span class=tag>komponent</span><span class=tag>instance</span><span class=tag>design system</span><span class=tag>klikbar prototype</span><span class=tag>EU-visibility</span></div><h2 id="kernen">Kernen</h2>
+<p>Dag 4 spørger: <strong>Hvordan bliver data og forretningsobjekter til brugeroplevelser?</strong> Brugeren møder data gennem en brugergrænseflade; forretning, data og UI hænger sammen. Figma bruges til at visualisere og diskutere digitale løsninger <em>før</em> de bygges.</p>
+<p class="kilde b-kursus"><span class="badge">Kursusmateriale</span> <em>Kilde: 2.1.4 - Datamodellering og prototyper, slide 2 og 4; 2.1.pdf, side 3 (plan dag 4)</em></p>
+<h2 id="teorier-og-modeller">Teorier og modeller</h2>
+<h3 id="den-digitale-designers-rolle">Den digitale designers rolle</h3>
+<p class="kilde b-kursus"><span class="badge">Kursusmateriale</span> <em>Kilde: 2.1.4 - Datamodellering og prototyper, slide 8-9 (Jonas Hasle)</em></p>
+<p>Skaber visuelle og interaktive oplevelser på skærme (hjemmesider, platforme), løser problemer med kreativitet + teknologi og styrker brandidentitet og brugerens tillid. Historisk perspektiv i forelæsningen: print-æra → tidligt digitalt design (1980'erne–2000'erne) → moderne digitalt design (2010'erne–i dag).</p>
+<h3 id="ux-vs-ui">UX vs. UI</h3>
+<p class="kilde b-ekstern"><span class="badge">Uden for kursusmateriale</span> <em>Kilde: 2.1.4 - Datamodellering og prototyper, slide 13-14 (UI-definition: "den del af et system, en hjemmeside eller en app, som brugeren interagerer med"). UX-kolonnen og spørgsmålsrækken er udenfor kursusmateriale – almen faglig viden (slide 15 er et billede)</em></p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>UI (User Interface)</th>
+<th>UX (User Experience)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Handler om</td>
+<td>Den del af systemet brugeren interagerer med: knapper, menuer, billeder, layout</td>
+<td>Den samlede oplevelse: flow, forståelighed, tilfredshed, opgaveløsning</td>
+</tr>
+<tr>
+<td>Spørgsmål</td>
+<td>Hvordan ser det ud, og hvad kan jeg klikke på?</td>
+<td>Giver det mening for brugeren og forretningen?</td>
+</tr>
+</tbody>
+</table>
+<h3 id="komponentbaseret-design">Komponentbaseret design</h3>
+<p class="kilde b-ekstern"><span class="badge">Uden for kursusmateriale</span> <em>Kilde: 2.1.4 - Datamodellering og prototyper, slide 16 og 21-22 (komponenter, instances); "master", automatisk opdatering og designsystem som begreb: udenfor kursusmateriale – almen faglig viden (dog nævnes "designsystemer" på slide 12)</em></p>
+<p>UI-designeren arbejder med <strong>komponenter</strong> – genbrugelige elementer (knap, kort, navigationsbar) – hvilket "relaterer sig godt til koden". I Figma: lav en <strong>komponent</strong> (master), indsæt <strong>instances</strong>; ændres masteren, opdateres instances. Opsamlede komponenter udgør et <strong>designsystem</strong>.</p>
+<h3 id="hvorfor-figma">Hvorfor Figma</h3>
+<p class="kilde b-kursus"><span class="badge">Kursusmateriale</span> <em>Kilde: 2.1.4 - Datamodellering og prototyper, slide 12</em></p>
+<ul>
+<li><strong>Samarbejde</strong> – arbejde sammen i realtid</li>
+<li><strong>Tværplatform</strong> – Mac, Windows, Linux, browser</li>
+<li><strong>Alt-i-et</strong> – design, prototype, test</li>
+<li><strong>Konsistent</strong> – genanvendelige komponenter og designsystemer</li>
+</ul>
+<h3 id="arbejdsgang-i-velsen-3-trin">Arbejdsgang i øvelsen (3 trin)</h3>
+<p class="kilde b-kursus"><span class="badge">Kursusmateriale</span> <em>Kilde: 2.1.4 - Datamodellering og prototyper, slide 17-18 og 20-23</em></p>
+<ol>
+<li>Interface, frames (presets, fx Android Compact), shapes/farver/strokes.</li>
+<li>Identificér og begrund komponenter (genbrug på tværs af sider).</li>
+<li>Tilføj instances; <strong>connect frames</strong> i prototype-mode → klikbar prototype.
+Princip: Det er vigtigere, at prototypen <strong>fungerer og kan klikkes igennem</strong>, end at den er flot – fokus på funktion og struktur.</li>
+</ol>
+<h3 id="wireframe-vs-prototype-standardviden">Wireframe vs. prototype (standardviden)</h3>
+<p class="kilde b-ekstern"><span class="badge">Uden for kursusmateriale</span> <em>Kilde: wireframes nævnes i 2.1.4, slide 18 ("Der findes allerede wireframes, men de er kun et udkast"); definitionerne er udenfor kursusmateriale – almen faglig viden</em></p>
+<p>Wireframe = skitse af layout/struktur. Prototype = interaktiv simulation, der kan testes med brugere.</p>
+<h2 id="begreber">Begreber</h2>
+<ul>
+<li><strong>Frame</strong> – skærm-/artboard i Figma.</li>
+<li><strong>Komponent / instance</strong> – genbrugeligt element / en forekomst af det.</li>
+<li><strong>Designsystem</strong> – samling af regler og komponenter.</li>
+<li><strong>Klikbar prototype</strong> – forbundne frames, der simulerer flow.</li>
+<li><strong>Brugerflow</strong> – de skærme en bruger gennemgår for at løse en opgave.</li>
+</ul>
+<h2 id="eksempler">Eksempler</h2>
+<p class="kilde b-kursus"><span class="badge">Kursusmateriale</span> <em>Kilde: Europa App: 2.1.4, slide 18-19; EU-regler: Support kit for EU visibility, side 12 (Annex IX 1.2-1.7), side 13 og side 21 (3.6 Don'ts); Project W: case, side 6</em></p>
+<ul>
+<li><strong>Europa App-opgaven:</strong> MobilePay + andre europæiske betalingstjenester udvikler "Europa App"; wireframes findes som udkast, gruppen laver klikbar prototype. EU-logoet "Funded by the European Union" skal indgå og følge reglerne fra side 21 i brandbogen: fx kun tilladte skrifttyper (Arial, Calibri, Garamond, Tahoma, Trebuchet, Ubuntu, Verdana), ingen font-effekter, ingen ekstra grafiske elementer, kun farverne Reflex blue, hvid eller sort, teksten må ikke forkortes til "EU" (skal være "European Union") og må ikke skrives med store bogstaver.</li>
+<li><strong>Project W:</strong> lav Figma-prototype for én af tre fokusfunktioner (Social Wall, Wallet eller Time Machine) med detaljeniveau, der gør det muligt at vurdere flow, layout, centrale skærme og visuelle prioriteringer; behøver ikke være fuldt interaktiv. Brug af Figma Make/AI skal dokumenteres, inkl. token-/kreditbegrænsninger.</li>
+</ul>
+<h2 id="husk-til-eksamen">Husk til eksamen</h2>
+<ul>
+<li>Argumentér for, hvad prototypen viser, hvilke forbedringer den foreslår, og dens begrænsninger.</li>
+<li>Forklar komponenter og hvorfor de er genbrugelige.</li>
+<li>Kobl UI → datamodel: hver skærm viser/ændrer entiteter (fx kurv = Kurv + Vare).</li>
+<li>Skel mellem UX og UI; typisk fejl er at tale kun om farver.</li>
+</ul>
+<h2 id="selvtest">Selvtest</h2>
+<ol>
+<li>Forskellen på UX og UI?</li>
+<li>Hvad er en komponent og en instance i Figma?</li>
+<li>Hvorfor prioriteres funktion over æstetik i en klikbar prototype?</li>
+<li>Hvilke fordele har Figma ifølge forelæsningen?</li>
+<li>Hvordan hænger en brugergrænseflade sammen med datamodellen?</li>
+</ol>
+<h2 id="referencer">Referencer</h2>
+<p><strong>Kursusfiler</strong></p>
+<ul>
+<li>2.1.4 - Datamodellering og prototyper (slide 2-24)</li>
+<li>Support kit for EU visibility_ 2021-2027 brand_book (side 12, 13, 21)</li>
+<li>Forløb 2.1 case - Project W version 2026E - version GO Live (side 6)</li>
+<li>2.1 (itslearning-plan, side 3, dag 4)</li>
+</ul>
+<p><strong>Litteratur (APA)</strong></p>
+<ul>
+<li>European Union. (2023). <em>Support kit for EU visibility: 2021-2027 brand book for managing authorities and project beneficiaries</em> (revised ed.). Publications Office of the European Union. https://doi.org/10.2776/016982 (jf. side 2). Logo-download: https://ec.europa.eu/regional_policy/information-sources/logo-download-center_en (link i 2.1.4, slide 19).</li>
+</ul>
+<p class="src">Kilder: 2.1.4 - Datamodellering og prototyper.pdf (slide 2-24, gæsteforelæsning Jonas Hasle); Support kit for EU visibility_ 2021-2027 brand_book.pdf (side 12, 13, 21); Forløb 2.1 case - Project W version 2026E - version GO Live.pdf (side 6); 2.1.pdf (itslearning-plan, side 3, dag 4)</p><div class="pn"><a href="trelagsarkitektur.html">← Trelagsarkitektur (webarkitektur)</a><a href="projektstyring-grundbegreber.html">Projektstyring – grundbegreber, livscyklus, charter og projektvalg →</a></div></article></div></main>
+<footer class="wrap foot">Lavet ud fra undervisningsmaterialet i itslearning. Tjek altid originalkilden og de officielle krav (studieordning, WISEflow) – denne side er en genopfriskning, ikke facit.</footer>
+<script src="../assets/index.js"></script><script src="../assets/app.js"></script></body></html>

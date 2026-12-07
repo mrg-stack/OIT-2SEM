@@ -1,0 +1,120 @@
+<!doctype html><html lang="da"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Investeringskalkuler og kapitalværdimetoden (NPV) · 2. semester – Videnbase</title>
+<link rel="stylesheet" href="../assets/style.css"></head>
+<body data-root="../">
+<header class="top"><div class="wrap bar">
+<a class="brand" href="../index.html"><span class="logo">Ø/IT</span><span><b>2. semester – Videnbase</b><small>PBA i Økonomi og IT · Efterår 2026</small></span></a>
+<nav><a href="../index.html">Forside</a><a href="../emner.html">Alle emner</a><a href="../begreber.html">Begreber</a><a href="../vaerktoejer.html">Værktøjer</a><a href="../eksamen.html">Eksamen</a><a href="../litteratur.html">Litteratur</a><a href="../uddannelsen.html">Uddannelsen</a></nav>
+<div class="modnav"><a href="../forloeb-2-1/index.html">2.1</a><a href="../forloeb-2-2/index.html">2.2</a><a href="../forloeb-2-3/index.html">2.3</a><a href="../forloeb-2-4/index.html">2.4</a></div>
+<div class="searchbox"><input id="q" type="search" placeholder="Søg i teorier, modeller, begreber…" autocomplete="off"><div id="results" hidden></div></div>
+</div></header>
+<main class="wrap"><div class="topicpage"><aside class="side"><a class="back" href="index.html">← 2.2 Projektstyring og IT</a><a href="investering-kapitalvaerdi.html" class=on>Investeringskalkuler og kapitalværdimetoden (NPV)</a><a href="intern-rente-irr.html">Intern rente (IRR) og kritisk værdi</a><a href="payback.html">Payback-metoden (statisk og dynamisk tilbagebetalingstid)</a><a href="foelsomhedsanalyse-maalsoegning.html">Følsomhedsanalyse og målsøgning i Excel</a><a href="cost-benefit-analyse.html">Cost-Benefit-analyse (CBA) i 6 trin</a><a href="risikostyring.html">Risikostyring og kvalitetssikring i projekter</a><a href="data-privacy.html">Data privacy – Danezis &amp; Gürses&#x27; tre linser og Nadon et al. (2018)</a><a href="brugeroplevelser-imotions.html">Brugeroplevelser, eye tracking/iMotions og kundefeedback (VoC)</a><a href="konsulentpraesentation.html">Konsulentpræsentation – Pyramid Principle, struktur og argumentation</a><a href="supply-chain-grundbegreber.html">Supply chain management – grundbegreber</a><a href="upstream-downstream-purchasing.html">Upstream, downstream og purchasing</a><a href="customer-focus-cost-management.html">Customer focus og cost management</a><a href="lean-muda-returlogistik-esg.html">Lean, muda, returlogistik og Hines et al. (2004)</a><a href="html-webarkitektur.html">HTML og webarkitektur</a><a href="python-terminal-pip.html">Python, terminal, pip/PyPI og IPO-modellen</a><a href="flask-crud-mysql.html">Flask, templates, 3-tier, CRUD og MySQL</a><a href="satair-casen.html">Satair-casen – tilgang og relevante modeller</a></aside>
+<article class="doc"><span class="pill">2.2</span><h1>Investeringskalkuler og kapitalværdimetoden (NPV)</h1><p class="lead">Grundbegreber i investeringsteori og kapitalværdimetoden, hvor fremtidige nettoindbetalinger tilbagediskonteres til nutidsværdi og sammenlignes med investeringssummen. Er kernen i at vurdere, om en IT-investering er rentabel.</p>
+<p class="legend">Kildemærker: <span class="badge" style="background:#e6f4ea;color:#1e6b34">Kursusmateriale</span><span class="badge" style="background:#fff4d6;color:#8a5a00">Forslag</span><span class="badge" style="background:#e8edfb;color:#2a4a9a">Uden for kursusmateriale</span><span class="badge" style="background:#fde8e8;color:#9a2a2a">Kilde ikke fastslået</span></p>
+<div class="tags"><span class=tag>investering</span><span class=tag>kapitalværdi</span><span class=tag>NPV</span><span class=tag>net present value</span><span class=tag>nutidsværdi</span><span class=tag>kalkulationsrente</span><span class=tag>diskonteringsrente</span><span class=tag>realrente</span><span class=tag>risikotillæg</span><span class=tag>nettobetalinger</span><span class=tag>scrapværdi</span><span class=tag>annuitetsmetoden</span><span class=tag>CAPEX</span><span class=tag>OPEX</span></div><h2 id="kernen">Kernen</h2>
+<p>En <strong>investering</strong> er (Investopedia, via slides) et aktiv eller en genstand, der erhverves for at generere indkomst eller opnå værdistigning. Fordi penge i dag er mere værd end samme beløb i fremtiden (man kan forrente dem), skal alle betalinger omregnes til <strong>nutidsværdi (NV/PV)</strong>, før man kan sammenligne dem. <strong>Kapitalværdimetoden</strong> summerer nutidsværdien af alle fremtidige nettoindbetalinger og trækker investeringssummen fra. Er resultatet (kapitalværdi = NPV) positivt, er investeringen rentabel.</p>
+<p>Investeringstyper i slides: udskiftnings-, ekspansions-, rationaliserings-, tvangs- (lovkrav) og velfærdsinvestering.</p>
+<h2 id="teorier-og-modeller">Teorier og modeller</h2>
+<h3 id="tre-investeringskalkyler-bang-et-al-2019-kap-9">Tre investeringskalkyler (Bang et al., 2019, kap. 9)</h3>
+<p class="kilde b-uvis"><span class="badge">Kilde ikke fastslået</span> <em>Kilde: Forløb 2.2 - Intro til investering - Kapitalmetode - Intern rentefodsmetode Dag 1 Student 2.pptx; manual beregning - nutidsværdi - Students.xlsx (slide-/arknummer ikke angivet – kilden er læst som helhed)</em></p>
+<table>
+<thead>
+<tr>
+<th>Metode</th>
+<th>Princip</th>
+<th>Beslutningsregel</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Kapitalmetoden (NPV)</td>
+<td>Nutidsværdi af nettoindbetalinger − investeringssum</td>
+<td>Kapitalværdi &gt; 0 = rentabel</td>
+</tr>
+<tr>
+<td>Intern rentefod (IRR)</td>
+<td>Den rente hvor kapitalværdi = 0</td>
+<td>IRR ≥ kalkulationsrente = rentabel</td>
+</tr>
+<tr>
+<td>Annuitetsmetoden</td>
+<td>Fordeler nettoindbetalingerne jævnt som årlig annuitet</td>
+<td>Positiv annuitet = rentabel</td>
+</tr>
+</tbody>
+</table>
+<p>Payback ses som supplement (se eget emne).</p>
+<h3 id="nutidsvrdi-tidsvrdi-af-penge">Nutidsværdi (tidsværdi af penge)</h3>
+<p class="kilde b-uvis"><span class="badge">Kilde ikke fastslået</span> <em>Kilde: Forløb 2.2 - Intro til investering - Kapitalmetode - Intern rentefodsmetode Dag 1 Student 2.pptx; manual beregning - nutidsværdi - Students.xlsx (slide-/arknummer ikke angivet – kilden er læst som helhed)</em></p>
+<ul>
+<li><strong>NV = FV · 1/(1+r)ⁿ</strong> = FV · (1+r)⁻ⁿ</li>
+<li>FV = fremtidsværdi (beløbet i år n), r = kalkulationsrente, n = antal perioder/år.</li>
+<li>Konvention: <strong>nettoindbetalinger placeres ved årets slutning</strong> (år 0 = i dag, ikke diskonteret). Husk dette i Excel.</li>
+</ul>
+<h3 id="kapitalvrdi">Kapitalværdi</h3>
+<p class="kilde b-uvis"><span class="badge">Kilde ikke fastslået</span> <em>Kilde: Forløb 2.2 - Intro til investering - Kapitalmetode - Intern rentefodsmetode Dag 1 Student 2.pptx; manual beregning - nutidsværdi - Students.xlsx (slide-/arknummer ikke angivet – kilden er læst som helhed)</em></p>
+<p>Kapitalværdi = Σ [Nettobetaling_t / (1+r)ᵗ], t = 0..n, hvor år 0 indeholder investeringssummen (negativ). Scrapværdi lægges til nettobetalingen i sidste år.</p>
+<h3 id="fastlggelse-af-kalkulationsrenten-synonymer-diskonteringsrente-rate">Fastlæggelse af kalkulationsrenten (synonymer: diskonteringsrente/-rate)</h3>
+<p class="kilde b-uvis"><span class="badge">Kilde ikke fastslået</span> <em>Kilde: Forløb 2.2 - Intro til investering - Kapitalmetode - Intern rentefodsmetode Dag 1 Student 2.pptx; manual beregning - nutidsværdi - Students.xlsx (slide-/arknummer ikke angivet – kilden er læst som helhed)</em></p>
+<ul>
+<li><strong>Realrente</strong>: højeste af låne-, markeds- eller alternativrente minus inflation.</li>
+<li>Kalkulationsrente = realrente + <strong>risikotillæg</strong> (afhænger af investeringstypen).</li>
+<li>Slides' eksempel (2026): udlånsrente 3,5–4,0 % og inflation 1,7–1,8 % giver ca. 4,6–4,7 % + risikotillæg (tallene er slidens egne).</li>
+</ul>
+<h3 id="hvad-indgar-i-beregningen">Hvad indgår i beregningen?</h3>
+<p class="kilde b-uvis"><span class="badge">Kilde ikke fastslået</span> <em>Kilde: Forløb 2.2 - Intro til investering - Kapitalmetode - Intern rentefodsmetode Dag 1 Student 2.pptx; manual beregning - nutidsværdi - Students.xlsx (slide-/arknummer ikke angivet – kilden er læst som helhed)</em></p>
+<ul>
+<li><strong>Investeringssum</strong>: alle udgifter til aktivet er klar til brug (købspris, fragt, installation, uddannelse). Langfristet kredit medregnes først, når betaling sker.</li>
+<li><strong>Irreversible omkostninger</strong> (allerede afholdte, fx udvikling/markedsføring) indgår ikke. <strong>Bogført værdi</strong> af gammel maskine er irrelevant; byttepris = købspris ny − salgspris gammel.</li>
+<li><strong>Levetid</strong>: teknisk (fysisk brugbar) vs. <strong>økonomisk</strong> (så længe det kan betale sig) – ofte kortere.</li>
+<li><strong>Scrapværdi</strong>: salgs-/bytteværdi ved afslutning; demonteringsudgifter kan gøre den negativ.</li>
+<li><strong>Nettobetaling</strong> = merindtjening: ekspansion = merindtægter − meromkostninger; rationalisering = omkostninger gammelt anlæg − omkostninger nyt anlæg. Baseres på ændringer, ikke likviditet.</li>
+</ul>
+<h3 id="styrker-og-begrnsninger">Styrker og begrænsninger</h3>
+<p class="kilde b-uvis"><span class="badge">Kilde ikke fastslået</span> <em>Kilde: Forløb 2.2 - Intro til investering - Kapitalmetode - Intern rentefodsmetode Dag 1 Student 2.pptx; manual beregning - nutidsværdi - Students.xlsx (slide-/arknummer ikke angivet – kilden er læst som helhed)</em></p>
+<ul>
+<li>Tager højde for tidsværdi og hele levetiden; giver absolut kroneværdi.
+− Afhænger af skøn over nettobetalinger og kalkulationsrente; følsom over for forudsætninger (se følsomhedsanalyse).</li>
+</ul>
+<h2 id="begreber">Begreber</h2>
+<ul>
+<li><strong>Kapitalværdi / NPV</strong> – nutidsværdi af nettobetalinger minus investeringssum.</li>
+<li><strong>Kalkulationsrente</strong> – krav til forrentning; realrente + risikotillæg.</li>
+<li><strong>Nutidsværdi</strong> – fremtidigt beløb omregnet til værdi i dag.</li>
+<li><strong>Scrapværdi</strong> – restværdi ved levetidens udløb.</li>
+<li><strong>Nettobetalingsstrøm</strong> – årlig merindtjening.</li>
+<li><strong>CAPEX/OPEX</strong> – investeringsudgift hhv. drifts- og vedligeholdelsesudgift (Jysk-casen).</li>
+<li><strong>Kapitaltjeneste/annuitet</strong> – fast årligt beløb svarende til kapitalværdien (Excel: YDELSE/PMT).</li>
+</ul>
+<h2 id="eksempler">Eksempler</h2>
+<p><strong>Gruppeopgave 1 (slides, 7 %)</strong> – årligt resultat år 0–10: −5.000.000; −500.000; 0; 100.000; 100.000; 100.000; 300.000; 1.500.000; 2.500.000; 2.500.000; 2.850.000. Diskonteret (7 %): −5.000.000; −467.290; 0; 81.630; 76.290; 71.299; 199.903; 934.125; 1.455.023; 1.359.834; 1.448.795. Sum (egen beregning) ≈ <strong>+159.608 kr.</strong> → rentabel. Excel: <code>=x*(1+r)^-n</code>.</p>
+<p><strong>Opg. 9.2 (løsningsark)</strong> – investering −1.250.000 i år 0; nettobetalinger 25.000; 150.000; 465.000; 500.000; 600.000; 275.000 (år 6 inkl. scrap 50.000). Summen af kapitalværdier i arket = <strong>20.417 kr.</strong> (svarer til kalkulationsrente 12 %, egen kontrol). Markedsføringsbidrag = dækningsbidrag − reklameomkostninger; DB = omsætning − variable omkostninger.</p>
+<p><strong>Opg. 9.4</strong> – investering −500.000; netto-besparelser 117.000; 181.000; 149.000; 117.000; 85.000 (+ scrap 50.000 år 5). Kapitalværdi = <strong>31.633 kr.</strong> (10 %, egen kontrol).</p>
+<h2 id="husk-til-eksamen">Husk til eksamen</h2>
+<ul>
+<li>Placer altid betalinger ved årets slutning; år 0 diskonteres ikke.</li>
+<li>Skriv kalkulationsrenten og argumentér for den (inflation + risiko).</li>
+<li>Glem ikke scrapværdi i sidste år, og medtag ikke irrelevante/irreversible omkostninger.</li>
+<li>Kobl til CBA (6-trinsmodel), følsomhedsanalyse og payback; Satair-casen kræver CBA af to alternativer.</li>
+<li>Typisk fejl: bruge nominelle beløb med realrente (eller omvendt); blande likviditet og merindtjening.</li>
+</ul>
+<h2 id="selvtest">Selvtest</h2>
+<ol>
+<li>Forklar hvorfor 100.000 kr. om 3 år er mindre værd end 100.000 kr. i dag, og angiv formlen.</li>
+<li>Hvad er forskellen på teknisk og økonomisk levetid?</li>
+<li>Hvordan beregnes nettobetalingen ved en rationaliseringsinvestering?</li>
+<li>Hvilke omkostninger indgår ikke i investeringssummen?</li>
+<li>Hvad er kalkulationsrenten sammensat af?</li>
+<li>Beregn kapitalværdien: investering 100.000, nettobetaling 60.000 pr. år i 2 år, r = 10 %.</li>
+</ol>
+<h2 id="referencer">Referencer</h2>
+<ul>
+<li>Forløb 2.2 - Intro til investering - Kapitalmetode - Intern rentefodsmetode Dag 1 Student 2.pptx</li>
+<li>manual beregning - nutidsværdi - Students.xlsx</li>
+<li>opgaver med løsning.xlsx</li>
+<li>Bang et al. (2019), kap. 9, som citeret i slides</li>
+</ul>
+<p class="src">Kilder: Forløb 2.2 - Intro til investering - Kapitalmetode - Intern rentefodsmetode (Dag 1, pptx); manual beregning - nutidsværdi; opgaver med løsning.xlsx (9.2, 9.4, 9.10); opgaver - Student.xlsx; Bang et al. (2019) kap. 9 som refereret i slides</p><div class="pn"><span></span><a href="intern-rente-irr.html">Intern rente (IRR) og kritisk værdi →</a></div></article></div></main>
+<footer class="wrap foot">Lavet ud fra undervisningsmaterialet i itslearning. Tjek altid originalkilden og de officielle krav (studieordning, WISEflow) – denne side er en genopfriskning, ikke facit.</footer>
+<script src="../assets/index.js"></script><script src="../assets/app.js"></script></body></html>

@@ -1,0 +1,96 @@
+<!doctype html><html lang="da"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Planlægning – scope, WBS, milestones, Gantt og trekantsmodellen · 2. semester – Videnbase</title>
+<link rel="stylesheet" href="../assets/style.css"></head>
+<body data-root="../">
+<header class="top"><div class="wrap bar">
+<a class="brand" href="../index.html"><span class="logo">Ø/IT</span><span><b>2. semester – Videnbase</b><small>PBA i Økonomi og IT · Efterår 2026</small></span></a>
+<nav><a href="../index.html">Forside</a><a href="../emner.html">Alle emner</a><a href="../begreber.html">Begreber</a><a href="../vaerktoejer.html">Værktøjer</a><a href="../eksamen.html">Eksamen</a><a href="../litteratur.html">Litteratur</a><a href="../uddannelsen.html">Uddannelsen</a></nav>
+<div class="modnav"><a href="../forloeb-2-1/index.html">2.1</a><a href="../forloeb-2-2/index.html">2.2</a><a href="../forloeb-2-3/index.html">2.3</a><a href="../forloeb-2-4/index.html">2.4</a></div>
+<div class="searchbox"><input id="q" type="search" placeholder="Søg i teorier, modeller, begreber…" autocomplete="off"><div id="results" hidden></div></div>
+</div></header>
+<main class="wrap"><div class="topicpage"><aside class="side"><a class="back" href="index.html">← 2.1 Samfundsøkonomiske aspekter og digitale trends</a><a href="data-og-abstraktion.html">Data, struktur og abstraktion</a><a href="forretningsobjekter-entiteter-relationer.html">Forretningsobjekter, klasser, entiteter og relationer (ER)</a><a href="datamodellering-mysql-sql.html">Fra datamodel til database – MySQL, SQL og JOINs</a><a href="trelagsarkitektur.html">Trelagsarkitektur (webarkitektur)</a><a href="ux-ui-og-figma-prototyper.html">UX, UI, komponentbaseret design og Figma-prototyper</a><a href="projektstyring-grundbegreber.html">Projektstyring – grundbegreber, livscyklus, charter og projektvalg</a><a href="planlaegning-scope-wbs-gantt.html" class=on>Planlægning – scope, WBS, milestones, Gantt og trekantsmodellen</a><a href="digital-business-og-ecommerce.html">Digital business og e-commerce (Chaffey)</a><a href="disruptive-innovation.html">Disruptive innovation (Christensen)</a><a href="creator-economy.html">Creator economy (creator-økonomien)</a><a href="web3-blockchain-smart-contracts-nft.html">Web3, blockchain, smart contracts, DAO, NFT og digitale aktiver</a><a href="gamification-og-tokenomics.html">Gamification og tokenomics</a><a href="det-oekonomiske-kredsloeb.html">Det økonomiske kredsløb (circular flow of income)</a><a href="ai-brug-og-regler.html">AI-brug, regler (EK&#x27;s GAI-retningslinjer) og kritisk tilgang</a><a href="case-project-w.html">Case Project W – AreaX, Web3-creatorplatform og opgavens fagområder</a></aside>
+<article class="doc"><span class="pill">2.1</span><h1>Planlægning – scope, WBS, milestones, Gantt og trekantsmodellen</h1><p class="lead">Hvordan et projekts scope defineres og brydes ned (WBS), følges op med milepæle og Gantt-diagram og balanceres mellem tid, cost og scope. Inkl. scope creep og lærdom fra Rejsekortet og Montreal-OL.</p>
+<p class="legend">Kildemærker: <span class="badge" style="background:#e6f4ea;color:#1e6b34">Kursusmateriale</span><span class="badge" style="background:#fff4d6;color:#8a5a00">Forslag</span><span class="badge" style="background:#e8edfb;color:#2a4a9a">Uden for kursusmateriale</span><span class="badge" style="background:#fde8e8;color:#9a2a2a">Kilde ikke fastslået</span></p>
+<div class="tags"><span class=tag>scope</span><span class=tag>project scope checklist</span><span class=tag>statement of work</span><span class=tag>WBS</span><span class=tag>work breakdown structure</span><span class=tag>Gantt</span><span class=tag>milestone</span><span class=tag>iron triangle</span><span class=tag>triple constraint</span><span class=tag>scope creep</span><span class=tag>gold plating</span><span class=tag>acceptance criteria</span><span class=tag>Rejsekort</span></div><h2 id="kernen">Kernen</h2>
+<p>Dag 6: sætte konkrete mål for, hvad projektet skal opnå, og hvordan udførelsen planlægges – så fremskridt kan følges, og nåede mål kan holdes op mod tid og omkostninger. Rækkefølge: <strong>Project Charter ("go ahead") → Scope → Statement of Work → WBS → plan/Gantt.</strong></p>
+<p class="kilde b-kursus"><span class="badge">Kursusmateriale</span> <em>Kilde: 2.1.6 - Defining and Planning Projects, slide 4 (agenda) og slide 31 (rækkefølgen); plan dag 6: 2.1.pdf, side 4</em></p>
+<h2 id="teorier-og-modeller">Teorier og modeller</h2>
+<h3 id="project-scope-checklist-8-punkter">Project Scope Checklist (8 punkter)</h3>
+<p class="kilde b-kursus"><span class="badge">Kursusmateriale</span> <em>Kilde: 2.1.6 - Defining and Planning Projects, slide 49-68 (checkliste: slide 51; objective: 53-54; product scope: 56; justification: 58; deliverables: 60; milestones: 62; technical requirements: 64; limits/exclusions: 66; acceptance criteria: 68); begreb "scope": slide 50 (Oxford Dictionary)</em></p>
+<ol>
+<li><strong>Project objective</strong> – besvarer hvad, hvornår, hvorfor, hvor meget (og evt. hvor). Eks.: software der oversætter engelsk→russisk på 3 år for max 1,5 mio. USD.</li>
+<li><strong>Product scope description</strong> – detaljeret beskrivelse af slutresultatet (mobil: skærm, batteri, processor…); uddybes løbende.</li>
+<li><strong>Justification</strong> – business case: problem/mulighed, cost/benefit, strategisk betydning (fx forventet ROI 30 %).</li>
+<li><strong>Deliverables</strong> – forventede, målbare outputs gennem livscyklussen (specifikationer → kode og manual → prototype → tests/godkendt software).</li>
+<li><strong>Milestones</strong> – signifikant hændelse på et tidspunkt; første grove estimat af tid/cost/ressourcer; naturlige kontrolpunkter, nemme at genkende (fx "test færdig 1. juli").</li>
+<li><strong>Technical requirements</strong> – præciserer ydeevne (fx 911 skal vise opkalderens position; databasekapacitet og integration i IT-projekter).</li>
+<li><strong>Limits and exclusions</strong> – hvad er <em>ikke</em> med (fx ingen landskabspleje, ingen træning).</li>
+<li><strong>Acceptance criteria</strong> – betingelser for godkendelse (fx &lt;1 % fejlrate, tredjepartscertificering, kundeinspektion).</li>
+</ol>
+<h3 id="statement-of-work-sow">Statement of Work (SOW)</h3>
+<p class="kilde b-kursus"><span class="badge">Kursusmateriale</span> <em>Kilde: 2.1.6 - Defining and Planning Projects, slide 69-70 (link til The Digital Project Manager, slide 31)</em></p>
+<p>Narrativ beskrivelse af arbejdskrav: aktiviteter, deliverables, tidslinjer for en leverandør; ofte krav, priser, vilkår; følger med master service agreement eller RFP.</p>
+<h3 id="prioritering-iron-triangle-triple-constraint">Prioritering: Iron Triangle / Triple Constraint</h3>
+<p class="kilde b-kursus"><span class="badge">Kursusmateriale</span> <em>Kilde: 2.1.6 - Defining and Planning Projects, slide 71-74</em></p>
+<p>Tid – Scope – Cost med <strong>kvalitet</strong> (projektsucces) i midten. Ændring af én påvirker de andre: mere scope → mere tid/cost; kortere tid → mere cost eller mindre scope; lavere cost → mindre scope eller længere tid. Succes = opfylde/overgå forventninger til budget, tid og ydeevne (scope).</p>
+<h3 id="work-breakdown-structure-wbs">Work Breakdown Structure (WBS)</h3>
+<p class="kilde b-kursus"><span class="badge">Kursusmateriale</span> <em>Kilde: 2.1.6 - Defining and Planning Projects, slide 75-78 (figur: Larson &amp; Gray, 2018, slide 78) og slide 79-80 (øvelse)</em></p>
+<p>Deliverable-orienteret nedbrydning af projektet i mindre komponenter; PMBOK: "hierarkisk dekomponering af det totale arbejdsomfang". Giver rammen for detaljeret cost-estimering/kontrol og vejledning til tidsplanlægning. Terminal elements og summary elements udgør WBS, som Gantt viser. Øvelse: lav WBS for 3-retters middag til 12 (uden AI → med AI → sammenlign); alternativt gokart eller jeres case.</p>
+<h3 id="gantt-diagram">Gantt-diagram</h3>
+<p class="kilde b-ekstern"><span class="badge">Uden for kursusmateriale</span> <em>Kilde: 2.1.6 - Defining and Planning Projects, slide 34-42 (Gantt: slide 37-38, 41-42); online Gantt-værktøjer og projektplan-guide: slide 46-47 (links). Critical path og afhængigheder (Heagney kap. 8-9): udenfor kursusmateriale – almen faglig viden; kapitlet er ikke tekstudtrækkeligt</em></p>
+<p>Henry Gantt (1861-1919), scientific management, 1910'erne; brugt til Hoover Dam og Interstate-systemet. Søjlediagram (harmonogram): opgaver på lodret akse, tid på vandret, søjlebredde = varighed; viser start/slut for opgaver og summary-elementer. Tilføjelser (Heagney kap. 8-9): afhængigheder, critical path (standardviden: længste sti uden slack, bestemmer minimum projektvarighed).</p>
+<h3 id="scope-creep">Scope creep</h3>
+<p class="kilde b-kursus"><span class="badge">Kursusmateriale</span> <em>Kilde: 2.1.6 - Defining and Planning Projects, slide 18-22 (definition: slide 19; årsager: slide 21-22)</em></p>
+<p>Tendens til at scope vokser via ændrede krav/prioriteter → ekstra cost og forsinkelser. <strong>Årsager:</strong> dårlig kravanalyse ("I'll know it when I see it"), brugere ikke involveret tidligt, undervurderet kompleksitet, manglende <strong>change control</strong>, <strong>gold plating</strong> (tilføje ekstra features uden for scope).</p>
+<h2 id="begreber">Begreber</h2>
+<ul>
+<li><strong>Scope</strong> – samlede mål og krav for at gennemføre projektet.</li>
+<li><strong>Deliverable / milestone / acceptance criteria.</strong></li>
+<li><strong>WBS</strong> – hierarkisk opdeling af arbejdet.</li>
+<li><strong>Gantt chart</strong> – tidsplan som bar chart.</li>
+<li><strong>Change control</strong> – proces for kontrolleret ændring af scope.</li>
+<li><strong>Sunk cost</strong> – afholdte udgifter, der gør det svært at skifte kurs.</li>
+</ul>
+<h2 id="eksempler">Eksempler</h2>
+<p class="kilde b-kursus"><span class="badge">Kursusmateriale</span> <em>Kilde: Rejsekort: 2.1.6, slide 5-14 (Harboe et al., 2015; Rigsrevisionen, 2011; kontaktløse kort-pointe slide 12-13); Montreal-OL: slide 24-28 (Patel, Bosela &amp; Delatte – "1976 Montreal Olympics: Case Study of Project Management Failure"); Project W: case, side 6</em></p>
+<ul>
+<li><strong>Rejsekort:</strong> 9 års forsinkelse, ca. 1 mia. kr. overskridelse. Problemer: kravspecifikationen beskrev ikke konkrete opgaver og kunne fortolkes på mange måder; leverandøren forstod ikke kravene; leverandøren kunne ikke overholde tidsplan; Rejsekort prioriterede sin juridiske position og reagerede for svagt i risikostyring (Rigsrevisionen 2011; Harboe et al. 2015). Kontaktløse bankkort var umodne i 2003, mainstream i 2015 – sunk cost gjorde det svært at pivotere.</li>
+<li><strong>Montreal-OL 1976:</strong> estimat 120 mio. USD, endte på 1,5 mia. (830 mio. til stadion); urealistisk tidsplan, "cavalier" holdning til omkostninger.</li>
+<li><strong>Project W:</strong> WBS af jeres anbefalede løsning, evt. AI-støttet – metode, prompts og kritisk vurdering skal dokumenteres.</li>
+</ul>
+<h2 id="husk-til-eksamen">Husk til eksamen</h2>
+<ul>
+<li>Brug scope-checklisten til at afgrænse en case; nævn <em>exclusions</em> og <em>acceptance criteria</em>.</li>
+<li>WBS er deliverable-orienteret (ikke blot aktivitetsliste) og skal vise, hvad der skal bygges.</li>
+<li>Brug trekanten til at vise trade-offs; nævn scope creep-årsager og change control.</li>
+<li>Kobl til AI-regler: dokumentér AI-brug i WBS.</li>
+</ul>
+<h2 id="selvtest">Selvtest</h2>
+<ol>
+<li>Nævn de 8 elementer i scope-checklisten.</li>
+<li>Hvad er forskellen på deliverable og milestone?</li>
+<li>Forklar iron triangle og hvad der sker, hvis scope øges.</li>
+<li>Hvad er en WBS, og hvordan hænger den sammen med Gantt?</li>
+<li>Nævn tre årsager til scope creep og hvad gold plating er.</li>
+<li>Hvilke lærdomme giver Rejsekort-casen?</li>
+</ol>
+<h2 id="referencer">Referencer</h2>
+<p><strong>Kursusfiler</strong></p>
+<ul>
+<li>2.1.6 - Defining and Planning Projects (slide 4-80)</li>
+<li>Forløb 2.1 case - Project W version 2026E - version GO Live (side 6)</li>
+<li>2.1 (itslearning-plan, side 4, dag 6)</li>
+</ul>
+<p><strong>Litteratur (APA)</strong></p>
+<ul>
+<li>Heagney, J. (2022). <em>Fundamentals of project management</em> (6th ed.). HarperCollins Leadership. (kap. 3, 7, 8, 9 jf. plan dag 6)</li>
+<li>Harboe, et al. (2015). [Rejsekort-casen; fuld titel ikke angivet i slides 7-9].</li>
+<li>Rigsrevisionen. (2011). [Rejsekort-rapport; titel ikke angivet i slide 8-9].</li>
+<li>Patel, A., Bosela, P. A., &amp; Delatte, N. J. (n.d.). 1976 Montreal Olympics: Case study of project management failure (slide 27-28; år/tidsskrift ikke angivet i slides).</li>
+<li>Larson, E., &amp; Gray, C. (2018). [WBS-figur, slide 78; titel ikke angivet i slides].</li>
+<li>Mastercard/Finextra – contactless rollout (https://www.finextra.com/newsarticle/10562/mastercard-opens-new-fronts-in-contactless-and-pre-paid-cards; slide 12).</li>
+</ul>
+<p class="src">Kilder: 2.1.6 - Defining and Planning Projects.pdf (slide 4-80); 2.1.pdf (itslearning-plan, side 4, dag 6); Forløb 2.1 case - Project W version 2026E - version GO Live.pdf (side 6); Harboe et al. (2015); Rigsrevisionen (2011); Patel, Bosela &amp; Delatte (1976 Montreal Olympics case study); Larson &amp; Gray (2018); Heagney (2022) kap. 3, 7, 8, 9 (læseliste)</p><div class="pn"><a href="projektstyring-grundbegreber.html">← Projektstyring – grundbegreber, livscyklus, charter og projektvalg</a><a href="digital-business-og-ecommerce.html">Digital business og e-commerce (Chaffey) →</a></div></article></div></main>
+<footer class="wrap foot">Lavet ud fra undervisningsmaterialet i itslearning. Tjek altid originalkilden og de officielle krav (studieordning, WISEflow) – denne side er en genopfriskning, ikke facit.</footer>
+<script src="../assets/index.js"></script><script src="../assets/app.js"></script></body></html>

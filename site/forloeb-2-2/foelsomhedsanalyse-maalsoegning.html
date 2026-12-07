@@ -1,0 +1,112 @@
+<!doctype html><html lang="da"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Følsomhedsanalyse og målsøgning i Excel · 2. semester – Videnbase</title>
+<link rel="stylesheet" href="../assets/style.css"></head>
+<body data-root="../">
+<header class="top"><div class="wrap bar">
+<a class="brand" href="../index.html"><span class="logo">Ø/IT</span><span><b>2. semester – Videnbase</b><small>PBA i Økonomi og IT · Efterår 2026</small></span></a>
+<nav><a href="../index.html">Forside</a><a href="../emner.html">Alle emner</a><a href="../begreber.html">Begreber</a><a href="../vaerktoejer.html">Værktøjer</a><a href="../eksamen.html">Eksamen</a><a href="../litteratur.html">Litteratur</a><a href="../uddannelsen.html">Uddannelsen</a></nav>
+<div class="modnav"><a href="../forloeb-2-1/index.html">2.1</a><a href="../forloeb-2-2/index.html">2.2</a><a href="../forloeb-2-3/index.html">2.3</a><a href="../forloeb-2-4/index.html">2.4</a></div>
+<div class="searchbox"><input id="q" type="search" placeholder="Søg i teorier, modeller, begreber…" autocomplete="off"><div id="results" hidden></div></div>
+</div></header>
+<main class="wrap"><div class="topicpage"><aside class="side"><a class="back" href="index.html">← 2.2 Projektstyring og IT</a><a href="investering-kapitalvaerdi.html">Investeringskalkuler og kapitalværdimetoden (NPV)</a><a href="intern-rente-irr.html">Intern rente (IRR) og kritisk værdi</a><a href="payback.html">Payback-metoden (statisk og dynamisk tilbagebetalingstid)</a><a href="foelsomhedsanalyse-maalsoegning.html" class=on>Følsomhedsanalyse og målsøgning i Excel</a><a href="cost-benefit-analyse.html">Cost-Benefit-analyse (CBA) i 6 trin</a><a href="risikostyring.html">Risikostyring og kvalitetssikring i projekter</a><a href="data-privacy.html">Data privacy – Danezis &amp; Gürses&#x27; tre linser og Nadon et al. (2018)</a><a href="brugeroplevelser-imotions.html">Brugeroplevelser, eye tracking/iMotions og kundefeedback (VoC)</a><a href="konsulentpraesentation.html">Konsulentpræsentation – Pyramid Principle, struktur og argumentation</a><a href="supply-chain-grundbegreber.html">Supply chain management – grundbegreber</a><a href="upstream-downstream-purchasing.html">Upstream, downstream og purchasing</a><a href="customer-focus-cost-management.html">Customer focus og cost management</a><a href="lean-muda-returlogistik-esg.html">Lean, muda, returlogistik og Hines et al. (2004)</a><a href="html-webarkitektur.html">HTML og webarkitektur</a><a href="python-terminal-pip.html">Python, terminal, pip/PyPI og IPO-modellen</a><a href="flask-crud-mysql.html">Flask, templates, 3-tier, CRUD og MySQL</a><a href="satair-casen.html">Satair-casen – tilgang og relevante modeller</a></aside>
+<article class="doc"><span class="pill">2.2</span><h1>Følsomhedsanalyse og målsøgning i Excel</h1><p class="lead">Følsomhedsanalyse undersøger, hvordan investeringens kapitalværdi ændrer sig, når centrale forudsætninger ændres, og målsøgning (Goal Seek) finder den kritiske værdi, hvor investeringen går fra rentabel til urentabel.</p>
+<p class="legend">Kildemærker: <span class="badge" style="background:#e6f4ea;color:#1e6b34">Kursusmateriale</span><span class="badge" style="background:#fff4d6;color:#8a5a00">Forslag</span><span class="badge" style="background:#e8edfb;color:#2a4a9a">Uden for kursusmateriale</span><span class="badge" style="background:#fde8e8;color:#9a2a2a">Kilde ikke fastslået</span></p>
+<div class="tags"><span class=tag>følsomhedsanalyse</span><span class=tag>sensitivity analysis</span><span class=tag>målsøgning</span><span class=tag>goal seek</span><span class=tag>kritisk værdi</span><span class=tag>risiko</span><span class=tag>scenarier</span><span class=tag>NPV</span><span class=tag>break-even</span></div><h2 id="kernen">Kernen</h2>
+<p>Investeringskalkuler bygger på skøn. <strong>Følsomhedsanalyse</strong> (sensitivity analysis) ændrer én forudsætning ad gangen – fx investeringssum, salg/omsætning, kalkulationsrente, levetid – og ser, hvor meget kapitalværdien (eller IRR) rykker sig. <strong>Målsøgning</strong> i Excel (Data → Hvad-nu-hvis-analyse → Målsøgning) finder den værdi, som en input-celle skal have, for at en resultatcelle (kapitalværdi) bliver et bestemt tal, typisk <strong>0</strong>. Denne værdi er den <strong>kritiske værdi</strong>.</p>
+<h2 id="teorier-og-modeller">Teorier og modeller</h2>
+<h3 id="fremgangsmade">Fremgangsmåde</h3>
+<p class="kilde b-uvis"><span class="badge">Kilde ikke fastslået</span> <em>Kilde: Cost-Benefit Analyse.pptx; Opg 9.24 intern rente og kritiske værdi løsning Student.xlsx (slide-/arknummer ikke angivet – kilden er læst som helhed)</em></p>
+<ol>
+<li>Byg en model, hvor alle input (rente, salg, investering, levetid) står i separate celler, og kapitalværdien er en formel.</li>
+<li>Ændr ét input (fx −5 % salg, +100.000 kr. investering, 2/5/15 % reduktion i tickettid).</li>
+<li>Aflæs ændring i kapitalværdi; vurdér om investeringen stadig er rentabel.</li>
+<li>Brug målsøgning til at finde præcis, hvor langt forudsætningen kan ændres, før KV = 0.</li>
+<li>Rapportér i tabel/scenarier (best/worst/most likely).</li>
+</ol>
+<h3 id="eksempler-fra-slides-bogens-eksempel-11-s-308-311">Eksempler fra slides (bogens eksempel 11, s. 308-311)</h3>
+<p class="kilde b-uvis"><span class="badge">Kilde ikke fastslået</span> <em>Kilde: Cost-Benefit Analyse.pptx; Opg 9.24 intern rente og kritiske værdi løsning Student.xlsx (slide-/arknummer ikke angivet – kilden er læst som helhed)</em></p>
+<ul>
+<li>Stiger investeringssummen med 100.000 kr., bliver kapitalværdien <strong>negativ</strong> – investeringen er ikke længere lønsom.</li>
+<li>Reduceres salget med 5 %, bliver kapitalværdien <strong>negativ</strong>.
+Det viser, at et positivt udgangspunkt kan have lille sikkerhedsmargin.</li>
+</ul>
+<h3 id="malsgning-opg-924-investering-600000-6-ar-ydelse-170000">Målsøgning – Opg. 9.24 (investering 600.000, 6 år, ydelse 170.000)</h3>
+<p class="kilde b-uvis"><span class="badge">Kilde ikke fastslået</span> <em>Kilde: Cost-Benefit Analyse.pptx; Opg 9.24 intern rente og kritiske værdi løsning Student.xlsx (slide-/arknummer ikke angivet – kilden er læst som helhed)</em></p>
+<table>
+<thead>
+<tr>
+<th>Hvad søges</th>
+<th>Resultat</th>
+<th>Ide</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>IRR (RENTE)</td>
+<td>17,65 %</td>
+<td>grundcase</td>
+</tr>
+<tr>
+<td>Ydelse hvor IRR = 15 %</td>
+<td>ca. 158.542</td>
+<td>ydelsen må falde fra 170.000 til dette før NPV = 0</td>
+</tr>
+<tr>
+<td>PV (maks. investering)</td>
+<td>ca. 643.362</td>
+<td>investeringen må stige fra 600.000 til dette</td>
+</tr>
+<tr>
+<td>Nper hvor IRR = 15 %</td>
+<td>ca. 5,39 år</td>
+<td>levetiden må falde til dette</td>
+</tr>
+<tr>
+<td>Målsøgning-parametre: "Angiv celle" = rente-celle (formel <code>=RENTE(...)</code>), "Til værdi" = 0,15, "Ved at ændre celle" = den forudsætning, der varieres (ydelse/PV/Nper). Kritisk værdi nås, når kapitalværdien er NUL (slides).</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h3 id="styrker-og-begrnsninger">Styrker og begrænsninger</h3>
+<p class="kilde b-uvis"><span class="badge">Kilde ikke fastslået</span> <em>Kilde: Cost-Benefit Analyse.pptx; Opg 9.24 intern rente og kritiske værdi løsning Student.xlsx (slide-/arknummer ikke angivet – kilden er læst som helhed)</em></p>
+<ul>
+<li>Gør risiko konkret og synliggør hvilke forudsætninger der betyder mest; understøtter dialog med interessenter.
+− Ændrer kun ét tal ad gangen (ignorerer samspil); siger ikke noget om sandsynligheden for ændringerne.</li>
+</ul>
+<h2 id="begreber">Begreber</h2>
+<ul>
+<li><strong>Følsomhedsanalyse</strong> – test af forudsætningers betydning for resultatet.</li>
+<li><strong>Målsøgning / Goal Seek</strong> – Excel-værktøj, der baglæns finder input for et ønsket output.</li>
+<li><strong>Kritisk værdi</strong> – break-even-værdi af en forudsætning (KV = 0).</li>
+<li><strong>Sikkerhedsmargin</strong> – afstand fra grundcase til kritisk værdi.</li>
+<li><strong>Scenarie</strong> – samlet sæt ændrede forudsætninger.</li>
+</ul>
+<h2 id="eksempler">Eksempler</h2>
+<p><strong>Satair bilag A:</strong> Brown foreslår at vurdere 2 %, 5 % og 15 % reduktion i ticketbehandlingstid (1.000 tickets/dag · 365 dage · 45 min). Det er en følsomhedsanalyse på benefit-siden: hvilket procenttal kræves for at ROI/NPV bliver positiv mod udviklingsomkostningen?</p>
+<p><strong>Jysk-opgaven:</strong> Hæv CAPEX eller sænk indbetalingerne og se, hvornår kapitalværdien (grundcase ca. +246.000 kr. ved 12 %) bliver 0.</p>
+<h2 id="husk-til-eksamen">Husk til eksamen</h2>
+<ul>
+<li>Vis mindst to forudsætninger, ændringsstørrelse og effekten på KV i en tabel.</li>
+<li>Angiv kritiske værdier og tolk dem ("investeringen tåler højst X % lavere salg").</li>
+<li>Kobl til risikostyring (usikkerheder → scenarier) og CBA trin 6.</li>
+<li>Typisk fejl: kun at ændre ét tal uden at tolke; glemme at målsøgning kræver at resultatcellen er en formel.</li>
+</ul>
+<h2 id="selvtest">Selvtest</h2>
+<ol>
+<li>Hvad er forskellen på følsomhedsanalyse og målsøgning?</li>
+<li>Hvilke tre felter udfyldes i Excel-målsøgning?</li>
+<li>Hvad betyder det, at kritisk værdi nås når kapitalværdi = 0?</li>
+<li>Giv eksempler på forudsætninger man typisk tester i en CBA.</li>
+<li>Nævn en begrænsning ved følsomhedsanalyse.</li>
+</ol>
+<h2 id="referencer">Referencer</h2>
+<ul>
+<li>Cost-Benefit Analyse.pptx</li>
+<li>Opg 9.24 intern rente og kritiske værdi løsning Student.xlsx</li>
+<li>Forløb 2.2 case - Satair 2026E GOLIVE.pdf (bilag A)</li>
+</ul>
+<p class="src">Kilder: Cost-Benefit Analyse (pptx, slides 31-37 og version (1) med følsomhedsslides); Opg 9.24 intern rente og kritiske værdi (opgave + løsning); Forløb 2.2 plan (dag 6); Satair case bilag A (2 %, 5 %, 15 %)</p><div class="pn"><a href="payback.html">← Payback-metoden (statisk og dynamisk tilbagebetalingstid)</a><a href="cost-benefit-analyse.html">Cost-Benefit-analyse (CBA) i 6 trin →</a></div></article></div></main>
+<footer class="wrap foot">Lavet ud fra undervisningsmaterialet i itslearning. Tjek altid originalkilden og de officielle krav (studieordning, WISEflow) – denne side er en genopfriskning, ikke facit.</footer>
+<script src="../assets/index.js"></script><script src="../assets/app.js"></script></body></html>

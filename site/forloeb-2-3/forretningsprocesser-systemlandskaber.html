@@ -1,0 +1,85 @@
+<!doctype html><html lang="da"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Forretningsprocesser, systemlandskaber og sekvensdiagrammer · 2. semester – Videnbase</title>
+<link rel="stylesheet" href="../assets/style.css"></head>
+<body data-root="../">
+<header class="top"><div class="wrap bar">
+<a class="brand" href="../index.html"><span class="logo">Ø/IT</span><span><b>2. semester – Videnbase</b><small>PBA i Økonomi og IT · Efterår 2026</small></span></a>
+<nav><a href="../index.html">Forside</a><a href="../emner.html">Alle emner</a><a href="../begreber.html">Begreber</a><a href="../vaerktoejer.html">Værktøjer</a><a href="../eksamen.html">Eksamen</a><a href="../litteratur.html">Litteratur</a><a href="../uddannelsen.html">Uddannelsen</a></nav>
+<div class="modnav"><a href="../forloeb-2-1/index.html">2.1</a><a href="../forloeb-2-2/index.html">2.2</a><a href="../forloeb-2-3/index.html">2.3</a><a href="../forloeb-2-4/index.html">2.4</a></div>
+<div class="searchbox"><input id="q" type="search" placeholder="Søg i teorier, modeller, begreber…" autocomplete="off"><div id="results" hidden></div></div>
+</div></header>
+<main class="wrap"><div class="topicpage"><aside class="side"><a class="back" href="index.html">← 2.3 Relationen mellem forretning og IT</a><a href="digitale-konkurrenceformer.html">Digitale konkurrenceformer og platforme</a><a href="it-lederskab-carr.html">IT-lederskab og Carr – &quot;IT Doesn&#x27;t Matter&quot;</a><a href="critical-big-data.html">Critical Big Data Management</a><a href="mergers-acquisitions.html">Mergers &amp; Acquisitions (M&amp;A)</a><a href="post-merger-integration-7s.html">Post-merger integration, kultur (CVF) og McKinsey 7S</a><a href="partnering-offshoring-lukning.html">Partnering, outsourcing/offshoring, kontrakter og projektlukning</a><a href="dynamic-capabilities-rbv.html">Dynamic Capabilities og Resource-Based View</a><a href="cbmi-circular-business.html">Circular Business Model Innovation (CBMI)</a><a href="creating-shared-value.html">Creating Shared Value (CSV) og CSR</a><a href="it-arkitektur.html">IT-arkitektur som fundament – client-server, 3-tier, REST og API</a><a href="enterprise-architecture.html">Enterprise Architecture (EA)</a><a href="vidensstyring-modenhed.html">Vidensstyring, SECI og modenhedsmodeller</a><a href="change-management.html">Change management – Satir, Lewin, Kotter, Huy og Design Theory Nexus</a><a href="forretningsprocesser-systemlandskaber.html" class=on>Forretningsprocesser, systemlandskaber og sekvensdiagrammer</a><a href="digital-transformation-losningsarkitektur.html">Digital transformation og løsningsarkitektur</a><a href="rapportskrivning-projektarbejde.html">Rapportskrivning og projektarbejde (inkl. Grant Thornton-casen)</a></aside>
+<article class="doc"><span class="pill">2.3</span><h1>Forretningsprocesser, systemlandskaber og sekvensdiagrammer</h1><p class="lead">Hvordan flere systemer og eksterne tjenester hænger sammen via API&#x27;er, og hvordan man dokumenterer kommunikationen med sekvensdiagrammer (PlantUML) og processerne med BPMN.</p>
+<p class="legend">Kildemærker: <span class="badge" style="background:#e6f4ea;color:#1e6b34">Kursusmateriale</span><span class="badge" style="background:#fff4d6;color:#8a5a00">Forslag</span><span class="badge" style="background:#e8edfb;color:#2a4a9a">Uden for kursusmateriale</span><span class="badge" style="background:#fde8e8;color:#9a2a2a">Kilde ikke fastslået</span></p>
+<div class="tags"><span class=tag>sequence diagram</span><span class=tag>PlantUML</span><span class=tag>system landscape</span><span class=tag>BPMN</span><span class=tag>API</span><span class=tag>Postman</span><span class=tag>query string</span><span class=tag>SMS gateway</span><span class=tag>integration</span><span class=tag>ER diagram</span><span class=tag>dependencies</span></div><h2 id="kernen">Kernen</h2>
+<p>Et system er sjældent alene. <strong>Systemlandskabet</strong> = systemer + data + integrationer/afhængigheder. <strong>ER-diagram</strong> beskriver data; <strong>sekvensdiagram</strong> beskriver kommunikation (hvem, hvad, i hvilken rækkefølge).</p>
+<p class="kilde b-kursus"><span class="badge">Kursusmateriale</span> <em>Kilde: 2.3.16 - Digital transformation og løsningsarkitektur, slide 2 og 18 ("Systemlandskabet er systemerne og deres data – vi er opmærksomme på integrationer og afhængigheder"); 2.3.15 - Forretningsprocesser og systemlandskaber, slide 22 (ER vs. sekvensdiagram).</em></p>
+<p>Dagens spørgsmål (2.3.15, slide 2): hvordan bruger en applikation API'er til at hente data og kommunikere med andre systemer? Dagens pointer (slide 22): en webapplikation består af flere dele med forskellige roller; client-server og trelagsarkitektur forklarer sammenhængen; API'er lader dele og systemer kommunikere; ER- og sekvensdiagrammer beskriver hhv. data og kommunikation.</p>
+<h2 id="teorier-og-modeller">Teorier og modeller</h2>
+<h3 id="web-api-i-praksis">Web-API i praksis</h3>
+<p class="kilde b-kursus"><span class="badge">Kursusmateriale</span> <em>Kilde: 2.3.15 - Forretningsprocesser og systemlandskaber, slide 11–14 (query string, API-nøgle), slide 7–8 (Postman), slide 16–17 (SMS-gateway); What is an API (in 5 minutes): slide 10 (video)</em></p>
+<ul>
+<li>Dokumentation først (slide 12). <strong>Query string</strong>: <code>?nøgle=værdi&amp;...</code> (fx OpenWeatherMap <code>lat=56&amp;lon=12</code> + API-nøgle <code>appid</code>; cvrapi.dk <code>country=dk&amp;vat=…</code>). Slide 11 viser parametre også i en Google Maps-URL; slide 13 spørger: hvad er keys og values? Svar i JSON.</li>
+<li><strong>Postman</strong> (browser vs. desktop) til at teste kald: browser-versionen kræver ingen installation og er god til åbne API'er; desktop-appen kan forbinde til localhost og interne API'er (slide 8).</li>
+<li><strong>SMS-gateway</strong>: opret konto, integrér API, konfigurér afsender-ID og beskedindhold, test. Udbydere: GatewayAPI, Compaya/SMS.dk, LINK Mobility, Twilio. Fælles princip: vores system kalder leverandørens API; leverandøren håndterer forbindelsen til mobilnettet (slide 17).</li>
+<li>MCBL-opgaven (slide 4): kør lokalt, find/forklar endpoints, foreslå nyt endpoint, tegn ER- og sekvensdiagram.</li>
+</ul>
+<h3 id="sekvensdiagram-uml">Sekvensdiagram (UML)</h3>
+<p class="kilde b-ekstern"><span class="badge">Uden for kursusmateriale</span> <em>Kilde: anvendelse i 2.3.15 - Forretningsprocesser og systemlandskaber, slide 21 (PlantText-opgave); elementoversigten (livslinjer, alt/loop-fragmenter) er udenfor kursusmateriale – almen faglig viden (UML)</em></p>
+<p>Elementer: deltagere (aktører/systemer), livslinjer, synkrone/asynkrone beskeder, svar, alt/loop-fragmenter. Træner fagsprog, systemforståelse og dokumentation.</p>
+<h3 id="bpmn">BPMN</h3>
+<p class="kilde b-ekstern"><span class="badge">Uden for kursusmateriale</span> <em>Kilde: 2.3.16 - Digital transformation og løsningsarkitektur, slide 9 (Proces-tegning med BPMN, Teknologisk Institut) og slide 16 (forretningsproces vist med BPMN – kun diagram); elementerne er udenfor kursusmateriale – almen faglig viden (OMG BPMN)</em></p>
+<p>Forretningsprocessen i flow: events, tasks, gateways, pools/lanes.</p>
+<h2 id="begreber">Begreber</h2>
+<ul>
+<li><strong>Participant</strong> – deltager i diagram.</li>
+<li><strong>Synkront kald</strong> – afsender venter på svar.</li>
+<li><strong>Dependency</strong> – system der afhænger af et andet.</li>
+<li><strong>API-nøgle</strong> – identifikation/adgangskontrol.</li>
+</ul>
+<h2 id="eksempler">Eksempler</h2>
+<p class="kilde b-forslag"><span class="badge">Forslag</span> <em>Kilde: 2.3.15 - Forretningsprocesser og systemlandskaber, slide 21 (opgaven starter med Kunde -&gt; App : Bestil mad og "Fortsæt her..."); den færdige kode nedenfor er en udfyldt løsning = forslag, ikke fra slides</em></p>
+<p>Take-away-app (PlantText): deltagere Kunde, Takeaway-app, Restaurant, Betaling, Levering, SMS-gateway.</p>
+<pre><code>@startuml
+actor Kunde
+participant &quot;Takeaway-app&quot; as App
+participant Betaling
+participant Restaurant
+participant &quot;SMS-gateway&quot; as SMS
+participant Levering
+Kunde -&gt; App : Bestil mad
+App -&gt; Betaling : Opret betaling
+Betaling --&gt; App : Betaling godkendt
+App -&gt; Restaurant : Send ordre
+Restaurant --&gt; App : Ordre accepteret
+App -&gt; SMS : Send bekræftelse
+SMS --&gt; Kunde : SMS
+App -&gt; Levering : Book levering
+@enduml
+</code></pre>
+<h2 id="husk-til-eksamen">Husk til eksamen</h2>
+<ul>
+<li>Brug sekvensdiagram til at vise integrationer og afhængigheder i casen; ER til data.</li>
+<li>Kortlæg landskabet før forandring ("hvad afhænger af det?").</li>
+<li>Kobling: IT-arkitektur, EA, digital transformation.</li>
+</ul>
+<h2 id="selvtest">Selvtest</h2>
+<ol>
+<li>Forskel på ER- og sekvensdiagram?</li>
+<li>Hvordan opbygges en query string?</li>
+<li>Hvordan integreres en SMS-gateway?</li>
+<li>Tegn et sekvensdiagram for en bestilling med betaling.</li>
+<li>Hvad er forskellen på Postman i browseren og desktop-appen?</li>
+<li>Hvorfor er "ét system sjældent bare ét system"?</li>
+</ol>
+<h2 id="referencer">Referencer</h2>
+<p>Kursusfiler:</p>
+<ul>
+<li>2.3.15 - Forretningsprocesser og systemlandskaber.pdf (slide 1–22)</li>
+<li>2.3.16 - Digital transformation og løsningsarkitektur.pdf (slide 2, 9, 16, 18)</li>
+</ul>
+<p>Eksterne kilder nævnt i slides: OpenWeatherMap API-dokumentation (openweathermap.org/current, slide 12); cvrapi.dk (slide 13); Teknologisk Institut (BPMN-figur, 2.3.16 slide 16); video "What is an API (in 5 minutes)" (slide 10). Ingen akademisk litteratur i disse slides.</p>
+<p class="src">Kilder: 2.3.15 - Forretningsprocesser og systemlandskaber.pdf; 2.3.16 - Digital transformation og løsningsarkitektur.pdf</p><div class="pn"><a href="change-management.html">← Change management – Satir, Lewin, Kotter, Huy og Design Theory Nexus</a><a href="digital-transformation-losningsarkitektur.html">Digital transformation og løsningsarkitektur →</a></div></article></div></main>
+<footer class="wrap foot">Lavet ud fra undervisningsmaterialet i itslearning. Tjek altid originalkilden og de officielle krav (studieordning, WISEflow) – denne side er en genopfriskning, ikke facit.</footer>
+<script src="../assets/index.js"></script><script src="../assets/app.js"></script></body></html>

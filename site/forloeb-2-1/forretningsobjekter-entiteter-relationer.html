@@ -1,0 +1,138 @@
+<!doctype html><html lang="da"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Forretningsobjekter, klasser, entiteter og relationer (ER) · 2. semester – Videnbase</title>
+<link rel="stylesheet" href="../assets/style.css"></head>
+<body data-root="../">
+<header class="top"><div class="wrap bar">
+<a class="brand" href="../index.html"><span class="logo">Ø/IT</span><span><b>2. semester – Videnbase</b><small>PBA i Økonomi og IT · Efterår 2026</small></span></a>
+<nav><a href="../index.html">Forside</a><a href="../emner.html">Alle emner</a><a href="../begreber.html">Begreber</a><a href="../vaerktoejer.html">Værktøjer</a><a href="../eksamen.html">Eksamen</a><a href="../litteratur.html">Litteratur</a><a href="../uddannelsen.html">Uddannelsen</a></nav>
+<div class="modnav"><a href="../forloeb-2-1/index.html">2.1</a><a href="../forloeb-2-2/index.html">2.2</a><a href="../forloeb-2-3/index.html">2.3</a><a href="../forloeb-2-4/index.html">2.4</a></div>
+<div class="searchbox"><input id="q" type="search" placeholder="Søg i teorier, modeller, begreber…" autocomplete="off"><div id="results" hidden></div></div>
+</div></header>
+<main class="wrap"><div class="topicpage"><aside class="side"><a class="back" href="index.html">← 2.1 Samfundsøkonomiske aspekter og digitale trends</a><a href="data-og-abstraktion.html">Data, struktur og abstraktion</a><a href="forretningsobjekter-entiteter-relationer.html" class=on>Forretningsobjekter, klasser, entiteter og relationer (ER)</a><a href="datamodellering-mysql-sql.html">Fra datamodel til database – MySQL, SQL og JOINs</a><a href="trelagsarkitektur.html">Trelagsarkitektur (webarkitektur)</a><a href="ux-ui-og-figma-prototyper.html">UX, UI, komponentbaseret design og Figma-prototyper</a><a href="projektstyring-grundbegreber.html">Projektstyring – grundbegreber, livscyklus, charter og projektvalg</a><a href="planlaegning-scope-wbs-gantt.html">Planlægning – scope, WBS, milestones, Gantt og trekantsmodellen</a><a href="digital-business-og-ecommerce.html">Digital business og e-commerce (Chaffey)</a><a href="disruptive-innovation.html">Disruptive innovation (Christensen)</a><a href="creator-economy.html">Creator economy (creator-økonomien)</a><a href="web3-blockchain-smart-contracts-nft.html">Web3, blockchain, smart contracts, DAO, NFT og digitale aktiver</a><a href="gamification-og-tokenomics.html">Gamification og tokenomics</a><a href="det-oekonomiske-kredsloeb.html">Det økonomiske kredsløb (circular flow of income)</a><a href="ai-brug-og-regler.html">AI-brug, regler (EK&#x27;s GAI-retningslinjer) og kritisk tilgang</a><a href="case-project-w.html">Case Project W – AreaX, Web3-creatorplatform og opgavens fagområder</a></aside>
+<article class="doc"><span class="pill">2.1</span><h1>Forretningsobjekter, klasser, entiteter og relationer (ER)</h1><p class="lead">Hvordan man identificerer forretningsobjekter, klassificerer dem i klasser og formaliserer dem som entiteter med attributter og relationer. Grundlaget for en datamodel og dermed for databaser og informationssystemer.</p>
+<p class="legend">Kildemærker: <span class="badge" style="background:#e6f4ea;color:#1e6b34">Kursusmateriale</span><span class="badge" style="background:#fff4d6;color:#8a5a00">Forslag</span><span class="badge" style="background:#e8edfb;color:#2a4a9a">Uden for kursusmateriale</span><span class="badge" style="background:#fde8e8;color:#9a2a2a">Kilde ikke fastslået</span></p>
+<div class="tags"><span class=tag>forretningsobjekt</span><span class=tag>business object</span><span class=tag>klasse</span><span class=tag>objekt</span><span class=tag>entitet</span><span class=tag>entity</span><span class=tag>attribut</span><span class=tag>relation</span><span class=tag>kardinalitet</span><span class=tag>ER-model</span><span class=tag>forretningsregler</span><span class=tag>primærnøgle</span><span class=tag>fremmednøgle</span></div><h2 id="kernen">Kernen</h2>
+<p>Et it-system modellerer forretningens verden. Første skridt er at finde de "navneord" forretningen handler om (Kunde, Ordre, Vare, Betaling) og afgøre, hvad der skal gemmes om dem, og hvordan de hænger sammen. Uden relationer er databasen "bare lister".</p>
+<p class="kilde b-kursus"><span class="badge">Kursusmateriale</span> <em>Kilde: 2.1.3 - Databehandling, slide 15 (navneord) og slide 24 (relationer)</em></p>
+<h2 id="teorier-og-modeller">Teorier og modeller</h2>
+<h3 id="hvad-gr-noget-til-et-forretningsobjekt-4-sprgsmal-fra-213">Hvad gør noget til et forretningsobjekt? (4 spørgsmål fra 2.1.3)</h3>
+<p class="kilde b-kursus"><span class="badge">Kursusmateriale</span> <em>Kilde: 2.1.3 - Databehandling, slide 15-16 og 21</em></p>
+<ol>
+<li>Har det <strong>identitet</strong>?</li>
+<li>Findes der <strong>mange</strong> af dem?</li>
+<li>Er det <strong>relevant</strong> for forretningen?</li>
+<li><strong>Gentages</strong> det over tid?</li>
+</ol>
+<p>Eksempler: Kunde, Ordre, Vare, Betaling. Ikke-håndgribelige ting kan også være objekter (fx en ordre, en betaling) – så spørger man: hvilken klasse, og hvilken overklasse/kategori?</p>
+<h3 id="klasse-vs-objekt">Klasse vs. objekt</h3>
+<p class="kilde b-kursus"><span class="badge">Kursusmateriale</span> <em>Kilde: 2.1.3 - Databehandling, slide 17-21 (slide 19: klasse = opskrift; slide 20: systemets grænser; slide 18: retsinformation.dk)</em></p>
+<ul>
+<li><strong>Klasse</strong> = opskriften/skabelonen (fx at hunde har navn, race, fødselsdato).</li>
+<li><strong>Objekt</strong> = den konkrete forekomst (de konkrete hunde).</li>
+<li>Klasser kan klassificeres i overklasser (kategorier). Eksemplet i undervisningen var en "fysisk klasse" fra retsinformation.dk.</li>
+<li>Objekter agerer inden for <strong>systemets grænser</strong> (system boundary).</li>
+</ul>
+<h3 id="entitet">Entitet</h3>
+<p class="kilde b-ekstern"><span class="badge">Uden for kursusmateriale</span> <em>Kilde: 2.1.3 - Databehandling, slide 23 og 26; "identitet i praksis en nøgle" er udenfor kursusmateriale – almen faglig viden</em></p>
+<p>En <strong>entitet</strong> er noget, vi vil gemme data om. Den har:</p>
+<ul>
+<li><strong>identitet</strong> (kan skelnes fra andre – i praksis en nøgle)</li>
+<li><strong>attributter</strong> (egenskaber, fx navn, pris)</li>
+</ul>
+<p>Ikke alt er en entitet: <em>systemet selv</em> er næppe en entitet i sit eget system. Skel: <strong>entitet er begrebet i modellen; tabel er implementeringen i databasen.</strong></p>
+<h3 id="relation-og-kardinalitet">Relation og kardinalitet</h3>
+<p class="kilde b-ekstern"><span class="badge">Uden for kursusmateriale</span> <em>Kilde: 2.1.3 - Databehandling, slide 24-25 (eksempel og kontrolspørgsmål); kardinalitetstyperne 1:1/1:N/M:N og koblingstabel er udenfor kursusmateriale – almen faglig viden</em></p>
+<p>Relationer forklarer, hvordan data hænger sammen. Eksempel fra 2.1.3:</p>
+<ul>
+<li>Én kunde → mange ordrer (1:N)</li>
+<li>En ordre → præcis én kunde</li>
+</ul>
+<p>Kontrolspørgsmål: <strong>"Kan dette eksistere uden det andet?"</strong> (afgør obligatorisk/valgfri relation).</p>
+<p>Typiske kardinaliteter (standardviden): 1:1, 1:N, M:N. M:N løses i en logisk/fysisk model med en <strong>koblingstabel</strong> (fx Ordrelinje mellem Ordre og Vare, som også kan bære attributter som antal og pris).</p>
+<h3 id="forretningsregler">Forretningsregler</h3>
+<p class="kilde b-ekstern"><span class="badge">Uden for kursusmateriale</span> <em>Kilde: 2.1.3 - Databehandling, slide 29; eksempler på håndhævelse (NOT NULL, UNIQUE) udenfor kursusmateriale – almen faglig viden; nemlig-regler: Kurv - nemlig.com, side 1</em></p>
+<ul>
+<li>Virksomheden <strong>bestemmer</strong> reglerne.</li>
+<li>Modellen <strong>beskriver</strong> reglerne.</li>
+<li>Databasen <strong>håndhæver</strong> (ofte) reglerne (fx NOT NULL, fremmednøgler, UNIQUE).
+Eksempler fra nemlig.com: minimumskøb 500 kr., leveringsgebyr afhænger af zoner, pant lægges til.</li>
+</ul>
+<h3 id="fra-model-til-database-218">Fra model til database (2.1.8)</h3>
+<p class="kilde b-kursus"><span class="badge">Kursusmateriale</span> <em>Kilde: 2.1.8 - Datamodellering og MySQL, slide 4; 2.1.3 - Databehandling, slide 27</em></p>
+<table>
+<thead>
+<tr>
+<th>Model</th>
+<th>Database</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Entitet</td>
+<td>Tabel</td>
+</tr>
+<tr>
+<td>Attribut</td>
+<td>Kolonne</td>
+</tr>
+<tr>
+<td>Forekomst/instans</td>
+<td>Række</td>
+</tr>
+<tr>
+<td>Relation</td>
+<td>Fremmednøgle</td>
+</tr>
+</tbody>
+</table>
+<h3 id="notation">Notation</h3>
+<p class="kilde b-kursus"><span class="badge">Kursusmateriale</span> <em>Kilde: 2.1.3 - Databehandling, slide 31 (PlantText) og 32 (MySQL Workbench)</em></p>
+<p>Datamodeller blev tegnet i PlantText (tekstbaseret UML/ER) og som relationer i MySQL Workbench (EER-diagram). Entiteten Kurv indgår i eksemplet.</p>
+<h2 id="begreber">Begreber</h2>
+<ul>
+<li><strong>Forretningsobjekt</strong> – begreb fra forretningen, der har identitet og er relevant.</li>
+<li><strong>Klasse/objekt</strong> – skabelon vs. konkret forekomst.</li>
+<li><strong>Entitet/attribut</strong> – det vi gemmer data om / dets egenskaber.</li>
+<li><strong>Relation</strong> – forbindelse mellem entiteter.</li>
+<li><strong>Primærnøgle (PK)</strong> – kolonne(r), der entydigt identificerer en række.</li>
+<li><strong>Fremmednøgle (FK)</strong> – kolonne, der peger på en andens primærnøgle og implementerer relationen.</li>
+<li><strong>Forretningsregel</strong> – virksomhedens regel, som modellen afspejler.</li>
+</ul>
+<h2 id="eksempler">Eksempler</h2>
+<p class="kilde b-forslag"><span class="badge">Forslag</span> <em>Kilde: 2.1.3 - Databehandling, slide 34-35 (opgaven) og Kurv - nemlig.com, side 1; selve modelbuddet nedenfor er udenfor kursusmateriale – forslag</em></p>
+<p>Bud på model for nemlig.com-kurven:</p>
+<ul>
+<li><strong>Kunde</strong>(kunde_id, navn, adresse) 1 — N <strong>Ordre</strong>(ordre_id, dato, leveringsgebyr, pakkegebyr)</li>
+<li><strong>Ordre</strong> 1 — N <strong>Ordrelinje</strong>(antal, pris) N — 1 <strong>Vare</strong>(vare_id, navn, vægt, enhedspris, pant)
+Struktur: kolonnerne. Data: "Rød grapefrugt-sodavand, 1 l, 75,00 kr. (Mix 2 stk.)". CVR-registret bruges også som eksempel på en datamodel med relationer i praksis (2.1.8, slide 11-14): virksomhed (CVR-nr.) 1 — N produktionsenhed (P-nr., 10 cifre); person relateret til virksomhed(er) – "rollen er en relation, ikke en egenskab".</li>
+</ul>
+<h2 id="husk-til-eksamen">Husk til eksamen</h2>
+<ul>
+<li>Vis, at du kan gå fra forretningsobjekt → entitet → tabel og begrunde valg (identitet, mange, relevans, gentagelse).</li>
+<li>Angiv altid kardinalitet og kontrollér "kan den eksistere uden den anden?".</li>
+<li>Typisk fejl: at blande entitet og forekomst, eller at lave en entitet ud af "systemet".</li>
+<li>Kobling: forretningsregler påvirker både datamodel, UI og SQL-constraints.</li>
+</ul>
+<h2 id="selvtest">Selvtest</h2>
+<ol>
+<li>Hvilke fire spørgsmål afgør, om noget er et forretningsobjekt?</li>
+<li>Hvad er forskellen på klasse og objekt? Giv et eksempel.</li>
+<li>Forklar relationen mellem Kunde og Ordre og kardinaliteten.</li>
+<li>Hvordan oversættes entitet, attribut, forekomst og relation til databasebegreber?</li>
+<li>Hvem bestemmer, beskriver og håndhæver forretningsreglerne?</li>
+</ol>
+<h2 id="referencer">Referencer</h2>
+<p><strong>Kursusfiler</strong></p>
+<ul>
+<li>2.1.3 - Databehandling (slide 15-21, 23-29, 31-32, 34-36)</li>
+<li>2.1.8 - Datamodellering og MySQL (slide 4, 9-14)</li>
+<li>Kurv - nemlig.com - Online supermarked - Dagligvarer på nettet (side 1)</li>
+</ul>
+<p><strong>Litteratur (APA)</strong></p>
+<ul>
+<li>Ingen selvstændig litteraturliste-titel knytter sig til dette emne i kursusmaterialet; begreberne stammer fra slides. CVR: Erhvervsstyrelsen, <em>Om CVR</em> (https://datacvr.virk.dk/artikel/om-cvr; link angivet i 2.1.8, slide 10).</li>
+</ul>
+<p class="src">Kilder: 2.1.3 - Databehandling.pdf (slide 15-21, 23-29, 31-32, 34-36); 2.1.8 - Datamodellering og MySQL.pdf (slide 4, 9-14); Kurv - nemlig.com - Online supermarked - Dagligvarer på nettet.pdf (side 1)</p><div class="pn"><a href="data-og-abstraktion.html">← Data, struktur og abstraktion</a><a href="datamodellering-mysql-sql.html">Fra datamodel til database – MySQL, SQL og JOINs →</a></div></article></div></main>
+<footer class="wrap foot">Lavet ud fra undervisningsmaterialet i itslearning. Tjek altid originalkilden og de officielle krav (studieordning, WISEflow) – denne side er en genopfriskning, ikke facit.</footer>
+<script src="../assets/index.js"></script><script src="../assets/app.js"></script></body></html>

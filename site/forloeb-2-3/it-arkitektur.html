@@ -1,0 +1,105 @@
+<!doctype html><html lang="da"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>IT-arkitektur som fundament – client-server, 3-tier, REST og API · 2. semester – Videnbase</title>
+<link rel="stylesheet" href="../assets/style.css"></head>
+<body data-root="../">
+<header class="top"><div class="wrap bar">
+<a class="brand" href="../index.html"><span class="logo">Ø/IT</span><span><b>2. semester – Videnbase</b><small>PBA i Økonomi og IT · Efterår 2026</small></span></a>
+<nav><a href="../index.html">Forside</a><a href="../emner.html">Alle emner</a><a href="../begreber.html">Begreber</a><a href="../vaerktoejer.html">Værktøjer</a><a href="../eksamen.html">Eksamen</a><a href="../litteratur.html">Litteratur</a><a href="../uddannelsen.html">Uddannelsen</a></nav>
+<div class="modnav"><a href="../forloeb-2-1/index.html">2.1</a><a href="../forloeb-2-2/index.html">2.2</a><a href="../forloeb-2-3/index.html">2.3</a><a href="../forloeb-2-4/index.html">2.4</a></div>
+<div class="searchbox"><input id="q" type="search" placeholder="Søg i teorier, modeller, begreber…" autocomplete="off"><div id="results" hidden></div></div>
+</div></header>
+<main class="wrap"><div class="topicpage"><aside class="side"><a class="back" href="index.html">← 2.3 Relationen mellem forretning og IT</a><a href="digitale-konkurrenceformer.html">Digitale konkurrenceformer og platforme</a><a href="it-lederskab-carr.html">IT-lederskab og Carr – &quot;IT Doesn&#x27;t Matter&quot;</a><a href="critical-big-data.html">Critical Big Data Management</a><a href="mergers-acquisitions.html">Mergers &amp; Acquisitions (M&amp;A)</a><a href="post-merger-integration-7s.html">Post-merger integration, kultur (CVF) og McKinsey 7S</a><a href="partnering-offshoring-lukning.html">Partnering, outsourcing/offshoring, kontrakter og projektlukning</a><a href="dynamic-capabilities-rbv.html">Dynamic Capabilities og Resource-Based View</a><a href="cbmi-circular-business.html">Circular Business Model Innovation (CBMI)</a><a href="creating-shared-value.html">Creating Shared Value (CSV) og CSR</a><a href="it-arkitektur.html" class=on>IT-arkitektur som fundament – client-server, 3-tier, REST og API</a><a href="enterprise-architecture.html">Enterprise Architecture (EA)</a><a href="vidensstyring-modenhed.html">Vidensstyring, SECI og modenhedsmodeller</a><a href="change-management.html">Change management – Satir, Lewin, Kotter, Huy og Design Theory Nexus</a><a href="forretningsprocesser-systemlandskaber.html">Forretningsprocesser, systemlandskaber og sekvensdiagrammer</a><a href="digital-transformation-losningsarkitektur.html">Digital transformation og løsningsarkitektur</a><a href="rapportskrivning-projektarbejde.html">Rapportskrivning og projektarbejde (inkl. Grant Thornton-casen)</a></aside>
+<article class="doc"><span class="pill">2.3</span><h1>IT-arkitektur som fundament – client-server, 3-tier, REST og API</h1><p class="lead">Hvordan en digital løsning er opbygget teknisk: filformater, client-server, 3-tier, REST/API, gateways og mikrotjenester. Bro fra database (2.1) og applikation (2.2) til virksomhedens systemer.</p>
+<p class="legend">Kildemærker: <span class="badge" style="background:#e6f4ea;color:#1e6b34">Kursusmateriale</span><span class="badge" style="background:#fff4d6;color:#8a5a00">Forslag</span><span class="badge" style="background:#e8edfb;color:#2a4a9a">Uden for kursusmateriale</span><span class="badge" style="background:#fde8e8;color:#9a2a2a">Kilde ikke fastslået</span></p>
+<div class="tags"><span class=tag>client-server</span><span class=tag>3-tier</span><span class=tag>REST</span><span class=tag>API</span><span class=tag>HTTP</span><span class=tag>JSON</span><span class=tag>XML</span><span class=tag>microservices</span><span class=tag>API gateway</span><span class=tag>file formats</span><span class=tag>stateless</span><span class=tag>Flask</span><span class=tag>MCBL</span></div><h2 id="kernen">Kernen</h2>
+<p>Forløbet går fra <em>forretning som data</em> (ER, SQL) over <em>data i en digital løsning</em> (UI, logik, DB) til <em>løsning i virksomheden</em>. Arkitektur beskriver, hvordan delene kommunikerer.</p>
+<p class="kilde b-kursus"><span class="badge">Kursusmateriale</span> <em>Kilde: 2.3.9 - IT-arkitektur som fundament, slide 2 (dagens spørgsmål: hvordan hænger delene i en webapplikation sammen, og hvordan beskriver vi dem som IT-arkitektur?), slide 4–6 (brobygning).</em></p>
+<p>Brobygning (slide 4–6): <strong>2.1</strong> forretningen som data – forretningsobjekter, relationer, datamodeller, SQL; <strong>2.2</strong> data i en digital løsning – brugergrænseflade, applikationslogik og database, UX, iMotions, tre lag, HTML/CSS; <strong>2.3</strong> fra løsning til virksomhed – processer, data, systemer, integrationer og afhængigheder.</p>
+<h2 id="teorier-og-modeller">Teorier og modeller</h2>
+<h3 id="filformater">Filformater</h3>
+<p class="kilde b-kursus"><span class="badge">Kursusmateriale</span> <em>Kilde: 2.3.9 - IT-arkitektur som fundament, slide 12–19 (tekst/binær: slide 12–15; standardisering: slide 16; tidslinje: slide 17)</em></p>
+<ul>
+<li><strong>Tekst</strong>: .txt, .csv, .json, .xml, .html, .sql, .md.</li>
+<li><strong>Binære</strong>: .mp4, .jpg/.png, .docx/.xlsx/.pptx (zip + XML), .pdf, .exe/.app, .zip.</li>
+<li>Standardisering: IETF (RFC), W3C, ISO. Tidslinje: HTML 1989, XML 1.0 1998, JSON 2001 (Crockford), AJAX 2005, HTML5 2014, JSON RFC 8259/ECMA-404 2017.</li>
+</ul>
+<h3 id="client-server">Client-server</h3>
+<p class="kilde b-kursus"><span class="badge">Kursusmateriale</span> <em>Kilde: 2.3.9 - IT-arkitektur som fundament, slide 22; JENR (2024) frit efter Teknologisk Institut, slide 21</em></p>
+<p>Klienter sender requests via UI; servere leverer ressourcer/data (fx Netflix).</p>
+<h3 id="3-tier">3-tier</h3>
+<p class="kilde b-ekstern"><span class="badge">Uden for kursusmateriale</span> <em>Kilde: 2.3.9 - IT-arkitektur som fundament, slide 23 (definition af tier som logisk lag); "adskillelse giver udskiftelighed, skalerbarhed og ansvarsfordeling" er udenfor kursusmateriale – almen faglig viden</em></p>
+<p>Tier = logisk lag: <strong>presentation</strong> (UI), <strong>logic</strong> (applikation), <strong>data</strong> (database). Adskillelse giver udskiftelighed, skalerbarhed og klar ansvarsfordeling.</p>
+<h3 id="rest-representational-state-transfer">REST (Representational State Transfer)</h3>
+<p class="kilde b-ekstern"><span class="badge">Uden for kursusmateriale</span> <em>Kilde: 2.3.9 - IT-arkitektur som fundament, slide 25–26 (selvstudie-henvisning: slide 27: LinkedIn Learning "Learning REST APIs"); metodetabellen med hent/opret/opdatér/slet er udenfor kursusmateriale – almen faglig viden (slides nævner kun navnene GET, POST, PUT, DELETE)</em></p>
+<p>Arkitekturstil over HTTP – ikke en teknologi. Principper: klient/server adskilt, <strong>stateless</strong>, ressourcer via URL/URI (fx <code>/produkter</code>), standardmetoder <strong>GET/POST/PUT/DELETE</strong>. "Limen mellem lagene"; svar typisk JSON.</p>
+<table>
+<thead>
+<tr>
+<th>Metode</th>
+<th>Betydning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GET</td>
+<td>hent</td>
+</tr>
+<tr>
+<td>POST</td>
+<td>opret</td>
+</tr>
+<tr>
+<td>PUT</td>
+<td>opdatér</td>
+</tr>
+<tr>
+<td>DELETE</td>
+<td>slet</td>
+</tr>
+</tbody>
+</table>
+<h3 id="api-gateway-og-mikrotjenester">API Gateway og mikrotjenester</h3>
+<p class="kilde b-ekstern"><span class="badge">Uden for kursusmateriale</span> <em>Kilde: udenfor kursusmateriale – almen faglig viden; slide-teksten i 2.3.9 omtaler hverken API gateway eller mikrotjenester (gateway indgår kun som forberedelsesmateriale i planen)</em></p>
+<p>API gateway = fælles indgang, der router, autentificerer og samler kald til flere tjenester. Mikrotjenester = applikationen opdelt i små, selvstændige tjenester med egne API'er (kontrast: monolit). (Forberedelsesmateriale i planen; uddybes med standardviden.)</p>
+<h2 id="begreber">Begreber</h2>
+<ul>
+<li><strong>Endpoint</strong> – URL der udstiller en funktion.</li>
+<li><strong>Stateless</strong> – serveren gemmer ikke klientens tilstand mellem kald.</li>
+<li><strong>JSON</strong> – letvægts tekstformat med nøgle/værdi.</li>
+<li><strong>Tier vs. layer</strong> – her: logisk lag.</li>
+</ul>
+<h2 id="eksempler">Eksempler</h2>
+<p class="kilde b-kursus"><span class="badge">Kursusmateriale</span> <em>Kilde: 2.3.9 - IT-arkitektur som fundament, slide 29–30; mcbl-jenr-v1106b.zip (cozy_library_app.py, mcbl_ddl.sql, mcbl_dml.sql)</em></p>
+<p>MyCozyBookLibrary (Flask: <code>cozy_library_app.py</code>, <code>mcbl_ddl.sql</code>, <code>mcbl_dml.sql</code>, 20 bøger). Opgaver: kør lokalt, find og forklar API-endpoints, foreslå nyt endpoint, tegn ER- og sekvensdiagram for ét API-kald.</p>
+<pre><code>GET /books  -&gt;  App-logik  -&gt;  SELECT * FROM books  -&gt;  JSON-liste
+</code></pre>
+<h2 id="husk-til-eksamen">Husk til eksamen</h2>
+<ul>
+<li>Forklar hvert lag og hvad der sker ved ét kald.</li>
+<li>Skeln ER (data) fra sekvens (kommunikation).</li>
+<li>Kobling: forretningsprocesser/systemlandskaber, EA (Systems &amp; Applications-laget).</li>
+</ul>
+<h2 id="selvtest">Selvtest</h2>
+<ol>
+<li>Hvad er de tre tiers?</li>
+<li>Hvorfor siges REST at være stateless?</li>
+<li>Hvad gør GET/POST/PUT/DELETE?</li>
+<li>Hvad er forskellen på monolit og mikrotjenester? Hvad gør en API gateway?</li>
+<li>Forskel på tekst- og binære filformater?</li>
+<li>Hvem standardiserer henholdsvis HTML, XML/JSON og PDF?</li>
+</ol>
+<h2 id="referencer">Referencer</h2>
+<p>Kursusfiler:</p>
+<ul>
+<li>2.3.9 - IT-arkitektur som fundament.pdf (slide 1–31)</li>
+<li>mcbl-jenr-v1106b.zip (MyCozyBookLibrary)</li>
+</ul>
+<p>Standarder og kilder nævnt i slides (slide 18–19):</p>
+<ul>
+<li>IETF RFC 4180 (CSV), RFC 8259 (JSON), RFC 6350 (vCard), RFC 5545 (iCalendar); W3C: XML-specifikationen; WHATWG: HTML Living Standard; ISO 32000-1:2008 (PDF); ISO/IEC 26300:2006 (ODF).</li>
+<li>JENR (2024), frit efter Teknologisk Institut samt fagbeskrivelsen i gældende studieordning (slide 21).</li>
+</ul>
+<p class="src">Kilder: 2.3.9 - IT-arkitektur som fundament.pdf; mcbl-jenr-v1106b.zip (MyCozyBookLibrary); JENR (2024) frit efter Teknologisk Institut</p><div class="pn"><a href="creating-shared-value.html">← Creating Shared Value (CSV) og CSR</a><a href="enterprise-architecture.html">Enterprise Architecture (EA) →</a></div></article></div></main>
+<footer class="wrap foot">Lavet ud fra undervisningsmaterialet i itslearning. Tjek altid originalkilden og de officielle krav (studieordning, WISEflow) – denne side er en genopfriskning, ikke facit.</footer>
+<script src="../assets/index.js"></script><script src="../assets/app.js"></script></body></html>

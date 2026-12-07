@@ -1,0 +1,237 @@
+<!doctype html><html lang="da"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Customer focus og cost management · 2. semester – Videnbase</title>
+<link rel="stylesheet" href="../assets/style.css"></head>
+<body data-root="../">
+<header class="top"><div class="wrap bar">
+<a class="brand" href="../index.html"><span class="logo">Ø/IT</span><span><b>2. semester – Videnbase</b><small>PBA i Økonomi og IT · Efterår 2026</small></span></a>
+<nav><a href="../index.html">Forside</a><a href="../emner.html">Alle emner</a><a href="../begreber.html">Begreber</a><a href="../vaerktoejer.html">Værktøjer</a><a href="../eksamen.html">Eksamen</a><a href="../litteratur.html">Litteratur</a><a href="../uddannelsen.html">Uddannelsen</a></nav>
+<div class="modnav"><a href="../forloeb-2-1/index.html">2.1</a><a href="../forloeb-2-2/index.html">2.2</a><a href="../forloeb-2-3/index.html">2.3</a><a href="../forloeb-2-4/index.html">2.4</a></div>
+<div class="searchbox"><input id="q" type="search" placeholder="Søg i teorier, modeller, begreber…" autocomplete="off"><div id="results" hidden></div></div>
+</div></header>
+<main class="wrap"><div class="topicpage"><aside class="side"><a class="back" href="index.html">← 2.2 Projektstyring og IT</a><a href="investering-kapitalvaerdi.html">Investeringskalkuler og kapitalværdimetoden (NPV)</a><a href="intern-rente-irr.html">Intern rente (IRR) og kritisk værdi</a><a href="payback.html">Payback-metoden (statisk og dynamisk tilbagebetalingstid)</a><a href="foelsomhedsanalyse-maalsoegning.html">Følsomhedsanalyse og målsøgning i Excel</a><a href="cost-benefit-analyse.html">Cost-Benefit-analyse (CBA) i 6 trin</a><a href="risikostyring.html">Risikostyring og kvalitetssikring i projekter</a><a href="data-privacy.html">Data privacy – Danezis &amp; Gürses&#x27; tre linser og Nadon et al. (2018)</a><a href="brugeroplevelser-imotions.html">Brugeroplevelser, eye tracking/iMotions og kundefeedback (VoC)</a><a href="konsulentpraesentation.html">Konsulentpræsentation – Pyramid Principle, struktur og argumentation</a><a href="supply-chain-grundbegreber.html">Supply chain management – grundbegreber</a><a href="upstream-downstream-purchasing.html">Upstream, downstream og purchasing</a><a href="customer-focus-cost-management.html" class=on>Customer focus og cost management</a><a href="lean-muda-returlogistik-esg.html">Lean, muda, returlogistik og Hines et al. (2004)</a><a href="html-webarkitektur.html">HTML og webarkitektur</a><a href="python-terminal-pip.html">Python, terminal, pip/PyPI og IPO-modellen</a><a href="flask-crud-mysql.html">Flask, templates, 3-tier, CRUD og MySQL</a><a href="satair-casen.html">Satair-casen – tilgang og relevante modeller</a></aside>
+<article class="doc"><span class="pill">2.2</span><h1>Customer focus og cost management</h1><p class="lead">Kundeorientering (Kano, segmentering, servicekvalitet, gap-analyse, CRM) og omkostningsstyring (faste/variable omkostninger, ROI, DuPont, TCO) i supply chain-sammenhæng.</p>
+<p class="legend">Kildemærker: <span class="badge" style="background:#e6f4ea;color:#1e6b34">Kursusmateriale</span><span class="badge" style="background:#fff4d6;color:#8a5a00">Forslag</span><span class="badge" style="background:#e8edfb;color:#2a4a9a">Uden for kursusmateriale</span><span class="badge" style="background:#fde8e8;color:#9a2a2a">Kilde ikke fastslået</span></p>
+<div class="tags"><span class=tag>customer focus</span><span class=tag>Kano model</span><span class=tag>segmentation</span><span class=tag>quality gap model</span><span class=tag>gap analysis</span><span class=tag>CRM</span><span class=tag>bow tie</span><span class=tag>diamond</span><span class=tag>ROI</span><span class=tag>DuPont</span><span class=tag>fixed costs</span><span class=tag>variable costs</span><span class=tag>total cost of ownership</span><span class=tag>service quality</span></div><h2 id="kernen">Kernen</h2>
+<p class="kilde b-kursus"><span class="badge">Kursusmateriale</span> <em>Kilde: 2.2.6 - Customer Focus &amp; Cost Management.pdf, s. 19-21, 36-39</em></p>
+<p>Supply chains skal levere det, kunden værdsætter, til en omkostning der giver afkast. Dagens emner (s. 19): marketingperspektivet, segmentering, servicekvalitet, gap-analyse, værdiskabelse og portfolio-mål. Marketing er "den filosofi, der integrerer de forskellige aktiviteter og funktioner i netværket; tilfredse (slut)kunder ses som den eneste kilde til profit, vækst og sikkerhed" (Doyle, 1994, s. 21). Materialer og færdigvarer flyder kun gennem kæden på grund af kundeadfærd i enden af kæden (s. 39).</p>
+<p><strong>Customer vs. consumer</strong> (s. 36-37): <em>customers</em> er personer/virksomheder, der <strong>køber</strong> (erhverver og betaler) produktet; <em>consumers</em> er dem, der <strong>bruger</strong> produktet (kan også være kunder). Kundens forventninger vokser pga. bedre almen uddannelse, bedre evne til at skelne mellem alternativer og eksponering for livsstil i medierne (s. 38).</p>
+<h2 id="teorier-og-modeller">Teorier og modeller</h2>
+<h3 id="kano-model">Kano-model</h3>
+<p class="kilde b-kursus"><span class="badge">Kursusmateriale</span> <em>Kilde: 2.2.6 - Customer Focus &amp; Cost Management.pdf, s. 49-64</em></p>
+<p>Teori om produktudvikling og kundetilfredshed udviklet i 1980'erne af professor Noriaki Kano; klassificerer kundepræferencer i <strong>fem kategorier</strong> (s. 50). Vi opfatter ofte tilfredshed som lineær funktion af antal features; Kano får os til at revidere det (s. 53). Advarsel: <strong>feature creep</strong> (s. 54) og <strong>Edsel</strong> (1957) som produkt, der ikke levede op til forventningerne – Ford tabte 250 mio. USD (s. 56). Overblik (s. 57): <em>Basic</em> (forventes; svært at identificere), <em>Excitement/delighter</em> (nye behov giver højere tilfredshed; kan over tid blive basic), <em>Performance</em> (lineær sammenhæng, fx km/l).</p>
+<table>
+<thead>
+<tr>
+<th>Kategori</th>
+<th>Betydning</th>
+<th>Slide-eksempel</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. Must-be</td>
+<td>Forventes/tages for givet; godt udført = neutral, dårligt = meget utilfreds; "adgangsbillet" til markedet (s. 60)</td>
+<td>Duff-øl skal smage godt</td>
+</tr>
+<tr>
+<td>2. One-dimensional</td>
+<td>Tilfredshed når opfyldt, utilfredshed når ikke (s. 61)</td>
+<td>10 % mere mælk for samme pris vs. kun 6 %</td>
+</tr>
+<tr>
+<td>3. Attractive</td>
+<td>Giver tilfredshed, men ikke utilfredshed hvis fraværende; uventet, ofte ikke udtalt (s. 62)</td>
+<td>Kopholder på barnevogn</td>
+</tr>
+<tr>
+<td>4. Indifferent</td>
+<td>Hverken tilfredshed eller utilfredshed (s. 63)</td>
+<td>Voksbelægning på mælkekarton; komponentplacering i iPhone</td>
+</tr>
+<tr>
+<td>5. Reverse</td>
+<td>Høj opfyldelse giver utilfredshed fordi kunder er forskellige (s. 64)</td>
+<td>Nogle vil have basismodellen frem for mange features</td>
+</tr>
+</tbody>
+</table>
+<h3 id="segmentering">Segmentering</h3>
+<p class="kilde b-kursus"><span class="badge">Kursusmateriale</span> <em>Kilde: 2.2.6 - Customer Focus &amp; Cost Management.pdf, s. 65-70; Kotler (1996); Ernst &amp; Young (2012)</em></p>
+<p>"Segmentering opdeler købere i grupper baseret på deres viden, holdninger, brug eller respons på produktet" (Kotler, 1996, s. 66). Segmentering er en stærk bro mellem marketing og logistik – ikke kun en marketingopgave (s. 66). Eksempel: hver iPhone-model rettes mod et segment (s. 68). Forskelle mellem forbruger- og industrimarkeder (s. 69):</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Forbruger</th>
+<th>Industri</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Kunder</td>
+<td>Mange, spredte</td>
+<td>Få, koncentrerede</td>
+</tr>
+<tr>
+<td>Marked</td>
+<td>Betjenes via detail/distributører</td>
+<td>Afledt efterspørgsel; lang, kompleks kæde</td>
+</tr>
+<tr>
+<td>Købsadfærd</td>
+<td>Individ-/familiebeslutning</td>
+<td>Gruppebeslutning, formelle procedurer, høj køberstyrke</td>
+</tr>
+<tr>
+<td>Produkter</td>
+<td>Standard; positioneret på følelser</td>
+<td>Teknisk komplekse, specifikationer, skræddersyede</td>
+</tr>
+<tr>
+<td>Pris</td>
+<td>Lav enhedspris, ingen forhandling</td>
+<td>Høj enhedspris, udbud og forhandling</td>
+</tr>
+<tr>
+<td>Promotion</td>
+<td>Massemedier, brand</td>
+<td>Personligt salg, omdømme</td>
+</tr>
+<tr>
+<td>Place</td>
+<td>Etableret detailkæde, lager, sæson</td>
+<td>Direkte, made to order</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Supply chain segmentation</strong> (s. 70-71, Ernst &amp; Young 2012): kobler virksomhedens mål med fokuserede veje gennem en kompleks kæde; et segment kan tunes til fx kunder der betaler mere for skræddersyet/hurtig levering, højvolumen-lavmargin-produkter hvor laveste pris er afgørende, eller krav om absolut robusthed. Segmentering reducerer kompleksitet, giver bedre beslutningsinformation og øget fleksibilitet.</p>
+<h3 id="servicekvalitet">Servicekvalitet</h3>
+<p class="kilde b-kursus"><span class="badge">Kursusmateriale</span> <em>Kilde: 2.2.6 - Customer Focus &amp; Cost Management.pdf, s. 72-78; Johnston &amp; Clark (2001)</em></p>
+<p>"Service er kombinationen af resultater og oplevelser leveret til og modtaget af slutkunden" (Johnston &amp; Clark, 2001, s. 73). Servicekvalitet er med til at definere kundeloyalitet (hvor længe vi beholder en kunde) og kundetilfredshed (value for money). Hvorfor vender vi tilbage til bestemte virksomheder? Slides nævner: hurtig, kvalitet, brugervenlig, billig, luxury, kundeservice (s. 77) – hele supply chains og strategier bygges omkring én af dem (s. 78).</p>
+<h3 id="gap-analyse">Gap-analyse</h3>
+<p class="kilde b-kursus"><span class="badge">Kursusmateriale</span> <em>Kilde: 2.2.6 - Customer Focus &amp; Cost Management.pdf, s. 80-86</em></p>
+<p>Formål: måle forskellen mellem nuværende og ønsket situation ("what is" vs. "what ought to be") og lukke gabene (s. 80). Metode (s. 82-83): beskriv <strong>AS-IS</strong> (mål og performance), identificér faktorer for fremtidig situation, vurdér mål mod faktisk performance; kan gøres for hele virksomheden eller pr. afdeling. Kræver: performancemål, data til nøgletal, aftalt tidsramme, mål for fremtiden. Fordele (s. 85): bevidsthed om nuværende performance og klare, målbare mål. Output (s. 86): input til supply chain-strategi og diskussion af rodårsager.</p>
+<p>Eksempel (s. 84):</p>
+<table>
+<thead>
+<tr>
+<th>Måling</th>
+<th>Mål</th>
+<th>Realiseret</th>
+<th>Gap</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Leveringstid</td>
+<td>12 dage</td>
+<td>20 dage</td>
+<td>8 dage</td>
+</tr>
+<tr>
+<td>Lead time</td>
+<td>2 dage</td>
+<td>7 dage</td>
+<td>5 dage</td>
+</tr>
+<tr>
+<td>Lageromsætning</td>
+<td>12 gange</td>
+<td>6 gange</td>
+<td>6 gange</td>
+</tr>
+<tr>
+<td>Kvalitet</td>
+<td>99 %</td>
+<td>94 %</td>
+<td>5 %</td>
+</tr>
+<tr>
+<td>Spild (scrap)</td>
+<td>1 %</td>
+<td>4 %</td>
+<td>3 %</td>
+</tr>
+</tbody>
+</table>
+<p>Megen innovation udspringer af andre virksomheders supply chain-gaps (s. 81).</p>
+<h3 id="quality-gap-model">Quality gap model</h3>
+<p class="kilde b-kursus"><span class="badge">Kursusmateriale</span> <em>Kilde: 2.2.6 - Customer Focus &amp; Cost Management.pdf, s. 87-89; modellen er en figur, teksten er udtrukket delvist</em></p>
+<p>Figuren (s. 87) har leverandørsiden (service specification, service delivery) og kundesiden (expected service, perceived service). Slide-teksten angiver: Gap 1 = forskel mellem forventninger og specifikationer; Gap 2 = forskel mellem det opstillede og leverede; Gap 3 = forskel mellem forventet og leveret; Gap 4 = forskel mellem leverandørens og kundens opfattelse af leveringen. En gap kan opstå i enhver fase af kæden (s. 89). <em>Bemærk:</em> tekstudtrækket af figuren er rodet, så placeringen af gap 2-4 er ikke fuldt sikker; den klassiske SERVQUAL-formulering (Parasuraman m.fl.) afviger lidt. <em>Kilde for den klassiske formulering: udenfor kursusmateriale.</em></p>
+<h3 id="crm-bow-tie-vs-diamond">CRM: bow tie vs. diamond</h3>
+<p class="kilde b-kursus"><span class="badge">Kursusmateriale</span> <em>Kilde: 2.2.6 - Customer Focus &amp; Cost Management.pdf, s. 90-94</em></p>
+<p>CRM-princippet: alle strategier udvides løbende for at styrke kundeloyalitet; tættere samarbejde giver højere exit-barrierer (s. 90).</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Bow tie</th>
+<th>Diamond</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Tilgang</td>
+<td>Transaktionel, ét kontaktpunkt mellem virksomhed og interessent (s. 93)</td>
+<td>System-/teamtilgang, mange kontaktpunkter (s. 94)</td>
+</tr>
+<tr>
+<td>Optimering</td>
+<td>Ved transaktionen, inden for en funktionel silo; traditionelt</td>
+<td>På tværs af kontaktpunkterne i hele relationen; multi- og tværfunktionelt</td>
+</tr>
+</tbody>
+</table>
+<h3 id="roi-og-dupont">ROI og DuPont</h3>
+<p class="kilde b-kursus"><span class="badge">Kursusmateriale</span> <em>Kilde: 2.2.6 - Customer Focus &amp; Cost Management.pdf, s. 96-99</em></p>
+<p><strong>ROI (%) = 100 × Profit / Capital employed</strong> (s. 96). ROI/ROE er udbredt til at vurdere shareholder value.</p>
+<p><strong>DuPont-modellen</strong> (s. 98-99): metode til at nedbryde ROE i tre dele; navnet stammer fra DuPont Corporation, der brugte formlen fra 1920'erne. ROE påvirkes af: driftseffektivitet (nettoprofitmargin), aktivudnyttelse (samlet aktivomsætning) og finansiel gearing (equity multiplier). Hvis ROE er utilfredsstillende, hjælper analysen med at finde den underpræsterende del.</p>
+<p class="kilde b-ekstern"><span class="badge">Uden for kursusmateriale</span> <em>Kilde: udenfor kursusmateriale – almen faglig viden (DuPont):</em> ROE = nettomargin × aktivomsætning × equity multiplier.</p>
+<h3 id="faste-vs-variable-omkostninger-og-tco">Faste vs. variable omkostninger og TCO</h3>
+<p><em>Kilde: 2.2.6 - Customer Focus &amp; Cost Management.pdf, s. 100-104; uddybning udenfor kursusmateriale – almen faglig viden</em></p>
+<p>Faste omkostninger er uafhængige af produktions-/salgsvolumen; variable varierer med volumen (s. 100). Slides har "very important tools alert" og illustrerer lave vs. høje faste omkostninger (s. 101-103, figurer ikke tekstudtrækkelige). <em>Almen viden:</em> høje faste omkostninger giver højere break-even og større volumenafhængighed. <strong>TCO</strong> (s. 104: kun overskrift): alle omkostninger over levetid – indkøb, drift, vedligehold, bortskaffelse (almen viden). Bruges i Apple-øvelsen (s. 105-106).</p>
+<h2 id="begreber">Begreber</h2>
+<p class="kilde b-ekstern"><span class="badge">Uden for kursusmateriale</span> <em>Kilde: 2.2.6 - Customer Focus &amp; Cost Management.pdf, s. 36-37, 80, 90-94; order winners/qualifiers er udenfor kursusmateriale – almen faglig viden</em></p>
+<ul>
+<li><strong>Customer / consumer</strong> (s. 36-37), <strong>gap</strong> (s. 80), <strong>CRM</strong> (s. 90), <strong>TCO</strong> (s. 104).</li>
+<li><strong>Order winners vs. qualifiers</strong> – almen viden, ikke i slides.</li>
+<li><strong>McDonald's</strong> som "supply chain champion": producerer intet selv, men kontrakter med leverandører – mere et web end en kæde (s. 47).</li>
+</ul>
+<h2 id="eksempler">Eksempler</h2>
+<p class="kilde b-forslag"><span class="badge">Forslag</span> <em>Kilde: 2.2.6 - Customer Focus &amp; Cost Management.pdf, s. 5-17, 42-43, 47, 84; Satair-Kano er forslag</em></p>
+<ul>
+<li>Aktuelle markedsforstyrrelser: toldkrig, Hormuz-strædet (ca. 20 % af global olieproduktion, s. 8-9), Suez-blokaden (ordrevolumen +281 % år over år, s. 43).</li>
+<li>Gap-analyse (s. 84, se tabel ovenfor).</li>
+<li>Forslag, Satair: præcis AOG-levering = must-be; proaktiv statusinformation = attractive.</li>
+</ul>
+<h2 id="husk-til-eksamen">Husk til eksamen</h2>
+<ul>
+<li>Klassificér feedback efter Kano.</li>
+<li>Brug gap-analyse til at kvantificere afstand til mål.</li>
+<li>Kobl til CBA (ROI) og Lean.</li>
+</ul>
+<h2 id="selvtest">Selvtest</h2>
+<ol>
+<li>Forklar Kanos fem kategorier. (s. 60-64)</li>
+<li>Hvad er forskellen på customer og consumer? (s. 36-37)</li>
+<li>Hvilke tre faktorer påvirker ROE ifølge DuPont? (s. 99)</li>
+<li>Hvad dækker TCO? (s. 104)</li>
+<li>Bow tie vs. diamond? (s. 93-94)</li>
+<li>Hvilke fire ting kræves for at lave en gap-analyse? (s. 83)</li>
+<li>Hvad er supply chain segmentation, og hvorfor bruges det? (s. 70-71)</li>
+</ol>
+<h2 id="referencer">Referencer</h2>
+<p><strong>Kursusfiler</strong></p>
+<ul>
+<li>2.2.6 - Customer Focus &amp; Cost Management.pdf (Nadon, 2025)</li>
+</ul>
+<p><strong>Litteratur (nævnt i slides)</strong></p>
+<ul>
+<li>Dinitzen, B., Bohlbro, H., &amp; Bohlbro, D. (2013). <em>Value-Added Logistics in Supply Chain Management</em>. Aarhus: Academica.</li>
+<li>Chopra, S., &amp; Meindl, P. (2013). <em>Supply Chain Management: Strategy, Planning, and Operation</em> (5th ed.). Boston: Pearson. (Slides: "Sunil, C., &amp; Meindl P.")</li>
+<li>Doyle (1994) – citat s. 21; Kotler (1996) – s. 66; Johnston &amp; Clark (2001) – s. 73; Ernst &amp; Young (2012) – s. 71. Fulde referencer er ikke angivet på slides.</li>
+</ul>
+<p class="src">Kilder: 2.2.6 - Customer Focus &amp; Cost Management.pdf; Doyle (1994); Kotler (1996); Johnston &amp; Clark (2001); Ernst &amp; Young (2012); Dinitzen, Bohlbro &amp; Bohlbro (2013); Chopra &amp; Meindl (2013)</p><div class="pn"><a href="upstream-downstream-purchasing.html">← Upstream, downstream og purchasing</a><a href="lean-muda-returlogistik-esg.html">Lean, muda, returlogistik og Hines et al. (2004) →</a></div></article></div></main>
+<footer class="wrap foot">Lavet ud fra undervisningsmaterialet i itslearning. Tjek altid originalkilden og de officielle krav (studieordning, WISEflow) – denne side er en genopfriskning, ikke facit.</footer>
+<script src="../assets/index.js"></script><script src="../assets/app.js"></script></body></html>

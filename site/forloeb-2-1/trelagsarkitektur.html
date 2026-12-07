@@ -1,0 +1,206 @@
+<!doctype html><html lang="da"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Trelagsarkitektur (webarkitektur) · 2. semester – Videnbase</title>
+<link rel="stylesheet" href="../assets/style.css"></head>
+<body data-root="../">
+<header class="top"><div class="wrap bar">
+<a class="brand" href="../index.html"><span class="logo">Ø/IT</span><span><b>2. semester – Videnbase</b><small>PBA i Økonomi og IT · Efterår 2026</small></span></a>
+<nav><a href="../index.html">Forside</a><a href="../emner.html">Alle emner</a><a href="../begreber.html">Begreber</a><a href="../vaerktoejer.html">Værktøjer</a><a href="../eksamen.html">Eksamen</a><a href="../litteratur.html">Litteratur</a><a href="../uddannelsen.html">Uddannelsen</a></nav>
+<div class="modnav"><a href="../forloeb-2-1/index.html">2.1</a><a href="../forloeb-2-2/index.html">2.2</a><a href="../forloeb-2-3/index.html">2.3</a><a href="../forloeb-2-4/index.html">2.4</a></div>
+<div class="searchbox"><input id="q" type="search" placeholder="Søg i teorier, modeller, begreber…" autocomplete="off"><div id="results" hidden></div></div>
+</div></header>
+<main class="wrap"><div class="topicpage"><aside class="side"><a class="back" href="index.html">← 2.1 Samfundsøkonomiske aspekter og digitale trends</a><a href="data-og-abstraktion.html">Data, struktur og abstraktion</a><a href="forretningsobjekter-entiteter-relationer.html">Forretningsobjekter, klasser, entiteter og relationer (ER)</a><a href="datamodellering-mysql-sql.html">Fra datamodel til database – MySQL, SQL og JOINs</a><a href="trelagsarkitektur.html" class=on>Trelagsarkitektur (webarkitektur)</a><a href="ux-ui-og-figma-prototyper.html">UX, UI, komponentbaseret design og Figma-prototyper</a><a href="projektstyring-grundbegreber.html">Projektstyring – grundbegreber, livscyklus, charter og projektvalg</a><a href="planlaegning-scope-wbs-gantt.html">Planlægning – scope, WBS, milestones, Gantt og trekantsmodellen</a><a href="digital-business-og-ecommerce.html">Digital business og e-commerce (Chaffey)</a><a href="disruptive-innovation.html">Disruptive innovation (Christensen)</a><a href="creator-economy.html">Creator economy (creator-økonomien)</a><a href="web3-blockchain-smart-contracts-nft.html">Web3, blockchain, smart contracts, DAO, NFT og digitale aktiver</a><a href="gamification-og-tokenomics.html">Gamification og tokenomics</a><a href="det-oekonomiske-kredsloeb.html">Det økonomiske kredsløb (circular flow of income)</a><a href="ai-brug-og-regler.html">AI-brug, regler (EK&#x27;s GAI-retningslinjer) og kritisk tilgang</a><a href="case-project-w.html">Case Project W – AreaX, Web3-creatorplatform og opgavens fagområder</a></aside>
+<article class="doc"><span class="pill">2.1</span><h1>Trelagsarkitektur (webarkitektur)</h1><p class="lead">Opdeling af en webløsning i præsentationslag (UI), applikationslag (forretningslogik) og datalag (database). Giver et fælles sprog for, hvordan bruger, applikation og database spiller sammen.</p>
+<p class="legend">Kildemærker: <span class="badge" style="background:#e6f4ea;color:#1e6b34">Kursusmateriale</span><span class="badge" style="background:#fff4d6;color:#8a5a00">Forslag</span><span class="badge" style="background:#e8edfb;color:#2a4a9a">Uden for kursusmateriale</span><span class="badge" style="background:#fde8e8;color:#9a2a2a">Kilde ikke fastslået</span></p>
+<div class="tags"><span class=tag>three-tier architecture</span><span class=tag>trelagsmodel</span><span class=tag>presentation layer</span><span class=tag>application layer</span><span class=tag>data layer</span><span class=tag>request</span><span class=tag>response</span><span class=tag>forretningslogik</span><span class=tag>persistens</span><span class=tag>webarkitektur</span><span class=tag>DBMS</span><span class=tag>SQL</span><span class=tag>MySQL</span><span class=tag>CVR</span><span class=tag>forretningsregler</span></div><h2 id="kernen">Kernen</h2>
+<p>På dag 8 (2.1.8) introduceres webarkitektur, "herunder trelagsmodellen og samspillet mellem brugergrænseflade, applikation og database" (plan for dag 8 i itslearning/content.py). Modellen forklarer, hvad der sker, når en bruger klikker på noget, og hvor i systemet de enkelte ting bor.</p>
+<p class="kilde b-kursus"><span class="badge">Kursusmateriale</span> <em>Kilde: 2.1.8 - Datamodellering og MySQL, slide 6-8 (slide 7 "Arkitektur med tre lag" og slide 8 "Alt kan bygges… 3 lag" er billedslides; selve tegningen er ikke tekstudtrækkelig)</em></p>
+<p>Kæden fra 2.1.3 er den røde tråd: <strong>forretningsobjekter → klasser/objekter → entiteter/relationer → databaser/tabeller</strong>. Trelagsmodellen placerer den sidste del (databasen) som ét af tre lag i en komplet løsning.</p>
+<p class="kilde b-kursus"><span class="badge">Kursusmateriale</span> <em>Kilde: 2.1.3 - Databehandling, slide 8</em></p>
+<h2 id="teorier-og-modeller">Teorier og modeller</h2>
+<h3 id="trelagsmodellen">Trelagsmodellen</h3>
+<p class="kilde b-ekstern"><span class="badge">Uden for kursusmateriale</span> <em>Kilde: 2.1.8 - Datamodellering og MySQL, slide 6-8 (lagnavne og tegning); kolonnen "Typisk teknologi" er udenfor kursusmateriale – almen faglig viden</em></p>
+<table>
+<thead>
+<tr>
+<th>Lag</th>
+<th>Rolle</th>
+<th>Typisk teknologi (standardviden)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Præsentationslag</strong> (brugergrænseflade/UI)</td>
+<td>Det brugeren ser og interagerer med</td>
+<td>Web/app-frontend, Figma-design</td>
+</tr>
+<tr>
+<td><strong>Applikationslag</strong> (logik)</td>
+<td>Forretningslogik, regler, behandling</td>
+<td>Server-kode, API, fx Python</td>
+</tr>
+<tr>
+<td><strong>Datalag</strong></td>
+<td>Persistens: lagring og hentning</td>
+<td>Database (MySQL)</td>
+</tr>
+</tbody>
+</table>
+<p>Kommunikationen sker som <strong>request/response</strong>: brugeren spørger, applikationen behandler (og spørger evt. databasen via SQL), svaret returneres.</p>
+<p class="kilde b-kursus"><span class="badge">Kursusmateriale</span> <em>Kilde: 2.1.8 - Datamodellering og MySQL, slide 6 (request/response); forbindelsen til SQL: slide 18 og 23</em></p>
+<h3 id="oversttelse-fra-hverdagssprog">Oversættelse fra hverdagssprog</h3>
+<p class="kilde b-ekstern"><span class="badge">Uden for kursusmateriale</span> <em>Kilde: 2.1.8 - Datamodellering og MySQL, slide 6 ("Daglig tale vs. fagbegreber"); kolonnen "Lag" er udenfor kursusmateriale – almen faglig viden (tolkning)</em></p>
+<table>
+<thead>
+<tr>
+<th>Hverdag</th>
+<th>Fagbegreb</th>
+<th>Lag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Klikker på noget</td>
+<td>Brugerinteraktion</td>
+<td>Præsentation</td>
+</tr>
+<tr>
+<td>Spørger</td>
+<td>Request</td>
+<td>Præsentation → applikation</td>
+</tr>
+<tr>
+<td>Får svar</td>
+<td>Response</td>
+<td>Applikation → præsentation</td>
+</tr>
+<tr>
+<td>Noget sker på serveren</td>
+<td>Forretningslogik</td>
+<td>Applikation</td>
+</tr>
+<tr>
+<td>Data gemmes</td>
+<td>Persistens</td>
+<td>Data</td>
+</tr>
+</tbody>
+</table>
+<h3 id="fra-model-til-database-datalaget">Fra model til database (datalaget)</h3>
+<p class="kilde b-kursus"><span class="badge">Kursusmateriale</span> <em>Kilde: 2.1.8 - Datamodellering og MySQL, slide 4-5; 2.1.3 - Databehandling, slide 26-28</em></p>
+<p>Datalaget er der, hvor datamodellen bliver virkelig:</p>
+<table>
+<thead>
+<tr>
+<th>I modellen</th>
+<th>I databasen</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Entitet</td>
+<td>Tabel</td>
+</tr>
+<tr>
+<td>Attribut</td>
+<td>Kolonne</td>
+</tr>
+<tr>
+<td>Forekomst/instans</td>
+<td>Række</td>
+</tr>
+<tr>
+<td>Relation</td>
+<td>Fremmednøgle</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>"Datamodellen fortæller, hvilke spørgsmål databasen kan besvare." (slide 5)</li>
+<li>"Entitet er begrebet i modellen; tabel er implementeringen i databasen." Tabeller har kolonner og rækker, bor i en navngiven database og "eksisterer ikke frit svævende" (2.1.3 slide 26-27).</li>
+</ul>
+<h3 id="dbms-sql-mysql-og-workbench">DBMS, SQL, MySQL og Workbench</h3>
+<p class="kilde b-kursus"><span class="badge">Kursusmateriale</span> <em>Kilde: 2.1.8 - Datamodellering og MySQL, slide 16 og 18-21</em></p>
+<ul>
+<li><strong>DBMS</strong> (DataBase Management System): den samlede softwarepakke, der får databasesystemet til at køre.</li>
+<li><strong>SQL</strong> (Structured Query Language): sproget databasesystemet forstår.</li>
+<li><strong>MySQL</strong>: et specifikt DBMS – open source.</li>
+<li><strong>MySQL Workbench</strong>: grafisk brugergrænseflade til MySQL-servere; "blot en ud af flere mulige grænseflader" til databaserne.</li>
+<li><strong>Kommando</strong> kan køres enkeltvis; et <strong>script</strong> er en samling kommandoer kørt i rækkefølge, gemt som fil. "Kommentér altid dit script!"</li>
+</ul>
+<h3 id="sql-eksempel-applikationen-sprger-datalaget">SQL-eksempel: applikationen spørger datalaget</h3>
+<p class="kilde b-kursus"><span class="badge">Kursusmateriale</span> <em>Kilde: 2.1.8 - Datamodellering og MySQL, slide 23 (eksempel på SELECT/FROM/WHERE)</em></p>
+<pre><code class="language-sql">USE Nemlig_v2025i;
+SELECT DISTINCT postdistrikt
+FROM Postnummer
+WHERE ViLeverer IS TRUE
+ORDER BY postdistrikt;
+</code></pre>
+<p>Forespørgslen henter de postdistrikter, hvor nemlig.com leverer. I en trelagsløsning er det applikationslaget, der formulerer en sådan forespørgsel, når brugeren i præsentationslaget fx taster sit postnummer ("Leverer vi hos dig?").</p>
+<p class="kilde b-forslag"><span class="badge">Forslag</span> <em>Kilde (koblingen til lagene): udenfor kursusmateriale – almen faglig viden/forslag; "Leverer vi hos dig?" fra Kurv - nemlig.com, side 1</em></p>
+<h3 id="forretningsregler-hrer-til-logik-og-data">Forretningsregler hører til logik og data</h3>
+<p class="kilde b-kursus"><span class="badge">Kursusmateriale</span> <em>Kilde: 2.1.3 - Databehandling, slide 29</em></p>
+<p>"Virksomheden bestemmer reglerne. Modellen beskriver reglerne. Databasen håndhæver (ofte) reglerne." Det er netop samspillet mellem applikationslag (beregning/validering) og datalag (struktur og begrænsninger).</p>
+<h3 id="cvr-som-eksempel-pa-en-datastruktur-bag-et-system">CVR som eksempel på en datastruktur bag et system</h3>
+<p class="kilde b-kursus"><span class="badge">Kursusmateriale</span> <em>Kilde: 2.1.8 - Datamodellering og MySQL, slide 9-14</em></p>
+<p>CVR bruges som eksempel på informationssøgning og på datamodel/relationer:</p>
+<ul>
+<li><strong>Virksomhed</strong> (CVR-nummer): juridisk enhed med navn, form, status.</li>
+<li><strong>Produktionsenhed/P-enhed</strong> (10-cifret P-nummer): fysisk sted (butik, lager, kontor, fabrik). En virksomhed kan have mange P-enheder; hver P-enhed hører til én virksomhed.</li>
+<li><strong>Person</strong> (CPR): indehaver, direktør, bestyrelse, reelle ejere. "Rollen er en relation, ikke en egenskab."</li>
+</ul>
+<p>Et opslag i CVR er altså en request fra et UI, som besvares ud fra en database med netop disse relationer.</p>
+<p><em>Sidste sætning: udenfor kursusmateriale – forslag til kobling</em></p>
+<h3 id="styrker-og-begrnsninger">Styrker og begrænsninger</h3>
+<p class="kilde b-ekstern"><span class="badge">Uden for kursusmateriale</span> <em>Kilde: udenfor kursusmateriale – almen faglig viden (lagdelt arkitektur); slidenes pointe er citeret fra 2.1.8, slide 8</em></p>
+<ul>
+<li><strong>Styrker:</strong> adskillelse af ansvar; lag kan udskiftes/skaleres uafhængigt; forretningsregler samles ét sted; databasen er ikke direkte eksponeret.</li>
+<li><strong>Begrænsninger:</strong> mere kompleksitet; forsinkelse mellem lag; kræver veldefinerede grænseflader (API'er).</li>
+<li>Slidenes pointe: "Alt kan bygges…" – men det kræver, at man forstår sammenhængen mellem UI, logik og data.</li>
+</ul>
+<h2 id="begreber">Begreber</h2>
+<ul>
+<li><strong>Præsentationslag / applikationslag / datalag</strong> – de tre lag (2.1.8, slide 7).</li>
+<li><strong>Request / response</strong> – forespørgsel og svar mellem klient og server (2.1.8, slide 6).</li>
+<li><strong>Forretningslogik</strong> – regler og beregninger, fx leveringsgebyr (2.1.8, slide 6; eksemplet: Kurv - nemlig.com).</li>
+<li><strong>Persistens</strong> – varig lagring (2.1.8, slide 6).</li>
+<li><strong>DBMS / SQL / MySQL / Workbench</strong> – se ovenfor (2.1.8, slide 16-18).</li>
+<li><strong>Fremmednøgle</strong> – implementering af en relation (2.1.8, slide 4).</li>
+<li><strong>API</strong> – grænseflade mellem lag (kobler til 2.2, Postman; udenfor 2.1-materialet).</li>
+<li><strong>Komponent</strong> – genbrugeligt UI-element i præsentationslaget; "relaterer sig godt til koden" (2.1.4, slide 16).</li>
+</ul>
+<h2 id="eksempler">Eksempler</h2>
+<p><strong>nemlig.com</strong> (Kurv - nemlig.com, side 1): brugeren lægger varer i kurven (præsentation) → applikationen beregner "Varer i alt", pant (6 enheder = 10,00 kr.), pakkegebyr (3 zoner = 17,85 kr.), levering (49,00 kr.) og kontrollerer "Minimumskøb på 500 kr. opnået" (logik) → kurv/ordre og varer gemmes i tabeller (data). Totalen i det konkrete skærmbillede er 658,35 kr. Fordelingen på lag er en tolkning (udenfor kursusmateriale – almen faglig viden).</p>
+<p><strong>Project W</strong> (forslag, udenfor kursusmateriale): app-UI (Social Wall/Wallet/Time Machine, jf. Forløb 2.1 case) → backend/AI/blockchain-logik → lagring. Casen kræver en Figma-prototype for ét af Spaces, dvs. præsentationslaget.</p>
+<h2 id="husk-til-eksamen">Husk til eksamen</h2>
+<ul>
+<li>Placér regler (forretningslogik) i applikationslaget og data i datalaget.</li>
+<li>Brug modellen til at forklare, hvor en given funktion (fx prisberegning) bor.</li>
+<li>Kobl til datamodel (datalag; entitet → tabel), prototype (præsentationslag; 2.1.4) og 2.2 (udvikling af datadrevne webapplikationer).</li>
+<li>Forklar forskellen på DBMS, SQL og MySQL.</li>
+</ul>
+<h2 id="selvtest">Selvtest</h2>
+<ol>
+<li>Navngiv de tre lag og deres ansvar.</li>
+<li>Beskriv en request/response-cyklus for en nemlig.com-bestilling.</li>
+<li>Hvorfor er det en fordel at adskille forretningslogik fra databasen?</li>
+<li>Hvad er persistens?</li>
+<li>Hvad svarer entitet, attribut, instans og relation til i en database?</li>
+<li>Hvad er forskellen på en kommando og et script, og hvad er et DBMS?</li>
+</ol>
+<h2 id="referencer">Referencer</h2>
+<p><strong>Kursusfiler</strong></p>
+<ul>
+<li>2.1.8 - Datamodellering og MySQL (slide 4-8, 9-14, 16-23)</li>
+<li>2.1.3 - Databehandling (slide 8, 23-29, 36)</li>
+<li>2.1.4 - Datamodellering og prototyper (slide 4, 16)</li>
+<li>Kurv - nemlig.com - Online supermarked - Dagligvarer på nettet (side 1)</li>
+<li>Forløb 2.1 case - Project W version 2026E - version GO Live</li>
+</ul>
+<p><strong>Litteratur (APA)</strong></p>
+<ul>
+<li>Ingen litteraturlistetitel er knyttet direkte til dette emne i kursusmaterialet. Videre læsning (Semesterinformation, litteraturlisten): Bernard, S. A. (2012). <em>An Introduction to Enterprise Architecture</em>. AuthorHouse. (anbefalet; bruges i 2.3).</li>
+</ul>
+<p class="src">Kilder: 2.1.8 - Datamodellering og MySQL.pdf (slide 4-8, 18-23); 2.1.3 - Databehandling.pdf (slide 8, 23-29, 36); Kurv - nemlig.com - Online supermarked - Dagligvarer på nettet.pdf (side 1); 2.1.4 - Datamodellering og prototyper.pdf (slide 4, 16); 2. semesterguide, efterår 2026.pdf; Forløb 2.1 case - Project W version 2026E - version GO Live.pdf</p><div class="pn"><a href="datamodellering-mysql-sql.html">← Fra datamodel til database – MySQL, SQL og JOINs</a><a href="ux-ui-og-figma-prototyper.html">UX, UI, komponentbaseret design og Figma-prototyper →</a></div></article></div></main>
+<footer class="wrap foot">Lavet ud fra undervisningsmaterialet i itslearning. Tjek altid originalkilden og de officielle krav (studieordning, WISEflow) – denne side er en genopfriskning, ikke facit.</footer>
+<script src="../assets/index.js"></script><script src="../assets/app.js"></script></body></html>

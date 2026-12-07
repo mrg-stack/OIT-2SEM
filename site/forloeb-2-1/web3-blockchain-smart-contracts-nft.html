@@ -1,0 +1,137 @@
+<!doctype html><html lang="da"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Web3, blockchain, smart contracts, DAO, NFT og digitale aktiver · 2. semester – Videnbase</title>
+<link rel="stylesheet" href="../assets/style.css"></head>
+<body data-root="../">
+<header class="top"><div class="wrap bar">
+<a class="brand" href="../index.html"><span class="logo">Ø/IT</span><span><b>2. semester – Videnbase</b><small>PBA i Økonomi og IT · Efterår 2026</small></span></a>
+<nav><a href="../index.html">Forside</a><a href="../emner.html">Alle emner</a><a href="../begreber.html">Begreber</a><a href="../vaerktoejer.html">Værktøjer</a><a href="../eksamen.html">Eksamen</a><a href="../litteratur.html">Litteratur</a><a href="../uddannelsen.html">Uddannelsen</a></nav>
+<div class="modnav"><a href="../forloeb-2-1/index.html">2.1</a><a href="../forloeb-2-2/index.html">2.2</a><a href="../forloeb-2-3/index.html">2.3</a><a href="../forloeb-2-4/index.html">2.4</a></div>
+<div class="searchbox"><input id="q" type="search" placeholder="Søg i teorier, modeller, begreber…" autocomplete="off"><div id="results" hidden></div></div>
+</div></header>
+<main class="wrap"><div class="topicpage"><aside class="side"><a class="back" href="index.html">← 2.1 Samfundsøkonomiske aspekter og digitale trends</a><a href="data-og-abstraktion.html">Data, struktur og abstraktion</a><a href="forretningsobjekter-entiteter-relationer.html">Forretningsobjekter, klasser, entiteter og relationer (ER)</a><a href="datamodellering-mysql-sql.html">Fra datamodel til database – MySQL, SQL og JOINs</a><a href="trelagsarkitektur.html">Trelagsarkitektur (webarkitektur)</a><a href="ux-ui-og-figma-prototyper.html">UX, UI, komponentbaseret design og Figma-prototyper</a><a href="projektstyring-grundbegreber.html">Projektstyring – grundbegreber, livscyklus, charter og projektvalg</a><a href="planlaegning-scope-wbs-gantt.html">Planlægning – scope, WBS, milestones, Gantt og trekantsmodellen</a><a href="digital-business-og-ecommerce.html">Digital business og e-commerce (Chaffey)</a><a href="disruptive-innovation.html">Disruptive innovation (Christensen)</a><a href="creator-economy.html">Creator economy (creator-økonomien)</a><a href="web3-blockchain-smart-contracts-nft.html" class=on>Web3, blockchain, smart contracts, DAO, NFT og digitale aktiver</a><a href="gamification-og-tokenomics.html">Gamification og tokenomics</a><a href="det-oekonomiske-kredsloeb.html">Det økonomiske kredsløb (circular flow of income)</a><a href="ai-brug-og-regler.html">AI-brug, regler (EK&#x27;s GAI-retningslinjer) og kritisk tilgang</a><a href="case-project-w.html">Case Project W – AreaX, Web3-creatorplatform og opgavens fagområder</a></aside>
+<article class="doc"><span class="pill">2.1</span><h1>Web3, blockchain, smart contracts, DAO, NFT og digitale aktiver</h1><p class="lead">Web3&#x27;s tre byggesten (blockchain, smart contracts, digitale aktiver), DAO&#x27;er, NFT&#x27;er, Solana vs. Ethereum og McKinseys vurdering af potentiale, risici og strategi. Vigtigt for at kunne vurdere Web3 som disruptiv trend.</p>
+<p class="legend">Kildemærker: <span class="badge" style="background:#e6f4ea;color:#1e6b34">Kursusmateriale</span><span class="badge" style="background:#fff4d6;color:#8a5a00">Forslag</span><span class="badge" style="background:#e8edfb;color:#2a4a9a">Uden for kursusmateriale</span><span class="badge" style="background:#fde8e8;color:#9a2a2a">Kilde ikke fastslået</span></p>
+<div class="tags"><span class=tag>Web3</span><span class=tag>blockchain</span><span class=tag>smart contract</span><span class=tag>DAO</span><span class=tag>NFT</span><span class=tag>stablecoin</span><span class=tag>governance token</span><span class=tag>DeFi</span><span class=tag>tokenization</span><span class=tag>Solana</span><span class=tag>Ethereum</span><span class=tag>disintermediation</span><span class=tag>McKinsey</span><span class=tag>oracle</span><span class=tag>gas fees</span></div><h2 id="kernen">Kernen</h2>
+<p>Web3 betegner en ny fase i internettet, hvor ejerskab, styring og værdiskabelse decentraliseres via blockchain, smart contracts og kryptografiske tokens (Buterin 2014; Schär 2021). Kernen er <strong>decentralisering af forretningsmodeller</strong> og <strong>disintermediation</strong>.</p>
+<p class="kilde b-kursus"><span class="badge">Kursusmateriale</span> <em>Kilde: Buterin (2014); Schär (2021) jf. Introduktion til Digital Business 2026F-students, slide 20; Web3, Gamification og Tokenization 2026_efterår, slide 7 (Student) / 12; Forløb 2.1 case, side 3</em></p>
+<h2 id="teorier-og-modeller">Teorier og modeller</h2>
+<h3 id="mckinsey-2022-web3-beyond-the-hype-banerjee-byrne-de-bode-higginson">McKinsey (2022) – "Web3 beyond the hype" (Banerjee, Byrne, De Bode, Higginson)</h3>
+<p class="kilde b-kursus"><span class="badge">Kursusmateriale</span> <em>Kilde: McKinsey Co. (2022), side 2-4</em></p>
+<p><strong>Tre faser af internettet:</strong> (1) tidligt web: åbne protokoller, næsten ingen brugerdata fanget; (2) Web2: centraliseret, brugerdata (identitet, transaktioner, kredit) opsamles og videresælges, proprietær monetarisering, styring koncentreret; (3) <strong>Web3</strong>: åbne standarder, kontrol distribueret via permissionless blockchains og smart contracts, governance i community, indtægter kan gå tilbage til creators/brugere.</p>
+<p><strong>Tre byggesten (Exhibit 1):</strong>
+<em>Kilde: McKinsey Co. (2022), side 3 (Exhibit 1)</em></p>
+<table>
+<thead>
+<tr>
+<th>Byggesten</th>
+<th>Beskrivelse</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Blockchain</strong></td>
+<td>Digital, distribueret, decentral offentlig ledger duplikeret på mange <strong>nodes</strong>; blokke kædes sammen; intet single point of failure/kontrol/censur</td>
+</tr>
+<tr>
+<td><strong>Smart contracts</strong></td>
+<td>Kode på blockchain, der automatisk udfører en verificeret transaktion efter forudbestemte vilkår; ofte immutable; kan styres af en <strong>DAO</strong></td>
+</tr>
+<tr>
+<td><strong>Digitale aktiver/tokens</strong></td>
+<td>Verificerbare, ejbare immaterielle værdier, der kan interagere med smart contracts ("programmerbare")</td>
+</tr>
+</tbody>
+</table>
+<p class="kilde b-kursus"><span class="badge">Kursusmateriale</span> <em>Kilde: McKinsey Co. (2022), side 3-4 og 10</em></p>
+<p><strong>Fem typer digitale aktiver:</strong> native tokens (betaling til nodes), <strong>stablecoins</strong>/CBDC (peget til fiat), <strong>governance tokens</strong> (stemmeret), <strong>NFT'er</strong> (unikke, udelelige, bevisligt ejet), <strong>tokeniserede real-world assets</strong> (råvarer, ejendom, IP).</p>
+<p class="kilde b-kursus"><span class="badge">Kursusmateriale</span> <em>Kilde: McKinsey Co. (2022), side 5-6 (lending), side 2 (anvendelsesområder)</em></p>
+<p><strong>Anvendelser:</strong> DeFi (førstehånds product-market fit), gaming, social, kunst/medier, ejendom, CO₂-markeder. Eksempel <em>automated lending</em>: Web2 = bank som custodian, privat ledger og kreditmodel; Web3 = indskydere lægger likviditet i smart contract, låntagere stiller overcollateral, vilkår (LTV, rente, likvidationsgrænser) er kodet og transparente, renter går til indskyderne, ingen ledelse/aktionærer.</p>
+<p class="kilde b-kursus"><span class="badge">Kursusmateriale</span> <em>Kilde: McKinsey Co. (2022), side 7-8 (rug pulls og gas fees s. 8)</em></p>
+<p><strong>Risici og udfordringer:</strong> uafklaret regulering (smart contracts ikke endnu juridisk bindende), svag DAO-governance, dårlig UX, svindel (rug pulls, Ponzi), mangelfuld KYC/AML, irreversibilitet, privacy (wallets kan afanonymiseres), <strong>gas fees</strong>, uprøvet smart-contract-robusthed/oracles, miljøaftryk (proof-of-work).
+<em>Kilde: McKinsey Co. (2022), side 9-10</em></p>
+<p><strong>Muligheder for incumbents – tre niveauer:</strong> <em>assets, infrastructure, services</em>. Anbefaling: udvikl bevidst strategi ved at spørge, hvordan Web3-native firmaer kunne disrupte din branche.</p>
+<h3 id="dao">DAO</h3>
+<p class="kilde b-kursus"><span class="badge">Kursusmateriale</span> <em>Kilde: Forløb 2.1 case, side 5 (Buterin, 2014); Web3, Gamification og Tokenization 2026_efterår, slide 11-12 (Student) / 16-17 – præcis slide ikke verificeret</em></p>
+<p>Organisation hvor regler, governance og finansielle funktioner er kodet i smart contracts og kører på distribueret netværk; beslutninger fordelt på tokenholdere via on-chain afstemninger (Buterin 2014).</p>
+<h3 id="nft-og-smart-contract-undervisningens-definitioner">NFT og smart contract (undervisningens definitioner)</h3>
+<p class="kilde b-kursus"><span class="badge">Kursusmateriale</span> <em>Kilde: Web3, Gamification og Tokenization 2026_efterår, slide 17 (Student) / 22 (NFT Plazas, Kenneth, 2026; IBM, 2026)</em></p>
+<ul>
+<li><strong>NFT (non-fungible token):</strong> digitalt aktiv der repræsenterer ejerskab af unikke digitale aktiver på en blockchain; bærer data, der adskiller det; kan ikke byttes 1:1. Eks. Bored Ape Yacht Club giver adgang til klub, merchandise-butik og Discord-server.</li>
+<li><strong>Smart contract:</strong> program der automatisk styrer overførsel af digitale aktiver under betingelser – håndhæves af kode (IBM 2026).</li>
+</ul>
+<h3 id="solana-vs-ethereum-coingecko-2025-slides">Solana vs. Ethereum (CoinGecko 2025, slides)</h3>
+<p class="kilde b-kursus"><span class="badge">Kursusmateriale</span> <em>Kilde: Web3, Gamification og Tokenization 2026_efterår, slide 10 (Student) / 15 (CoinGecko, 2025); Introduktion til Digital Business 2026F-students, slide 27</em></p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Solana (SOL)</th>
+<th>Ethereum</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Transaktioner/sek.</td>
+<td>op til ca. 65.000 (parallel processering)</td>
+<td>ca. 13-15 (sekventiel)</td>
+</tr>
+<tr>
+<td>Omkostninger</td>
+<td>betydeligt lavere</td>
+<td>kan stige kraftigt ved belastning</td>
+</tr>
+<tr>
+<td>Project W's token PRW er registreret på Solana.</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h2 id="begreber">Begreber</h2>
+<p class="kilde b-kursus"><span class="badge">Kursusmateriale</span> <em>Kilde: McKinsey Co. (2022), side 3-8; definitionerne er forfatterens opsummering</em></p>
+<ul>
+<li><strong>Node</strong> – computer i blockchain-netværket.</li>
+<li><strong>Permissionless</strong> – alle kan deltage uden tilladelse.</li>
+<li><strong>Wallet (noncustodial)</strong> – bruger holder selv nøglerne.</li>
+<li><strong>Fungible/non-fungible</strong> – ombyttelig vs. unik.</li>
+<li><strong>Tokenization</strong> – gøre aktiver til tokens på blockchain.</li>
+<li><strong>Overcollateralization</strong> – sikkerhed større end lånet.</li>
+<li><strong>Oracle</strong> – datafeed til smart contracts.</li>
+<li><strong>DeFi</strong> – decentral finans.</li>
+</ul>
+<h2 id="eksempler">Eksempler</h2>
+<p class="kilde b-kursus"><span class="badge">Kursusmateriale</span> <em>Kilde: McKinsey Co. (2022), side 6, 7 (ca. 20 % af 25-44-årige) og 9 (&gt;18 mia. USD); BAYC: slide 17/22; Project W/PRW på Solana: slide 10/15 og case side 5</em></p>
+<p>DeFi-lending/swaps (indskydere får trading fees), Project W (PRW på Solana, Wallet), BAYC. McKinsey-tal (2022): VC-investeringer &gt;18 mia. USD i H1 2022; ca. 20 % af 25-44-årige i undersøgelsen ejede digitale aktiver.</p>
+<h2 id="husk-til-eksamen">Husk til eksamen</h2>
+<ul>
+<li>Forklar de tre byggesten og hvordan de giver disintermediation.</li>
+<li>Vær balanceret: potentiale vs. regulatoriske, UX-, sikkerheds- og miljørisici.</li>
+<li>Kobl til Christensen (er Web3 disruptivt?) og datasuverænitet/creator economy.</li>
+</ul>
+<h2 id="selvtest">Selvtest</h2>
+<ol>
+<li>Hvad er de tre byggesten i Web3 ifølge McKinsey?</li>
+<li>Nævn de fem typer digitale aktiver.</li>
+<li>Sammenlign Web2- og Web3-lending.</li>
+<li>Hvad er en DAO og en smart contract?</li>
+<li>Nævn fem risici/udfordringer.</li>
+<li>Solana vs. Ethereum?</li>
+</ol>
+<h2 id="referencer">Referencer</h2>
+<p><strong>Kursusfiler</strong></p>
+<ul>
+<li>McKinsey Co. (2022) - web3-beyond-the-hype-vf (side 2-10)</li>
+<li>Web3, Gamification og Tokenization 2026_efterår (Student: slide 7, 10, 17; lærerversion: slide 12, 15, 22)</li>
+<li>Introduktion til Digital Business 2026F-students (slide 20, 27)</li>
+<li>Forløb 2.1 case - Project W version 2026E (side 3, 5)</li>
+</ul>
+<p><strong>Litteratur (APA)</strong></p>
+<ul>
+<li>Banerjee, A., Byrne, R., De Bode, I., &amp; Higginson, M. (2022, September). <em>Web3 beyond the hype</em>. McKinsey &amp; Company.</li>
+<li>Buterin (2014) og Schär (2021) – som citeret i slides; fuld reference ikke angivet.</li>
+<li>CoinGecko (2025); IBM (2026); NFT Plazas, Kenneth (2026) – som citeret i slides; titler ikke angivet.</li>
+</ul>
+<p class="src">Kilder: McKinsey Co. (2022) - web3-beyond-the-hype-vf (side 2-10); Web3, Gamification og Tokenization 2026_efterår (slide 10-17 Student / 15-22); Forløb 2.1 case - Project W version 2026E (side 3, 5); Introduktion til Digital Business 2026F-students (slide 20, 27)</p><div class="pn"><a href="creator-economy.html">← Creator economy (creator-økonomien)</a><a href="gamification-og-tokenomics.html">Gamification og tokenomics →</a></div></article></div></main>
+<footer class="wrap foot">Lavet ud fra undervisningsmaterialet i itslearning. Tjek altid originalkilden og de officielle krav (studieordning, WISEflow) – denne side er en genopfriskning, ikke facit.</footer>
+<script src="../assets/index.js"></script><script src="../assets/app.js"></script></body></html>

@@ -1,0 +1,105 @@
+<!doctype html><html lang="da"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HTML og webarkitektur · 2. semester – Videnbase</title>
+<link rel="stylesheet" href="../assets/style.css"></head>
+<body data-root="../">
+<header class="top"><div class="wrap bar">
+<a class="brand" href="../index.html"><span class="logo">Ø/IT</span><span><b>2. semester – Videnbase</b><small>PBA i Økonomi og IT · Efterår 2026</small></span></a>
+<nav><a href="../index.html">Forside</a><a href="../emner.html">Alle emner</a><a href="../begreber.html">Begreber</a><a href="../vaerktoejer.html">Værktøjer</a><a href="../eksamen.html">Eksamen</a><a href="../litteratur.html">Litteratur</a><a href="../uddannelsen.html">Uddannelsen</a></nav>
+<div class="modnav"><a href="../forloeb-2-1/index.html">2.1</a><a href="../forloeb-2-2/index.html">2.2</a><a href="../forloeb-2-3/index.html">2.3</a><a href="../forloeb-2-4/index.html">2.4</a></div>
+<div class="searchbox"><input id="q" type="search" placeholder="Søg i teorier, modeller, begreber…" autocomplete="off"><div id="results" hidden></div></div>
+</div></header>
+<main class="wrap"><div class="topicpage"><aside class="side"><a class="back" href="index.html">← 2.2 Projektstyring og IT</a><a href="investering-kapitalvaerdi.html">Investeringskalkuler og kapitalværdimetoden (NPV)</a><a href="intern-rente-irr.html">Intern rente (IRR) og kritisk værdi</a><a href="payback.html">Payback-metoden (statisk og dynamisk tilbagebetalingstid)</a><a href="foelsomhedsanalyse-maalsoegning.html">Følsomhedsanalyse og målsøgning i Excel</a><a href="cost-benefit-analyse.html">Cost-Benefit-analyse (CBA) i 6 trin</a><a href="risikostyring.html">Risikostyring og kvalitetssikring i projekter</a><a href="data-privacy.html">Data privacy – Danezis &amp; Gürses&#x27; tre linser og Nadon et al. (2018)</a><a href="brugeroplevelser-imotions.html">Brugeroplevelser, eye tracking/iMotions og kundefeedback (VoC)</a><a href="konsulentpraesentation.html">Konsulentpræsentation – Pyramid Principle, struktur og argumentation</a><a href="supply-chain-grundbegreber.html">Supply chain management – grundbegreber</a><a href="upstream-downstream-purchasing.html">Upstream, downstream og purchasing</a><a href="customer-focus-cost-management.html">Customer focus og cost management</a><a href="lean-muda-returlogistik-esg.html">Lean, muda, returlogistik og Hines et al. (2004)</a><a href="html-webarkitektur.html" class=on>HTML og webarkitektur</a><a href="python-terminal-pip.html">Python, terminal, pip/PyPI og IPO-modellen</a><a href="flask-crud-mysql.html">Flask, templates, 3-tier, CRUD og MySQL</a><a href="satair-casen.html">Satair-casen – tilgang og relevante modeller</a></aside>
+<article class="doc"><span class="pill">2.2</span><h1>HTML og webarkitektur</h1><p class="lead">Hvordan websites er opbygget (presentation, logik, data), hvordan browser og server kommunikerer, og hvordan HTML strukturerer indhold. Inkluderer arbejdsmetode, versionering og de to workshops.</p>
+<p class="legend">Kildemærker: <span class="badge" style="background:#e6f4ea;color:#1e6b34">Kursusmateriale</span><span class="badge" style="background:#fff4d6;color:#8a5a00">Forslag</span><span class="badge" style="background:#e8edfb;color:#2a4a9a">Uden for kursusmateriale</span><span class="badge" style="background:#fde8e8;color:#9a2a2a">Kilde ikke fastslået</span></p>
+<div class="tags"><span class=tag>HTML</span><span class=tag>CSS</span><span class=tag>web architecture</span><span class=tag>client-server</span><span class=tag>HTTP</span><span class=tag>URL</span><span class=tag>JSON</span><span class=tag>XML</span><span class=tag>wireframe</span><span class=tag>alt-text</span><span class=tag>versioning</span><span class=tag>README</span><span class=tag>systemarkitektur</span><span class=tag>navngivning</span></div><h2 id="kernen">Kernen</h2>
+<p class="kilde b-kursus"><span class="badge">Kursusmateriale</span> <em>Kilde: 2.2.8 - Fra data til webapplikation.pdf, slide 2, 5-6, 26</em></p>
+<p>Dagens spørgsmål (slide 2): <strong>"Hvordan bliver en forretningsudfordring til en digital løsning?"</strong> Hvert website har en unik adresse/URL, fx nemlig.com, borger.dk, mitid.dk, ek.dk (slide 5). En webapplikation består af tre lag – <strong>præsentation</strong> (hvad brugeren ser), <strong>logik</strong> (beregninger/regler) og <strong>data</strong> (lagring) (slide 6). Brugeren møder systemet gennem en brugergrænseflade; <strong>HTML giver indholdet struktur, men ikke logik eller hukommelse</strong>; <strong>CSS styrer præsentation, formatering og visning</strong> (slide 26).</p>
+<p>Dagens plan (slide 3): bro fra forløb 2.1 → 2.2; bruger, browser, server og data; øvelser: byg med HTML; struktur, indhold og brugergrænseflade; opsamling.</p>
+<h2 id="teorier-og-modeller">Teorier og modeller</h2>
+<h3 id="systemarkitektur-prsentation-logik-data">Systemarkitektur: præsentation – logik – data</h3>
+<p class="kilde b-kursus"><span class="badge">Kursusmateriale</span> <em>Kilde: 2.2.8 - Fra data til webapplikation.pdf, slide 6-8, 10, 14-15 (diagrammer lavet i planttext.com, slide 7, 14; selve figurerne er ikke tekstudtrækkelige)</em></p>
+<p>De tre lag udgør modellen "Systemarkitektur". Slides viser desuden "Basal struktur" (slide 8) og et "Detaljeret diagram" (slide 10) over flowet bruger → browser → server → data (og tilbage). <em>Kilde for formuleringen "serveren svarer med fx HTML": udenfor kursusmateriale – almen faglig viden (klient-server-modellen).</em></p>
+<h3 id="http-statuskoder">HTTP-statuskoder</h3>
+<p class="kilde b-kursus"><span class="badge">Kursusmateriale</span> <em>Kilde: 2.2.8 - Fra data til webapplikation.pdf, slide 9 (W3Schools, HTTP Status Messages)</em></p>
+<p>Når en browser beder en server om en tjeneste, kan der opstå en fejl – fx <strong>404 Not Found</strong>. Disse kaldes ofte "HTML-fejlmeddelelser", men er egentlig <strong>HTTP-statusmeddelelser</strong>. Den mest almindelige er <strong>200 OK</strong>.</p>
+<h3 id="overfrbarhed-dataformater">Overførbarhed (dataformater)</h3>
+<p class="kilde b-kursus"><span class="badge">Kursusmateriale</span> <em>Kilde: 2.2.8 - Fra data til webapplikation.pdf, slide 11</em></p>
+<p>Samme data kan repræsenteres som <strong>HTML, XML, JSON eller Python dictionary</strong> – vigtigt for overførbarhed mellem lag.</p>
+<h3 id="arbejdsmetode-og-vrktjer">Arbejdsmetode og værktøjer</h3>
+<p class="kilde b-kursus"><span class="badge">Kursusmateriale</span> <em>Kilde: 2.2.8 - Fra data til webapplikation.pdf, slide 12-13, 19</em></p>
+<ul>
+<li><strong>Wireframes</strong> (tegnede prototyper), <strong>diagrammer</strong> (proces, struktur).</li>
+<li><strong>Apps</strong>: teksteditor, browser, IDE. Dokumentation i <strong>.txt eller .md – aldrig Word</strong> (slide 12).</li>
+<li><strong>Versionering på mappeniveau</strong>: kun indhold relevant for produktet, brug en projektmappe, undgå rod på skrivebordet (slide 13).</li>
+<li><strong>Navngivningskonvention</strong> <em>emne-gruppe-version</em> (slide 19): Projekt 1 <code>startside-&lt;gruppenummer&gt;-v01</code>; Projekt 2 <code>varekurv-&lt;gruppenummer&gt;-v01</code>.</li>
+</ul>
+<h3 id="html-attributter">HTML-attributter</h3>
+<p class="kilde b-ekstern"><span class="badge">Uden for kursusmateriale</span> <em>Kilde: 2.2.8 - Fra data til webapplikation.pdf, slide 24; den nærmere beskrivelse af hver attribut er udenfor kursusmateriale – almen faglig viden (HTML-standard/W3Schools)</em></p>
+<p>HTML-elementer kan have attributter, som beskriver elementets egenskaber. Slides nævner <code>href</code>, <code>src</code>, <code>alt</code>, <code>class</code>, <code>id</code>. Almen viden: <code>href</code> = link-mål, <code>src</code> = kilde til billede, <code>alt</code> = alternativ tekst (tilgængelighed), <code>class</code>/<code>id</code> = identifikatorer til CSS/JS.</p>
+<h3 id="workshops">Workshops</h3>
+<p class="kilde b-kursus"><span class="badge">Kursusmateriale</span> <em>Kilde: 2.2.8 - Fra data til webapplikation.pdf, slide 20-21, 23</em></p>
+<p><strong>Del 1 – personlig startside</strong> (slide 20): 1) opret projektmappen <code>startside-&lt;gruppenummer&gt;-v01</code>; 2) opret <code>index.html</code> og åbn løbende i browseren; 3) mindst 6 links til tjenester; 4) mapper til billeder (<code>images</code>) og styling (<code>css</code>); 5) mindst ét billede med alt-tekst; 6) <code>README.txt</code> med instruktioner.</p>
+<p><strong>Del 2 – simpel indkøbskurv</strong> (slide 21): 1) kopiér projektmappen; 2) omdøb til <code>varekurv-&lt;gruppenummer&gt;-v01</code>; 3) tilpas <code>index.html</code> til en simpel indkøbskurv; 4) mindst 3 varer (fra nemlig.com) med navn, antal og pris; 5) vis varerne i en tabel og tilføj en samlet pris; 6) opdatér README.txt.</p>
+<p>Fremvisning (slide 23): hvilke filer/mapper består projektet af? Hvordan er indholdet struktureret? Hvordan møder brugeren løsningen? Slide 16: "CV for Pernille Python" – åbn kode (HTML og CSS) i VS Code og vis resultatet i Firefox.</p>
+<h3 id="tjekpunkt-zip-filstruktur">Tjekpunkt-zip: filstruktur</h3>
+<p class="kilde b-kursus"><span class="badge">Kursusmateriale</span> <em>Kilde: tjekpunkter-jenr-v0929.zip (filoversigt)</em></p>
+<p>Zip-filen indeholder <code>index.html</code>, <code>css/styles.css</code> og <code>README.txt</code> – altså den struktur, workshoppen kræver. Den senere <code>nemlig-webapp-jenr-v1001a.zip</code> (se emnesiden 16-flask-crud-mysql) har en Flask-struktur med <code>app.py</code>, <code>config.py</code>, <code>requirements.txt</code>, <code>templates/index.html</code>, <code>static/</code> (styles.css, app.js, images/) og README.txt.</p>
+<h2 id="begreber">Begreber</h2>
+<p class="kilde b-ekstern"><span class="badge">Uden for kursusmateriale</span> <em>Kilde: 2.2.8 - Fra data til webapplikation.pdf, slide 5, 11, 12, 24; "statisk side" og file:// vs http:// er udenfor kursusmateriale – almen faglig viden</em></p>
+<ul>
+<li><strong>URL</strong> – unik adresse (slide 5).</li>
+<li><strong>Statisk side</strong> – fast indhold; kan ikke regne, reagere, hente data eller gemme.</li>
+<li><strong>file:///</strong> vs <strong>http://</strong> – lokal fil vs. serveret via webserver.</li>
+<li><strong>Wireframe</strong> (slide 12), <strong>alt-text</strong> (slide 24), <strong>README</strong> (slide 20).</li>
+</ul>
+<h2 id="eksempler">Eksempler</h2>
+<p class="kilde b-forslag"><span class="badge">Forslag</span> <em>Kilde: forslag – illustrativt eksempel, ikke fra slides (workshop-kravene stammer fra 2.2.8, slide 20-21)</em></p>
+<pre><code class="language-html">&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;da&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;utf-8&quot;&gt;
+  &lt;title&gt;Min startside&lt;/title&gt;
+  &lt;link rel=&quot;stylesheet&quot; href=&quot;css/styles.css&quot;&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;h1&gt;Min startside&lt;/h1&gt;
+  &lt;a href=&quot;https://www.kea.dk&quot;&gt;KEA&lt;/a&gt;
+  &lt;img src=&quot;images/foto.jpg&quot; alt=&quot;Portræt&quot;&gt;
+  &lt;table&gt;
+    &lt;tr&gt;&lt;th&gt;Vare&lt;/th&gt;&lt;th&gt;Pris&lt;/th&gt;&lt;/tr&gt;
+    &lt;tr&gt;&lt;td&gt;Mælk&lt;/td&gt;&lt;td&gt;12,95&lt;/td&gt;&lt;/tr&gt;
+  &lt;/table&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+</code></pre>
+<h2 id="husk-til-eksamen">Husk til eksamen</h2>
+<ul>
+<li>Forklar lagdeling og hvorfor statisk HTML ikke er nok til en kurv med beregning (HTML har ikke logik eller hukommelse, slide 26).</li>
+<li>Skeln HTML/CSS/logik.</li>
+<li>Man lærer kode ved selv at skrive, afprøve og rette (slide 26).</li>
+</ul>
+<h2 id="selvtest">Selvtest</h2>
+<ol>
+<li>Tre lag i en webapp? (slide 6)</li>
+<li>Hvad betyder 404, og hvad er 200? (slide 9)</li>
+<li>Hvad gør alt-attributten?</li>
+<li>Hvorfor kan en statisk indkøbskurv ikke beregne total? (slide 26)</li>
+<li>Nævn fire formater, samme data kan have. (slide 11)</li>
+<li>Hvordan navngives projektmapper? (slide 19)</li>
+</ol>
+<h2 id="referencer">Referencer</h2>
+<p><strong>Kursusfiler</strong></p>
+<ul>
+<li>2.2.8 - Fra data til webapplikation.pdf</li>
+<li>tjekpunkter-jenr-v0929.zip</li>
+<li>nemlig-webapp-jenr-v1001a.zip</li>
+</ul>
+<p><strong>Eksterne henvisninger i slides</strong></p>
+<ul>
+<li>W3Schools: HTTP Status Messages. https://www.w3schools.com/tags/ref_httpmessages.asp</li>
+<li>Systemarkitektur-diagrammer: egen fremstilling via planttext.com (2025), jf. slide 7, 14.</li>
+</ul>
+<p class="src">Kilder: 2.2.8 - Fra data til webapplikation.pdf; tjekpunkter-jenr-v0929.zip (filoversigt); nemlig-webapp-jenr-v1001a.zip (filoversigt); 2.2.11 - Python som bindeled mellem bruger og data.pdf</p><div class="pn"><a href="lean-muda-returlogistik-esg.html">← Lean, muda, returlogistik og Hines et al. (2004)</a><a href="python-terminal-pip.html">Python, terminal, pip/PyPI og IPO-modellen →</a></div></article></div></main>
+<footer class="wrap foot">Lavet ud fra undervisningsmaterialet i itslearning. Tjek altid originalkilden og de officielle krav (studieordning, WISEflow) – denne side er en genopfriskning, ikke facit.</footer>
+<script src="../assets/index.js"></script><script src="../assets/app.js"></script></body></html>

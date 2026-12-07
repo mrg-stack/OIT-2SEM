@@ -1,0 +1,92 @@
+<!doctype html><html lang="da"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gamification og tokenomics · 2. semester – Videnbase</title>
+<link rel="stylesheet" href="../assets/style.css"></head>
+<body data-root="../">
+<header class="top"><div class="wrap bar">
+<a class="brand" href="../index.html"><span class="logo">Ø/IT</span><span><b>2. semester – Videnbase</b><small>PBA i Økonomi og IT · Efterår 2026</small></span></a>
+<nav><a href="../index.html">Forside</a><a href="../emner.html">Alle emner</a><a href="../begreber.html">Begreber</a><a href="../vaerktoejer.html">Værktøjer</a><a href="../eksamen.html">Eksamen</a><a href="../litteratur.html">Litteratur</a><a href="../uddannelsen.html">Uddannelsen</a></nav>
+<div class="modnav"><a href="../forloeb-2-1/index.html">2.1</a><a href="../forloeb-2-2/index.html">2.2</a><a href="../forloeb-2-3/index.html">2.3</a><a href="../forloeb-2-4/index.html">2.4</a></div>
+<div class="searchbox"><input id="q" type="search" placeholder="Søg i teorier, modeller, begreber…" autocomplete="off"><div id="results" hidden></div></div>
+</div></header>
+<main class="wrap"><div class="topicpage"><aside class="side"><a class="back" href="index.html">← 2.1 Samfundsøkonomiske aspekter og digitale trends</a><a href="data-og-abstraktion.html">Data, struktur og abstraktion</a><a href="forretningsobjekter-entiteter-relationer.html">Forretningsobjekter, klasser, entiteter og relationer (ER)</a><a href="datamodellering-mysql-sql.html">Fra datamodel til database – MySQL, SQL og JOINs</a><a href="trelagsarkitektur.html">Trelagsarkitektur (webarkitektur)</a><a href="ux-ui-og-figma-prototyper.html">UX, UI, komponentbaseret design og Figma-prototyper</a><a href="projektstyring-grundbegreber.html">Projektstyring – grundbegreber, livscyklus, charter og projektvalg</a><a href="planlaegning-scope-wbs-gantt.html">Planlægning – scope, WBS, milestones, Gantt og trekantsmodellen</a><a href="digital-business-og-ecommerce.html">Digital business og e-commerce (Chaffey)</a><a href="disruptive-innovation.html">Disruptive innovation (Christensen)</a><a href="creator-economy.html">Creator economy (creator-økonomien)</a><a href="web3-blockchain-smart-contracts-nft.html">Web3, blockchain, smart contracts, DAO, NFT og digitale aktiver</a><a href="gamification-og-tokenomics.html" class=on>Gamification og tokenomics</a><a href="det-oekonomiske-kredsloeb.html">Det økonomiske kredsløb (circular flow of income)</a><a href="ai-brug-og-regler.html">AI-brug, regler (EK&#x27;s GAI-retningslinjer) og kritisk tilgang</a><a href="case-project-w.html">Case Project W – AreaX, Web3-creatorplatform og opgavens fagområder</a></aside>
+<article class="doc"><span class="pill">2.1</span><h1>Gamification og tokenomics</h1><p class="lead">Brug af spilmekanismer og token-økonomi til at skabe engagement og bæredygtige økosystemer – inkl. token inflow/outflow, &quot;Grand Token Equation&quot;, token sinks og indre vs. ydre motivation.</p>
+<p class="legend">Kildemærker: <span class="badge" style="background:#e6f4ea;color:#1e6b34">Kursusmateriale</span><span class="badge" style="background:#fff4d6;color:#8a5a00">Forslag</span><span class="badge" style="background:#e8edfb;color:#2a4a9a">Uden for kursusmateriale</span><span class="badge" style="background:#fde8e8;color:#9a2a2a">Kilde ikke fastslået</span></p>
+<div class="tags"><span class=tag>gamification</span><span class=tag>tokenomics</span><span class=tag>tokenization</span><span class=tag>token inflow outflow</span><span class=tag>token sink</span><span class=tag>play-to-earn</span><span class=tag>DeFi</span><span class=tag>DAO</span><span class=tag>motivation</span><span class=tag>Werbach</span><span class=tag>loyalty</span><span class=tag>freemium</span></div><h2 id="kernen">Kernen</h2>
+<p class="kilde b-kursus"><span class="badge">Kursusmateriale</span> <em>Kilde: Web3, Gamification og Tokenization 2026_efterår (Student), slide 15-16; Forløb 2.1 case - Project W version 2026E - version GO Live, side 4. Definitionen er opsummeret af forfatteren</em></p>
+<p>Gamification = spilmekanismer (points, badges, levels, quests, belønninger) i ikke-spil-kontekster. På Web3-blockchains kan belønninger være <strong>ejede tokens/NFT'er</strong> med reel værdi. <strong>Tokenomics</strong> er økonomien i tokens: udbud, efterspørgsel og belønningsdesign.</p>
+<h2 id="teorier-og-modeller">Teorier og modeller</h2>
+<h3 id="web3-gamification-tapscott-tapscott-2016-nadini-et-al-2021-werbach-hunter-2020">Web3-gamification (Tapscott &amp; Tapscott 2016; Nadini et al. 2021; Werbach &amp; Hunter 2020)</h3>
+<p class="kilde b-kursus"><span class="badge">Kursusmateriale</span> <em>Kilde: Web3, Gamification og Tokenization 2026_efterår (Student), slide 16 (lærerversion: slide 21); referencerne Tapscott &amp; Tapscott (2016), Nadini et al. (2021) og Werbach &amp; Hunter (2020) er angivet i slides – fuld reference ikke tilgængelig</em></p>
+<ul>
+<li>Web2: belønninger lever på platformen. Web3: brugere <strong>ejer</strong> tokens/NFT'er, som kan handles/bruges på tværs af platforme.</li>
+<li>Smart contracts giver <strong>gennemsigtighed og automatisering</strong> → øget tillid.</li>
+<li>Anvendelser: engagement (læring, onboarding, loyalitetsprogrammer), community-opbygning i <strong>DAO'er</strong>, incitamenter i <strong>DeFi</strong> og <strong>play-to-earn</strong>.</li>
+<li>Udfordringer: kompleks teknologi, volatile tokenværdier, regulatorisk usikkerhed.</li>
+</ul>
+<h3 id="tokenomics-coinsider-2024-slides">Tokenomics (Coinsider 2024, slides)</h3>
+<p class="kilde b-kursus"><span class="badge">Kursusmateriale</span> <em>Kilde: Web3, Gamification og Tokenization 2026_efterår (Student), slide 15 (lærerversion: slide 20; Coinsider, 2024); Introduktion til Digital Business 2026F-students, slide 26 (Galsgaard, 2026)</em></p>
+<ul>
+<li>Spillere tjener tokens, når mål nås; tokens kan give adgang til items/skins.</li>
+<li><strong>Balance mellem inflow og outflow</strong> af tokens – ellers devalueres tokens.</li>
+<li>Belønninger skal være sjove/samleværdige (fx NFT'er). Project W belønner brugere, når de <strong>mødes i virkeligheden</strong> (Galsgaard 2026).</li>
+<li><strong>The Grand Token Equation:</strong> Tokenværdi = værdi af use case ÷ udbud af tokens. Øg tælleren (use case) eller reducér nævneren (antal tokens).</li>
+<li><strong>Fejlcase:</strong> NFT-sneakers, der tjener tokens ved at løbe – inflow langt større end outflow. <strong>Succescase:</strong> BNB.</li>
+</ul>
+<h3 id="designprincipper-fra-project-w-casen">Designprincipper fra Project W-casen</h3>
+<p class="kilde b-kursus"><span class="badge">Kursusmateriale</span> <em>Kilde: Forløb 2.1 case - Project W version 2026E - version GO Live, side 4-5 (Deterding et al., 2011; Werbach &amp; Hunter, 2012; Ryan &amp; Deci, 2000; Deci, Koestner &amp; Ryan, 1999; Hamari, Koivisto &amp; Sarsa, 2014)</em></p>
+<ol>
+<li>Tokens som kontrollerede belønninger for dokumenterbart værdiskabende handlinger (kreativ produktion, kuratering, social vedligeholdelse) → klare mål, feedback, progression (Deterding et al. 2011; Werbach &amp; Hunter 2012).</li>
+<li>Kobl belønning til <strong>kvalitet og effekt</strong> (omdømmesystemer, community-validering) for at undgå opportunisme og inflation; støtter kompetence og autonomi (Ryan &amp; Deci 2000).</li>
+<li><strong>Token sinks:</strong> tokens omsættes til adgang, rettigheder, nytte (eksklusive rum, kuratering, <strong>staking</strong> for indflydelse).</li>
+<li>Gamification som <strong>styringslag</strong>, der balancerer udbud/efterspørgsel via knaphed, status og progression.</li>
+<li>Tokenbelønninger bør <strong>understøtte, ikke erstatte, indre motivation</strong>; ensidig ydre belønning kan underminere kvalitet og langsigtet engagement (Deci, Koestner &amp; Ryan 1999; Hamari et al. 2014).</li>
+</ol>
+<h3 id="freemium-til-premium-bac-opgaven">Freemium-til-premium (BAC-opgaven)</h3>
+<p class="kilde b-kursus"><span class="badge">Kursusmateriale</span> <em>Kilde: BAC_Student_Case_04Sep26, slide 14 (Wee Points; Spotify · Netflix · Podimo); sammenligningerne med Joe &amp; The Juice og American Airlines er ikke verificeret i tekstudtrækket</em></p>
+<p>Spørgsmål: hvad ligger bag paywall, hvor er konverteringsmomentet, hvad får brugere tilbage dagligt? Sammenligninger: Spotify, Netflix, Podimo; loyalitetsprogrammer som Joe &amp; The Juice, American Airlines.</p>
+<h2 id="begreber">Begreber</h2>
+<p class="kilde b-kursus"><span class="badge">Kursusmateriale</span> <em>Kilde: Web3, Gamification og Tokenization 2026_efterår (Student), slide 15-17; Forløb 2.1 case - Project W version 2026E - version GO Live, side 4-5; BAC_Student_Case_04Sep26, slide 14</em></p>
+<ul>
+<li><strong>Token inflow/outflow</strong> – udstedelse/forbrug af tokens.</li>
+<li><strong>Token sink</strong> – mekanisme der fjerner/binder tokens.</li>
+<li><strong>Staking</strong> – låse tokens for indflydelse/belønning.</li>
+<li><strong>Play-to-earn</strong> – spil hvor spillere tjener tokens.</li>
+<li><strong>Wee Points (WP)</strong> – Project W's interne loyalitetspoint; <strong>PRW</strong> – utility-token på Solana.</li>
+<li><strong>Indre/ydre motivation.</strong></li>
+</ul>
+<h2 id="eksempler">Eksempler</h2>
+<p class="kilde b-kursus"><span class="badge">Kursusmateriale</span> <em>Kilde: Web3, Gamification og Tokenization 2026_efterår (Student), slide 15 og 17 (sneakers, BNB, BAYC); Introduktion til Digital Business 2026F-students, slide 26</em></p>
+<p>Sneaker-app der fejlede; BNB; Project W (WP, PRW, belønning for fysiske møder); Bored Ape-adgang.</p>
+<h2 id="husk-til-eksamen">Husk til eksamen</h2>
+<ul>
+<li>Brug inflow/outflow og Grand Token Equation til at vurdere bæredygtighed.</li>
+<li>Foreslå sinks og kvalitetskobling; nævn risiko for devaluering og crowding-out af indre motivation.</li>
+<li>Kobl til freemium-strategi og konvertering til betalende abonnenter.</li>
+</ul>
+<h2 id="selvtest">Selvtest</h2>
+<ol>
+<li>Hvad er tokenomics, og hvorfor er inflow/outflow-balance vigtig?</li>
+<li>Forklar Grand Token Equation.</li>
+<li>Hvad er token sinks? Giv eksempler.</li>
+<li>Hvorfor kan ydre belønninger skade indre motivation?</li>
+<li>Hvad adskiller Web3- fra Web2-gamification?</li>
+</ol>
+<h2 id="referencer">Referencer</h2>
+<p><strong>Kursusfiler</strong></p>
+<ul>
+<li>Web3, Gamification og Tokenization 2026_efterår (Student: slide 15-17; lærerversion: slide 20-22)</li>
+<li>Introduktion til Digital Business 2026F-students (slide 26)</li>
+<li>Forløb 2.1 case - Project W version 2026E - version GO Live (side 4-5)</li>
+<li>BAC_Student_Case_04Sep26 (slide 14)</li>
+<li>2.1 (itslearning-plan, side 5-6)</li>
+</ul>
+<p><strong>Litteratur (APA) – som citeret i casen/slides; fuld reference ikke angivet</strong></p>
+<ul>
+<li>Deterding et al. (2011); Werbach &amp; Hunter (2012, 2020); Ryan &amp; Deci (2000); Deci, Koestner &amp; Ryan (1999); Hamari, Koivisto &amp; Sarsa (2014) – jf. casen, side 4.</li>
+<li>Tapscott &amp; Tapscott (2016); Nadini et al. (2021); Coinsider (2024); Galsgaard (2026) – jf. slides.</li>
+<li>PwC (2024). <em>What is gamified tokenomics</em> (anbefalet læsning i litteraturlisten; fuld reference ikke angivet).</li>
+</ul>
+<p class="src">Kilder: Web3, Gamification og Tokenization 2026_efterår (Student: slide 15-16; lærerversion: slide 20-21); Introduktion til Digital Business 2026F-students (slide 26); Forløb 2.1 case - Project W version 2026E - version GO Live (side 4, 5); BAC_Student_Case_04Sep26 (slide 14); PwC (2024) What is Gamified Tokenomics (anbefalet læsning)</p><div class="pn"><a href="web3-blockchain-smart-contracts-nft.html">← Web3, blockchain, smart contracts, DAO, NFT og digitale aktiver</a><a href="det-oekonomiske-kredsloeb.html">Det økonomiske kredsløb (circular flow of income) →</a></div></article></div></main>
+<footer class="wrap foot">Lavet ud fra undervisningsmaterialet i itslearning. Tjek altid originalkilden og de officielle krav (studieordning, WISEflow) – denne side er en genopfriskning, ikke facit.</footer>
+<script src="../assets/index.js"></script><script src="../assets/app.js"></script></body></html>

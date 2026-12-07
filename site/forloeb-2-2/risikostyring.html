@@ -1,0 +1,131 @@
+<!doctype html><html lang="da"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Risikostyring og kvalitetssikring i projekter · 2. semester – Videnbase</title>
+<link rel="stylesheet" href="../assets/style.css"></head>
+<body data-root="../">
+<header class="top"><div class="wrap bar">
+<a class="brand" href="../index.html"><span class="logo">Ø/IT</span><span><b>2. semester – Videnbase</b><small>PBA i Økonomi og IT · Efterår 2026</small></span></a>
+<nav><a href="../index.html">Forside</a><a href="../emner.html">Alle emner</a><a href="../begreber.html">Begreber</a><a href="../vaerktoejer.html">Værktøjer</a><a href="../eksamen.html">Eksamen</a><a href="../litteratur.html">Litteratur</a><a href="../uddannelsen.html">Uddannelsen</a></nav>
+<div class="modnav"><a href="../forloeb-2-1/index.html">2.1</a><a href="../forloeb-2-2/index.html">2.2</a><a href="../forloeb-2-3/index.html">2.3</a><a href="../forloeb-2-4/index.html">2.4</a></div>
+<div class="searchbox"><input id="q" type="search" placeholder="Søg i teorier, modeller, begreber…" autocomplete="off"><div id="results" hidden></div></div>
+</div></header>
+<main class="wrap"><div class="topicpage"><aside class="side"><a class="back" href="index.html">← 2.2 Projektstyring og IT</a><a href="investering-kapitalvaerdi.html">Investeringskalkuler og kapitalværdimetoden (NPV)</a><a href="intern-rente-irr.html">Intern rente (IRR) og kritisk værdi</a><a href="payback.html">Payback-metoden (statisk og dynamisk tilbagebetalingstid)</a><a href="foelsomhedsanalyse-maalsoegning.html">Følsomhedsanalyse og målsøgning i Excel</a><a href="cost-benefit-analyse.html">Cost-Benefit-analyse (CBA) i 6 trin</a><a href="risikostyring.html" class=on>Risikostyring og kvalitetssikring i projekter</a><a href="data-privacy.html">Data privacy – Danezis &amp; Gürses&#x27; tre linser og Nadon et al. (2018)</a><a href="brugeroplevelser-imotions.html">Brugeroplevelser, eye tracking/iMotions og kundefeedback (VoC)</a><a href="konsulentpraesentation.html">Konsulentpræsentation – Pyramid Principle, struktur og argumentation</a><a href="supply-chain-grundbegreber.html">Supply chain management – grundbegreber</a><a href="upstream-downstream-purchasing.html">Upstream, downstream og purchasing</a><a href="customer-focus-cost-management.html">Customer focus og cost management</a><a href="lean-muda-returlogistik-esg.html">Lean, muda, returlogistik og Hines et al. (2004)</a><a href="html-webarkitektur.html">HTML og webarkitektur</a><a href="python-terminal-pip.html">Python, terminal, pip/PyPI og IPO-modellen</a><a href="flask-crud-mysql.html">Flask, templates, 3-tier, CRUD og MySQL</a><a href="satair-casen.html">Satair-casen – tilgang og relevante modeller</a></aside>
+<article class="doc"><span class="pill">2.2</span><h1>Risikostyring og kvalitetssikring i projekter</h1><p class="lead">Risikostyring er en proaktiv proces med identifikation, vurdering og håndtering af usikre hændelser, der kan påvirke tid, scope, omkostning og kvalitet. Indeholder risk register, sandsynlighed × konsekvens, responsstrategier, contingency og change control.</p>
+<p class="legend">Kildemærker: <span class="badge" style="background:#e6f4ea;color:#1e6b34">Kursusmateriale</span><span class="badge" style="background:#fff4d6;color:#8a5a00">Forslag</span><span class="badge" style="background:#e8edfb;color:#2a4a9a">Uden for kursusmateriale</span><span class="badge" style="background:#fde8e8;color:#9a2a2a">Kilde ikke fastslået</span></p>
+<div class="tags"><span class=tag>risk management</span><span class=tag>risk register</span><span class=tag>risikovurdering</span><span class=tag>probability impact matrix</span><span class=tag>risk value</span><span class=tag>FMEA</span><span class=tag>contingency plan</span><span class=tag>change control</span><span class=tag>scope creep</span><span class=tag>iron triangle</span><span class=tag>moral hazard</span><span class=tag>risk response</span></div><h2 id="kernen">Kernen</h2>
+<p><strong>Risiko</strong> (slides): usikre hændelser, som planlægning ikke kan fjerne; sandsynligheden for at projektet ikke bliver som planlagt; kombinationen af sandsynlighed og konsekvens; effekt af usikkerhed på mål (kan være positiv, negativ eller afvigelse). <strong>Risikostyring</strong> er et proaktivt forsøg på at genkende og håndtere interne hændelser og eksterne trusler, der påvirker projektets succes. Det er ikke kun reaktivt – det skal indgå i planlægningen. Fire spørgsmål: Hvad kan gå galt? Hvad kan gøres før? Hvordan minimeres konsekvensen? Hvad gør vi hvis det sker (contingency)?</p>
+<p><strong>Risiko over tid</strong> (risk event graph, Larson &amp; Gray): sandsynligheden er højest i starten og falder, efterhånden som projektet gennemføres og viden vokser – men hændelser sent i projektet er meget dyre, fordi det er svært at skifte kurs.</p>
+<p>Fordele: proaktiv fremfor reaktiv; færre overraskelser; udnytter "positive risici" (muligheder); bedre kontrol; større chance for at holde budget og tid.</p>
+<h2 id="teorier-og-modeller">Teorier og modeller</h2>
+<h3 id="risk-management-process-the-wheel-of-risk">Risk management process ("the wheel of risk")</h3>
+<p class="kilde b-uvis"><span class="badge">Kilde ikke fastslået</span> <em>Kilde: 2.2.5 - Risk Management.pdf; Heagney &amp; Nelson (2022), kap. 6, og Larson &amp; Gray (fig. 7.1/7.6) som citeret i slides (slide-/arknummer ikke angivet – kilden er læst som helhed)</em></p>
+<ol>
+<li><strong>Risk identification</strong> – brainstorm, problem-identifikation, risk profiling (makro først, så specifikke hændelser); tjeklister; analyse af systemer/processer og sårbarheder; spørg andre og tidligere projekter.</li>
+<li><strong>Risk assessment</strong> – scenarieanalyse (sandsynlighed og konsekvens), risk assessment matrix, <strong>FMEA</strong>, sandsynlighedsanalyse (beslutningstræer, NPV, PERT), semikvantitativ scenarieanalyse.</li>
+<li><strong>Risk response development</strong> – se strategier.</li>
+<li><strong>Risk response control</strong> – udfør strategi, overvåg triggere, igangsæt contingency, hold øje med nye risici; gentag.</li>
+</ol>
+<h3 id="prioritering-fire-elementer-i-risk-management-plan">Prioritering – fire elementer i risk management plan</h3>
+<p class="kilde b-uvis"><span class="badge">Kilde ikke fastslået</span> <em>Kilde: 2.2.5 - Risk Management.pdf; Heagney &amp; Nelson (2022), kap. 6, og Larson &amp; Gray (fig. 7.1/7.6) som citeret i slides (slide-/arknummer ikke angivet – kilden er læst som helhed)</em></p>
+<ol>
+<li><strong>Risk register</strong> (liste over identificerede risikohændelser).</li>
+<li><strong>Skalaer</strong> til scoring (defineret i planen).</li>
+<li><strong>Probability matrix.</strong></li>
+<li><strong>Impact matrix</strong> (flere dimensioner – tid, scope, omkostning, kvalitet; vurderes uden bias). Impact placeres i <strong>jerntrekanten</strong> (Time–Scope–Cost, evt. Quality). Skemaet kan udvides med "detection difficulty" og projektfase.</li>
+</ol>
+<h3 id="risikovrdi-kvantificering">Risikoværdi (kvantificering)</h3>
+<p class="kilde b-uvis"><span class="badge">Kilde ikke fastslået</span> <em>Kilde: 2.2.5 - Risk Management.pdf; Heagney &amp; Nelson (2022), kap. 6, og Larson &amp; Gray (fig. 7.1/7.6) som citeret i slides (slide-/arknummer ikke angivet – kilden er læst som helhed)</em></p>
+<p><strong>Risk value = sandsynlighed × omkostning ved hændelsen.</strong>
+Eksempel: 80 % chance for kraftig huslejestigning, ekstra udgift 500.000 → 0,80 × 500.000 = <strong>400.000</strong>.</p>
+<h3 id="responsstrategier-negative-risici">Responsstrategier (negative risici)</h3>
+<p class="kilde b-uvis"><span class="badge">Kilde ikke fastslået</span> <em>Kilde: 2.2.5 - Risk Management.pdf; Heagney &amp; Nelson (2022), kap. 6, og Larson &amp; Gray (fig. 7.1/7.6) som citeret i slides (slide-/arknummer ikke angivet – kilden er læst som helhed)</em></p>
+<table>
+<thead>
+<tr>
+<th>Strategi</th>
+<th>Betydning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Avoid</td>
+<td>Ændre planen for at fjerne risikoen</td>
+</tr>
+<tr>
+<td>Mitigate</td>
+<td>Reducere sandsynlighed og/eller konsekvens</td>
+</tr>
+<tr>
+<td>Transfer</td>
+<td>Betale præmie/forsikring, overføre til andre (fx BOOT-bestemmelser)</td>
+</tr>
+<tr>
+<td>Accept</td>
+<td>Bevidst acceptere</td>
+</tr>
+<tr>
+<td>Vælg omkostningseffektivt: sjældent fornuftigt at bruge mere på at fjerne en risiko end hændelsen koster – men vær varsom ved etik/sikkerhed.</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h3 id="muligheder-positive-risici">Muligheder (positive risici)</h3>
+<p class="kilde b-uvis"><span class="badge">Kilde ikke fastslået</span> <em>Kilde: 2.2.5 - Risk Management.pdf; Heagney &amp; Nelson (2022), kap. 6, og Larson &amp; Gray (fig. 7.1/7.6) som citeret i slides (slide-/arknummer ikke angivet – kilden er læst som helhed)</em></p>
+<p>Exploit (sikre den sker), Share (overdrage ejerskab til den bedst egnede), Enhance (øge sandsynlighed/effekt), Accept (udnyt hvis den opstår).</p>
+<h3 id="contingency-og-reserver">Contingency og reserver</h3>
+<p class="kilde b-uvis"><span class="badge">Kilde ikke fastslået</span> <em>Kilde: 2.2.5 - Risk Management.pdf; Heagney &amp; Nelson (2022), kap. 6, og Larson &amp; Gray (fig. 7.1/7.6) som citeret i slides (slide-/arknummer ikke angivet – kilden er læst som helhed)</em></p>
+<ul>
+<li><strong>Contingency plan</strong> = alternativ plan hvis en forudset hændelse indtræffer; uden plan er respons langsom og beslutninger under pres dyre.</li>
+<li><strong>Contingency funds</strong> (kendte og ukendte risici), <strong>budget reserves</strong> (knyttet til arbejdspakker), <strong>management reserves</strong> (store, uforudsete risici, fx scope-ændring), <strong>time buffers</strong>.</li>
+<li>Typer: tekniske, tids-, omkostnings- og finansieringsrisici (fx bagudløbende backup, slack, prisbeskyttelse, ændret finansiering).</li>
+</ul>
+<h3 id="moral-hazard">Moral hazard</h3>
+<p class="kilde b-uvis"><span class="badge">Kilde ikke fastslået</span> <em>Kilde: 2.2.5 - Risk Management.pdf; Heagney &amp; Nelson (2022), kap. 6, og Larson &amp; Gray (fig. 7.1/7.6) som citeret i slides (slide-/arknummer ikke angivet – kilden er læst som helhed)</em></p>
+<p>Relevant ved lytte til interessenter, hyre konsulenter, vælge forsikring: bliver vi vildledt af parter med informationsfordel? Kan risikoen reduceres via organisering/kontraktformulering?</p>
+<h3 id="change-control-system">Change control system</h3>
+<p class="kilde b-uvis"><span class="badge">Kilde ikke fastslået</span> <em>Kilde: 2.2.5 - Risk Management.pdf; Heagney &amp; Nelson (2022), kap. 6, og Larson &amp; Gray (fig. 7.1/7.6) som citeret i slides (slide-/arknummer ikke angivet – kilden er læst som helhed)</em></p>
+<p>Formel proces til at håndtere alle ændringer: identificér → list effekt på tid/budget → review/godkend → forhandl konflikter → tildel ansvar → justér masterplan/budget → kommunikér → spor. Formål: forhindre <strong>scope creep</strong>, dokumentere ændringer, bevare WBS' integritet, spore reserver. Fordele (slides): uvæsentlige ændringer afskrækkes, omkostninger logges, ansvar afklares, effekt synlig for alle.</p>
+<h3 id="styrker-og-begrnsninger">Styrker og begrænsninger</h3>
+<p class="kilde b-uvis"><span class="badge">Kilde ikke fastslået</span> <em>Kilde: 2.2.5 - Risk Management.pdf; Heagney &amp; Nelson (2022), kap. 6, og Larson &amp; Gray (fig. 7.1/7.6) som citeret i slides (slide-/arknummer ikke angivet – kilden er læst som helhed)</em></p>
+<ul>
+<li>Struktureret og dialogbaseret. − Subjektive scoringer; kan give falsk tryghed; skal opdateres løbende ("ongoing process").</li>
+</ul>
+<h2 id="begreber">Begreber</h2>
+<ul>
+<li><strong>Risk event / trigger / contingency</strong> – hændelse / signal / alternativ plan.</li>
+<li><strong>Risk register</strong> – dokumenteret liste med score og ansvar.</li>
+<li><strong>Jerntrekanten</strong> – tid, scope, omkostning (+kvalitet).</li>
+<li><strong>Scope creep</strong> – ukontrolleret udvidelse af omfang.</li>
+<li><strong>FMEA</strong> – analyse af fejlmåder og effekter.</li>
+</ul>
+<h2 id="eksempler">Eksempler</h2>
+<ul>
+<li>Slides' øvelse: risikoplan for et atomkraftværk på Bornholm: lav risk register → scorer → respons.</li>
+<li>Eksempel fra slides på manglende system-data: SAS-fly endte i Bologna i stedet for Firenze (rute ikke i systemet).</li>
+<li>Risiko på IT-projekt (Satair): afhængighed af mange teams (Market frontend/backend, Adobe, Freshdesk, CRS) inden for ét program increment.</li>
+</ul>
+<h2 id="husk-til-eksamen">Husk til eksamen</h2>
+<ul>
+<li>Lav risikoregister med sandsynlighed, konsekvens, score, strategi og ejer.</li>
+<li>Skeln avoid/mitigate/transfer/accept og begrund valget økonomisk.</li>
+<li>Kobl til følsomhedsanalyse (økonomisk risiko), change control og kvalitetssikring (test/QA-ressourcer i Satair).</li>
+<li>Typisk fejl: kun at nævne risici uden respons; ignorere positive risici.</li>
+</ul>
+<h2 id="selvtest">Selvtest</h2>
+<ol>
+<li>Definér risiko og risikostyring.</li>
+<li>Hvilke fire trin har risikostyringsprocessen?</li>
+<li>Hvad er risk value? Regn: 30 % sandsynlighed, tab 200.000.</li>
+<li>Forklar avoid, mitigate, transfer, accept.</li>
+<li>Hvad er forskellen på budget reserves og management reserves?</li>
+<li>Hvorfor falder risikoen over tid, men koster sene hændelser mere?</li>
+<li>Hvad er formålet med change control?</li>
+</ol>
+<h2 id="referencer">Referencer</h2>
+<ul>
+<li>2.2.5 - Risk Management.pdf</li>
+<li>Heagney &amp; Nelson (2022), kap. 6, og Larson &amp; Gray (fig. 7.1/7.6) som citeret i slides</li>
+</ul>
+<p class="src">Kilder: 2.2.5 - Risk Management (pdf, slides); Heagney &amp; Nelson (2022) kap. 6 som forberedelse (jf. plan); Larson &amp; Gray fig. 7.1/7.6 som refereret i slides</p><div class="pn"><a href="cost-benefit-analyse.html">← Cost-Benefit-analyse (CBA) i 6 trin</a><a href="data-privacy.html">Data privacy – Danezis &amp; Gürses&#x27; tre linser og Nadon et al. (2018) →</a></div></article></div></main>
+<footer class="wrap foot">Lavet ud fra undervisningsmaterialet i itslearning. Tjek altid originalkilden og de officielle krav (studieordning, WISEflow) – denne side er en genopfriskning, ikke facit.</footer>
+<script src="../assets/index.js"></script><script src="../assets/app.js"></script></body></html>

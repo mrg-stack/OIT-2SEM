@@ -1,0 +1,119 @@
+<!doctype html><html lang="da"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Critical Big Data Management · 2. semester – Videnbase</title>
+<link rel="stylesheet" href="../assets/style.css"></head>
+<body data-root="../">
+<header class="top"><div class="wrap bar">
+<a class="brand" href="../index.html"><span class="logo">Ø/IT</span><span><b>2. semester – Videnbase</b><small>PBA i Økonomi og IT · Efterår 2026</small></span></a>
+<nav><a href="../index.html">Forside</a><a href="../emner.html">Alle emner</a><a href="../begreber.html">Begreber</a><a href="../vaerktoejer.html">Værktøjer</a><a href="../eksamen.html">Eksamen</a><a href="../litteratur.html">Litteratur</a><a href="../uddannelsen.html">Uddannelsen</a></nav>
+<div class="modnav"><a href="../forloeb-2-1/index.html">2.1</a><a href="../forloeb-2-2/index.html">2.2</a><a href="../forloeb-2-3/index.html">2.3</a><a href="../forloeb-2-4/index.html">2.4</a></div>
+<div class="searchbox"><input id="q" type="search" placeholder="Søg i teorier, modeller, begreber…" autocomplete="off"><div id="results" hidden></div></div>
+</div></header>
+<main class="wrap"><div class="topicpage"><aside class="side"><a class="back" href="index.html">← 2.3 Relationen mellem forretning og IT</a><a href="digitale-konkurrenceformer.html">Digitale konkurrenceformer og platforme</a><a href="it-lederskab-carr.html">IT-lederskab og Carr – &quot;IT Doesn&#x27;t Matter&quot;</a><a href="critical-big-data.html" class=on>Critical Big Data Management</a><a href="mergers-acquisitions.html">Mergers &amp; Acquisitions (M&amp;A)</a><a href="post-merger-integration-7s.html">Post-merger integration, kultur (CVF) og McKinsey 7S</a><a href="partnering-offshoring-lukning.html">Partnering, outsourcing/offshoring, kontrakter og projektlukning</a><a href="dynamic-capabilities-rbv.html">Dynamic Capabilities og Resource-Based View</a><a href="cbmi-circular-business.html">Circular Business Model Innovation (CBMI)</a><a href="creating-shared-value.html">Creating Shared Value (CSV) og CSR</a><a href="it-arkitektur.html">IT-arkitektur som fundament – client-server, 3-tier, REST og API</a><a href="enterprise-architecture.html">Enterprise Architecture (EA)</a><a href="vidensstyring-modenhed.html">Vidensstyring, SECI og modenhedsmodeller</a><a href="change-management.html">Change management – Satir, Lewin, Kotter, Huy og Design Theory Nexus</a><a href="forretningsprocesser-systemlandskaber.html">Forretningsprocesser, systemlandskaber og sekvensdiagrammer</a><a href="digital-transformation-losningsarkitektur.html">Digital transformation og løsningsarkitektur</a><a href="rapportskrivning-projektarbejde.html">Rapportskrivning og projektarbejde (inkl. Grant Thornton-casen)</a></aside>
+<article class="doc"><span class="pill">2.3</span><h1>Critical Big Data Management</h1><p class="lead">Kritisk tilgang til Big Data: hvad data er, 5 V&#x27;er, myter, apophenia, korrelation vs. kausalitet og bias i algoritmer (Barocas &amp; Selbst). Vigtigt for at bruge data og AI ansvarligt i analyser.</p>
+<p class="legend">Kildemærker: <span class="badge" style="background:#e6f4ea;color:#1e6b34">Kursusmateriale</span><span class="badge" style="background:#fff4d6;color:#8a5a00">Forslag</span><span class="badge" style="background:#e8edfb;color:#2a4a9a">Uden for kursusmateriale</span><span class="badge" style="background:#fde8e8;color:#9a2a2a">Kilde ikke fastslået</span></p>
+<div class="tags"><span class=tag>Big Data</span><span class=tag>5 V&#x27;s</span><span class=tag>apophenia</span><span class=tag>correlation</span><span class=tag>causation</span><span class=tag>bias</span><span class=tag>disparate impact</span><span class=tag>Boyd &amp; Crawford</span><span class=tag>data information knowledge</span><span class=tag>AI</span><span class=tag>data quality</span><span class=tag>governance</span></div><h2 id="kernen">Kernen</h2>
+<p>Big Data handler mindre om størrelse end om evnen til at søge, aggregere og krydsreferere data (Boyd &amp; Crawford). Data er ikke neutrale: valg af data, mål og fortolkning former resultatet. Kurset lærer at se data kritisk på tre planer: <strong>kritisk, teknisk, praktisk</strong>.</p>
+<h2 id="teorier-og-modeller">Teorier og modeller</h2>
+<h3 id="data-information-viden">Data → information → viden</h3>
+<p class="kilde b-kursus"><span class="badge">Kursusmateriale</span> <em>Kilde: 2.3.4 - Critical Big Data Management, slide 3 (agenda), 14 (datum/data), 18–20 (Tuborg)</em></p>
+<p>Tuborg-eksemplet: "60 kr" er data; "steg fra 60 til 75" er information; forventningen om, at ølfustagepriser slår igennem på barpriser, er viden (data + kontekst + erfaring).</p>
+<h3 id="boyd-crawford-big-data-teknologi-analyse-mytologi">Boyd &amp; Crawford: Big Data = Teknologi + Analyse + Mytologi</h3>
+<p class="kilde b-uvis"><span class="badge">Kilde ikke fastslået</span> <em>Kilde: 2.3.4 - Critical Big Data Management, slide 24, 40, 43; Boyd &amp; Crawford (fuld reference ikke angivet i materialet)</em></p>
+<p>Mytologien: troen på, at flere data automatisk giver sandhed, objektivitet og præcision.</p>
+<h3 id="5-ver">5 V'er</h3>
+<p class="kilde b-kursus"><span class="badge">Kursusmateriale</span> <em>Kilde: 2.3.4 - Critical Big Data Management, slide 134–137</em></p>
+<table>
+<thead>
+<tr>
+<th>V</th>
+<th>Betydning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Volume</td>
+<td>Mængden</td>
+</tr>
+<tr>
+<td>Variety</td>
+<td>Forskellige typer/formater (struktureret, tekst, billede)</td>
+</tr>
+<tr>
+<td>Velocity</td>
+<td>Hastighed data genereres/behandles</td>
+</tr>
+<tr>
+<td>Variability</td>
+<td>Betydning og format ændrer sig</td>
+</tr>
+<tr>
+<td>Veracity</td>
+<td>Troværdighed/kvalitet</td>
+</tr>
+</tbody>
+</table>
+<p>En Big Data-ressource er en samling data stillet til rådighed for analyse; Big Data er en samling <em>processer</em>, ikke et produkt. Fronter/KEA-databaser er ikke Big Data; Eurostat-arbejdsløshedsdata er.</p>
+<h3 id="flder">Fælder</h3>
+<p class="kilde b-uvis"><span class="badge">Kilde ikke fastslået</span> <em>Kilde: 2.3.4 - Critical Big Data Management, slide 47 (Paul the Octopus), 54–58 (apophenia), 76 (Anderson 2008), 78 (Vigen), 84–85 (90-9-1, Nielsen 2006), 103 (MIT Sloan 2010), 106–113 (AI som anvendelseslag); Inceptionism-slidens placering ikke fastslået</em></p>
+<ul>
+<li><strong>Apophenia</strong>: at se mønstre, der ikke er der (A Beautiful Mind, konspirationer, Googles Inceptionism, Paul the Octopus).</li>
+<li><strong>Korrelation ≠ kausalitet</strong>: Tyler Vigens spurious correlations (Internet Explorer vs. mordrate, pirater vs. global opvarmning). Anderson (2008): "tallene taler for sig selv" afvises – teori, forskningsdesign og fortolkning er nødvendige.</li>
+<li><strong>90-9-1-reglen</strong> (Nielsen): 90 % lurkers, 9 % bidragydere, 1 % skabere – "users ≠ people", data repræsenterer ikke alle.</li>
+<li><strong>Kæden "mere data → indsigt → beslutning → værdi"</strong> har huller (MIT Sloan 2010); værdi kræver lederskab.</li>
+<li>AI som anvendelseslag (Big Data → AI → fortolkning → handling), men de gamle problemer vender tilbage: datakvalitet, siloer, governance, metadata, legacy.</li>
+</ul>
+<h3 id="barocas-selbst-2015-fem-mekanismer-for-diskrimination-i-data-mining">Barocas &amp; Selbst (2015): fem mekanismer for diskrimination i data mining</h3>
+<p class="kilde b-uvis"><span class="badge">Kilde ikke fastslået</span> <em>Kilde: 2.3.4 - Critical Big Data Management, slide 117–133 (mekanisme 1 slide 120–121; 2 slide 122–124; 3 slide 125–126; proxies slide 128; bevidst diskrimination slide 132–133); Barocas &amp; Selbst (2015) (sidetal i artiklen ikke fastslået)</em></p>
+<ol>
+<li><strong>Target variable og class labels</strong> – hvordan "god" kandidat/kunde defineres.</li>
+<li><strong>Training data</strong> – fordomsfuld mærkning eller skæv stikprøve.</li>
+<li><strong>Feature selection</strong> – hvilke attributter der observeres.</li>
+<li><strong>Proxies</strong> – tilsyneladende neutrale kriterier, der korrelerer med beskyttede grupper.</li>
+<li><strong>Bevidst diskrimination</strong> skjult bag data mining.
+Frugtmarked-analogien (appelsinerne udsolgt før hylden) illustrerer biased sampling.</li>
+</ol>
+<h2 id="begreber">Begreber</h2>
+<ul>
+<li><strong>Datum/data</strong> – enkeltobservation/observationer.</li>
+<li><strong>Spurious correlation</strong> – tilfældig sammenhæng uden årsag.</li>
+<li><strong>Disparate impact</strong> – tilsyneladende neutral praksis der rammer en gruppe skævt.</li>
+<li><strong>Proxy</strong> – variabel der indirekte afspejler følsom egenskab.</li>
+<li><strong>Data governance</strong> – ansvar, regler og kvalitet for data.</li>
+</ul>
+<h2 id="eksempler">Eksempler</h2>
+<ul>
+<li>Anvendelser: sundhed, sport (Moneyball), smart cities.</li>
+<li>Øvelse: London/NYC open data – hvad findes, hvad mangler, hvad kan vi lære, er det brugbart?</li>
+<li>Rekrutterings-AI trænet på historiske ansættelser reproducerer tidligere skævhed (mekanisme 2 og 4).</li>
+</ul>
+<h2 id="husk-til-eksamen">Husk til eksamen</h2>
+<ul>
+<li>Når data bruges i en case (fx CRM-data i Grant Thornton): vurder 5 V'er, kvalitet, repræsentativitet og hvad der mangler.</li>
+<li>Skeln kilde/empiri/antagelse/konklusion; vær kritisk over for AI-output.</li>
+<li>Kobling: IT-lederskab (AI-værdi), viden (data→viden), EA (data &amp; information-laget).</li>
+</ul>
+<h2 id="selvtest">Selvtest</h2>
+<ol>
+<li>Forklar data, information og viden med et eksempel.</li>
+<li>Nævn de 5 V'er.</li>
+<li>Hvad er apophenia, og hvorfor er korrelation ikke kausalitet?</li>
+<li>Hvad siger 90-9-1-reglen om datas repræsentativitet?</li>
+<li>Beskriv Barocas &amp; Selbsts fem mekanismer.</li>
+</ol>
+<h2 id="referencer">Referencer</h2>
+<p>Kursusfiler:</p>
+<ul>
+<li>2.3.4 - Critical Big Data Management.pdf (eksempler: sundhed slide 89, Moneyball slide 91; London/NYC-øvelsens slide ikke lokaliseret)</li>
+<li>Barocas, S. Selbst, A. D. (2015). Big Data's Disparate Impact.pdf</li>
+</ul>
+<p>Litteratur:</p>
+<ul>
+<li>Barocas, S., &amp; Selbst, A. D. (2015). Big data's disparate impact. (slide 143)</li>
+<li>Boyd, D., &amp; Crawford, K. – som citeret på slide 24 (fuld reference ikke angivet).</li>
+<li>Anderson (2008); Nielsen (2006); MIT Sloan (2010) – som citeret på slide 76, 84–85, 103.</li>
+<li>Eksemplet om rekrutterings-AI under Eksempler er en anvendelse af mekanisme 2 og 4: <em>forslag</em> (ikke eksplicit i slides).</li>
+</ul>
+<p class="src">Kilder: 2.3.4 - Critical Big Data Management.pdf; Barocas, S. Selbst, A. D. (2015). Big Data&#x27;s Disparate Impact.pdf; Boyd &amp; Crawford</p><div class="pn"><a href="it-lederskab-carr.html">← IT-lederskab og Carr – &quot;IT Doesn&#x27;t Matter&quot;</a><a href="mergers-acquisitions.html">Mergers &amp; Acquisitions (M&amp;A) →</a></div></article></div></main>
+<footer class="wrap foot">Lavet ud fra undervisningsmaterialet i itslearning. Tjek altid originalkilden og de officielle krav (studieordning, WISEflow) – denne side er en genopfriskning, ikke facit.</footer>
+<script src="../assets/index.js"></script><script src="../assets/app.js"></script></body></html>

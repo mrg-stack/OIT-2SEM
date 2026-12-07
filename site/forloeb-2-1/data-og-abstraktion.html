@@ -1,0 +1,137 @@
+<!doctype html><html lang="da"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Data, struktur og abstraktion · 2. semester – Videnbase</title>
+<link rel="stylesheet" href="../assets/style.css"></head>
+<body data-root="../">
+<header class="top"><div class="wrap bar">
+<a class="brand" href="../index.html"><span class="logo">Ø/IT</span><span><b>2. semester – Videnbase</b><small>PBA i Økonomi og IT · Efterår 2026</small></span></a>
+<nav><a href="../index.html">Forside</a><a href="../emner.html">Alle emner</a><a href="../begreber.html">Begreber</a><a href="../vaerktoejer.html">Værktøjer</a><a href="../eksamen.html">Eksamen</a><a href="../litteratur.html">Litteratur</a><a href="../uddannelsen.html">Uddannelsen</a></nav>
+<div class="modnav"><a href="../forloeb-2-1/index.html">2.1</a><a href="../forloeb-2-2/index.html">2.2</a><a href="../forloeb-2-3/index.html">2.3</a><a href="../forloeb-2-4/index.html">2.4</a></div>
+<div class="searchbox"><input id="q" type="search" placeholder="Søg i teorier, modeller, begreber…" autocomplete="off"><div id="results" hidden></div></div>
+</div></header>
+<main class="wrap"><div class="topicpage"><aside class="side"><a class="back" href="index.html">← 2.1 Samfundsøkonomiske aspekter og digitale trends</a><a href="data-og-abstraktion.html" class=on>Data, struktur og abstraktion</a><a href="forretningsobjekter-entiteter-relationer.html">Forretningsobjekter, klasser, entiteter og relationer (ER)</a><a href="datamodellering-mysql-sql.html">Fra datamodel til database – MySQL, SQL og JOINs</a><a href="trelagsarkitektur.html">Trelagsarkitektur (webarkitektur)</a><a href="ux-ui-og-figma-prototyper.html">UX, UI, komponentbaseret design og Figma-prototyper</a><a href="projektstyring-grundbegreber.html">Projektstyring – grundbegreber, livscyklus, charter og projektvalg</a><a href="planlaegning-scope-wbs-gantt.html">Planlægning – scope, WBS, milestones, Gantt og trekantsmodellen</a><a href="digital-business-og-ecommerce.html">Digital business og e-commerce (Chaffey)</a><a href="disruptive-innovation.html">Disruptive innovation (Christensen)</a><a href="creator-economy.html">Creator economy (creator-økonomien)</a><a href="web3-blockchain-smart-contracts-nft.html">Web3, blockchain, smart contracts, DAO, NFT og digitale aktiver</a><a href="gamification-og-tokenomics.html">Gamification og tokenomics</a><a href="det-oekonomiske-kredsloeb.html">Det økonomiske kredsløb (circular flow of income)</a><a href="ai-brug-og-regler.html">AI-brug, regler (EK&#x27;s GAI-retningslinjer) og kritisk tilgang</a><a href="case-project-w.html">Case Project W – AreaX, Web3-creatorplatform og opgavens fagområder</a></aside>
+<article class="doc"><span class="pill">2.1</span><h1>Data, struktur og abstraktion</h1><p class="lead">Hvordan virkeligheden beskrives digitalt gennem data, modeller og abstraktionsniveauer – og forskellen på struktur og data. Er grundlaget for al datamodellering og for at forstå, hvorfor digitale virksomheder &quot;bygger på data&quot;.</p>
+<p class="legend">Kildemærker: <span class="badge" style="background:#e6f4ea;color:#1e6b34">Kursusmateriale</span><span class="badge" style="background:#fff4d6;color:#8a5a00">Forslag</span><span class="badge" style="background:#e8edfb;color:#2a4a9a">Uden for kursusmateriale</span><span class="badge" style="background:#fde8e8;color:#9a2a2a">Kilde ikke fastslået</span></p>
+<div class="tags"><span class=tag>data</span><span class=tag>struktur</span><span class=tag>abstraktion</span><span class=tag>ladder of abstraction</span><span class=tag>model</span><span class=tag>klassifikation</span><span class=tag>konceptuel</span><span class=tag>logisk</span><span class=tag>fysisk</span><span class=tag>datahåndtering</span><span class=tag>nemlig.com</span></div><h2 id="kernen">Kernen</h2>
+<p>Forløb 2.1 starter med spørgsmålet: <strong>Hvad er data, og hvordan repræsenteres virkeligheden digitalt?</strong> Udgangspunktet er, at digitale virksomheder bygger på data, og at man kan forstå sammenhængen mellem <em>virkelighed → forretning → information → IT</em>.</p>
+<p>Kæden fra undervisningen (2.1.3):</p>
+<p><strong>Forretningsobjekter → klasser/objekter → entiteter/relationer → databaser/tabeller</strong></p>
+<p class="kilde b-kursus"><span class="badge">Kursusmateriale</span> <em>Kilde: 2.1.3 - Databehandling, slide 2 (dagens spørgsmål) og slide 8 (kæden); "virkelighed → forretning → information → IT" stammer fra plan dag 1 i 2.1.pdf, side 1</em></p>
+<p>Nøglebudskaber fra dagens "vigtigste pointer" (<em>Kilde: 2.1.3 - Databehandling, slide 36</em>):</p>
+<ul>
+<li><strong>Forretning før it</strong> – it-systemer afspejler den måde, forretningen fungerer på (fx hvordan nemlig.com opbygger en kurv og beregner levering).</li>
+<li><strong>Modeller som forenkling</strong> – en model viser det væsentlige, ikke alt.</li>
+<li><strong>Tre niveauer i datatænkning</strong>: forretningsobjekter (begreber fra forretningen, fx Kurv, Vare, Kunde) → entiteter (samme begreber formaliseret i en datamodel) → tabeller (fysisk implementering).</li>
+<li>Når modellen implementeres, bliver entiteter til tabeller (entiteten <em>Vare</em> → tabellen <em>Vare</em>).</li>
+</ul>
+<h2 id="teorier-og-modeller">Teorier og modeller</h2>
+<h3 id="struktur-data">Struktur ≠ data</h3>
+<p class="kilde b-ekstern"><span class="badge">Uden for kursusmateriale</span> <em>Kilde: 2.1.3 - Databehandling, slide 10 ("Struktur ≠ data") og 35 (opgaven); eksempeltabellen er udenfor kursusmateriale – tolkning af Kurv - nemlig.com, side 1</em></p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Struktur</th>
+<th>Data</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Hvad</td>
+<td>Rammen/formen: hvilke typer oplysninger der findes, og hvordan de hænger sammen</td>
+<td>Selve indholdet: de konkrete værdier</td>
+</tr>
+<tr>
+<td>nemlig.com-eksempel</td>
+<td>At en vare har navn, mængde, pris og kampagnepris</td>
+<td>"Æg str. M/L øko., 10 stk., Danæg, 35,00 kr."</td>
+</tr>
+</tbody>
+</table>
+<p>Strukturen svarer til tabellens kolonner (og relationerne), data til rækkerne. Rækkefølgen af varer i en kurv er ikke nødvendigvis vigtig for, hvordan data gemmes – det er en visning, ikke strukturen.</p>
+<h3 id="abstraktion-og-the-ladder-of-abstraction">Abstraktion og "The Ladder of Abstraction"</h3>
+<p class="kilde b-ekstern"><span class="badge">Uden for kursusmateriale</span> <em>Kilde: 2.1.3 - Databehandling, slide 11 ("Abstraktion – gælder i alle fag!"); abstraktionsstigen: artiklen er forberedelseslæsning (2.1.pdf, side 2, dag 3), men teksten ligger ikke i kursusfilerne – forklaringen herunder er udenfor kursusmateriale – almen faglig viden; forfatter/år ikke angivet i materialet</em></p>
+<p>Abstraktion = at lade detaljer falde væk for at fange det væsentlige (gælder "i alle fag"). Man kan bevæge sig op og ned ad en "abstraktionsstige": nedad mod konkrete eksempler og detaljer, opad mod generelle begreber og mønstre.</p>
+<h3 id="tre-abstraktionsniveauer-i-datamodellering">Tre abstraktionsniveauer i datamodellering</h3>
+<p class="kilde b-ekstern"><span class="badge">Uden for kursusmateriale</span> <em>Kilde: 2.1.3 - Databehandling, slide 12 (konceptuel: forretningens sprog, ingen datatyper; logisk: relationer, struktur; fysisk: SQL, tabeller). Uddybningen i kolonnen "Indhold" (nøgler, kardinalitet, datatyper) er udenfor kursusmateriale – almen faglig viden</em></p>
+<table>
+<thead>
+<tr>
+<th>Niveau</th>
+<th>Fokus</th>
+<th>Indhold</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Konceptuel</strong></td>
+<td>Forretningens sprog</td>
+<td>Ingen datatyper; begreber og sammenhænge forretningen forstår</td>
+</tr>
+<tr>
+<td><strong>Logisk</strong></td>
+<td>Relationer og struktur</td>
+<td>Entiteter, attributter, nøgler, kardinalitet</td>
+</tr>
+<tr>
+<td><strong>Fysisk</strong></td>
+<td>Implementering</td>
+<td>SQL, tabeller, kolonner, datatyper i et konkret DBMS (fx MySQL)</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>Styrke:</strong> Adskiller "hvad forretningen mener" fra "hvordan det gemmes", så fagfolk og udviklere kan tale sammen.</li>
+<li><strong>Begrænsning:</strong> En model er altid en forenkling – den kan udelade noget, der senere viser sig vigtigt.</li>
+</ul>
+<h3 id="datamodel-forenkling">Datamodel = forenkling</h3>
+<p class="kilde b-kursus"><span class="badge">Kursusmateriale</span> <em>Kilde: 2.1.3 - Databehandling, slide 13; 2.1.8 - Datamodellering og MySQL, slide 5</em></p>
+<p>"En model betyder en forenkling." Spørgsmålet er, hvor data skal opbevares (eks. egen nemlig.com-faktura). Datamodellen "fortæller, hvilke spørgsmål databasen kan besvare" (2.1.8).</p>
+<h3 id="fra-entitet-til-tabel-og-forretningsregler">Fra entitet til tabel og forretningsregler</h3>
+<p class="kilde b-kursus"><span class="badge">Kursusmateriale</span> <em>Kilde: 2.1.3 - Databehandling, slide 26-29; 2.1.8 - Datamodellering og MySQL, slide 4</em></p>
+<p>Entitet er begrebet i modellen, tabel er implementeringen; tabeller har kolonner (attributter) og rækker (data). "Virksomheden bestemmer reglerne. Modellen beskriver reglerne. Databasen håndhæver (ofte) reglerne."</p>
+<h2 id="begreber">Begreber</h2>
+<ul>
+<li><strong>Data</strong> – konkrete registrerede værdier om virkeligheden.</li>
+<li><strong>Struktur</strong> – formen data gemmes i (typer, felter, sammenhænge).</li>
+<li><strong>Abstraktion</strong> – udeladelse af detaljer for at fremhæve det væsentlige.</li>
+<li><strong>Model</strong> – bevidst forenklet beskrivelse af (en del af) virkeligheden.</li>
+<li><strong>Klassifikation</strong> – at gruppere ting i klasser/kategorier efter fælles egenskaber.</li>
+<li><strong>Konceptuel/logisk/fysisk model</strong> – tre niveauer af stigende teknisk detaljering.</li>
+<li><strong>Forretningsregel</strong> – regel virksomheden bestemmer; modellen beskriver den, databasen håndhæver den ofte.</li>
+<li><strong>Persistens</strong> – at data gemmes varigt (hverdagssprog: "data gemmes").</li>
+</ul>
+<h2 id="eksempler">Eksempler</h2>
+<p class="kilde b-kursus"><span class="badge">Kursusmateriale</span> <em>Kilde: 2.1.3 - Databehandling, slide 34-35 (opgaven); tal og varer: Kurv - nemlig.com, side 1</em></p>
+<p><strong>nemlig.com-kurven</strong> (opgaven): 36 varer, varer i alt 581,50 kr., pant (6 enheder) 10,00 kr., pakkegebyr 17,85 kr., levering 49,00 kr., <strong>i alt 658,35 kr.</strong>; minimumskøb 500 kr. opnået. Opgaven: find 3-4 forretningsobjekter (fx Kunde, Kurv, Vare, Levering), angiv oplysninger pr. objekt, find mindst én relation, forklar om ordresummen er den endelige pris (nej – pant, gebyrer og levering kommer til), beskriv forretningsregler (minimumskøb, leveringszoner, tilbud som "Mix 2 stk. 75,-"), og skeln mellem struktur og data. Har man forstået én webshop, har man forstået mange mekanismer i digitale virksomheder.</p>
+<h2 id="husk-til-eksamen">Husk til eksamen</h2>
+<ul>
+<li>Brug de tre niveauer (forretningsobjekt/entitet/tabel) eksplicit, når du forklarer fra virkelighed til database.</li>
+<li>Skeln præcist mellem struktur og data; typisk fejl er at kalde en konkret værdi for en entitet.</li>
+<li>Husk at en model er en forenkling – begrund, hvad du har valgt fra.</li>
+<li>Kobling: forretningsregler (pris/levering) → datamodel → UI (Figma) → SQL.</li>
+</ul>
+<h2 id="selvtest">Selvtest</h2>
+<ol>
+<li>Forklar forskellen på struktur og data med et eksempel fra nemlig.com.</li>
+<li>Hvad kendetegner konceptuel, logisk og fysisk model?</li>
+<li>Hvorfor er en model altid en forenkling, og hvad er risikoen?</li>
+<li>Hvilke tre niveauer indgår i "datatænkning", og hvordan hænger de sammen?</li>
+<li>Hvad menes med "forretning før it"?</li>
+</ol>
+<h2 id="referencer">Referencer</h2>
+<p><strong>Kursusfiler</strong></p>
+<ul>
+<li>2.1.3 - Databehandling (slide 2, 8, 10-13, 26-29, 35-36)</li>
+<li>2.1.8 - Datamodellering og MySQL (slide 4-5)</li>
+<li>Kurv - nemlig.com - Online supermarked - Dagligvarer på nettet (side 1)</li>
+<li>2.1 (itslearning-plan, side 2, dag 3)</li>
+</ul>
+<p><strong>Litteratur (APA)</strong></p>
+<ul>
+<li><em>The Ladder of Abstraction</em> – læsning i planen; ikke i kursusfilerne som tekst, forfatter/årstal ikke angivet.</li>
+<li>Furbo Sørensen, Sundvang &amp; Bang (2019). <em>Erhvervsøkonomi</em> (5. udg.). Hans Reitzels Forlag. (litteraturlisten; ikke direkte anvendt her)</li>
+</ul>
+<p class="src">Kilder: 2.1.3 - Databehandling.pdf (slide 2, 8, 10-13, 26-29, 35-36); 2.1.8 - Datamodellering og MySQL.pdf (slide 4-5); Kurv - nemlig.com - Online supermarked - Dagligvarer på nettet.pdf (side 1); 2.1.pdf (itslearning-plan, side 2, dag 3); læsningen &quot;The Ladder of Abstraction&quot; (ikke i kursusfilerne som tekst)</p><div class="pn"><span></span><a href="forretningsobjekter-entiteter-relationer.html">Forretningsobjekter, klasser, entiteter og relationer (ER) →</a></div></article></div></main>
+<footer class="wrap foot">Lavet ud fra undervisningsmaterialet i itslearning. Tjek altid originalkilden og de officielle krav (studieordning, WISEflow) – denne side er en genopfriskning, ikke facit.</footer>
+<script src="../assets/index.js"></script><script src="../assets/app.js"></script></body></html>

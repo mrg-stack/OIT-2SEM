@@ -1,0 +1,129 @@
+<!doctype html><html lang="da"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Satair-casen – tilgang og relevante modeller · 2. semester – Videnbase</title>
+<link rel="stylesheet" href="../assets/style.css"></head>
+<body data-root="../">
+<header class="top"><div class="wrap bar">
+<a class="brand" href="../index.html"><span class="logo">Ø/IT</span><span><b>2. semester – Videnbase</b><small>PBA i Økonomi og IT · Efterår 2026</small></span></a>
+<nav><a href="../index.html">Forside</a><a href="../emner.html">Alle emner</a><a href="../begreber.html">Begreber</a><a href="../vaerktoejer.html">Værktøjer</a><a href="../eksamen.html">Eksamen</a><a href="../litteratur.html">Litteratur</a><a href="../uddannelsen.html">Uddannelsen</a></nav>
+<div class="modnav"><a href="../forloeb-2-1/index.html">2.1</a><a href="../forloeb-2-2/index.html">2.2</a><a href="../forloeb-2-3/index.html">2.3</a><a href="../forloeb-2-4/index.html">2.4</a></div>
+<div class="searchbox"><input id="q" type="search" placeholder="Søg i teorier, modeller, begreber…" autocomplete="off"><div id="results" hidden></div></div>
+</div></header>
+<main class="wrap"><div class="topicpage"><aside class="side"><a class="back" href="index.html">← 2.2 Projektstyring og IT</a><a href="investering-kapitalvaerdi.html">Investeringskalkuler og kapitalværdimetoden (NPV)</a><a href="intern-rente-irr.html">Intern rente (IRR) og kritisk værdi</a><a href="payback.html">Payback-metoden (statisk og dynamisk tilbagebetalingstid)</a><a href="foelsomhedsanalyse-maalsoegning.html">Følsomhedsanalyse og målsøgning i Excel</a><a href="cost-benefit-analyse.html">Cost-Benefit-analyse (CBA) i 6 trin</a><a href="risikostyring.html">Risikostyring og kvalitetssikring i projekter</a><a href="data-privacy.html">Data privacy – Danezis &amp; Gürses&#x27; tre linser og Nadon et al. (2018)</a><a href="brugeroplevelser-imotions.html">Brugeroplevelser, eye tracking/iMotions og kundefeedback (VoC)</a><a href="konsulentpraesentation.html">Konsulentpræsentation – Pyramid Principle, struktur og argumentation</a><a href="supply-chain-grundbegreber.html">Supply chain management – grundbegreber</a><a href="upstream-downstream-purchasing.html">Upstream, downstream og purchasing</a><a href="customer-focus-cost-management.html">Customer focus og cost management</a><a href="lean-muda-returlogistik-esg.html">Lean, muda, returlogistik og Hines et al. (2004)</a><a href="html-webarkitektur.html">HTML og webarkitektur</a><a href="python-terminal-pip.html">Python, terminal, pip/PyPI og IPO-modellen</a><a href="flask-crud-mysql.html">Flask, templates, 3-tier, CRUD og MySQL</a><a href="satair-casen.html" class=on>Satair-casen – tilgang og relevante modeller</a></aside>
+<article class="doc"><span class="pill">2.2</span><h1>Satair-casen – tilgang og relevante modeller</h1><p class="lead">Forløb 2.2&#x27;s afsluttende case om kvalitetsforbedring af Satair Markets håndtering af kundefeedback, og hvordan CBA, følsomhedsanalyse, risiko, Lean, Kraljic, Top Tasks og webprototype bindes sammen.</p>
+<p class="legend">Kildemærker: <span class="badge" style="background:#e6f4ea;color:#1e6b34">Kursusmateriale</span><span class="badge" style="background:#fff4d6;color:#8a5a00">Forslag</span><span class="badge" style="background:#e8edfb;color:#2a4a9a">Uden for kursusmateriale</span><span class="badge" style="background:#fde8e8;color:#9a2a2a">Kilde ikke fastslået</span></p>
+<div class="tags"><span class=tag>Satair</span><span class=tag>case</span><span class=tag>kundefeedback</span><span class=tag>Hotjar</span><span class=tag>Freshdesk</span><span class=tag>CBA</span><span class=tag>sensitivity analysis</span><span class=tag>7 wastes</span><span class=tag>VoC</span><span class=tag>Top Tasks</span><span class=tag>prototype</span><span class=tag>AOG</span><span class=tag>CSIP</span><span class=tag>CRS</span><span class=tag>rapportstruktur</span></div><h2 id="kernen">Kernen</h2>
+<p class="kilde b-kursus"><span class="badge">Kursusmateriale</span> <em>Kilde: Forløb 2.2 case - Satair 2026E GOLIVE.pdf, side 2-5</em></p>
+<p>Projektet: <strong>"Kvalitetsforbedring af Satair Markets håndtering af kundefeedback"</strong> (side 1). Satair er opkøbt af Airbus i 2011, har hovedkontor i København og er specialiseret i eftermarkedsløsninger; via den digitale platform <strong>Satair Market</strong> distribueres reservedele og ydelser til flyselskaber, leasingfirmaer og vedligeholdelsesudbydere: originale OEM-dele, Airbus-proprietære dele, værktøjer, forbrugsmaterialer, brugbare servicedele (<strong>USM</strong>) og overskudsdele fra tredjepart (side 2). Satair vandt fire guldpriser ved Danish Digital Awards 2023 (side 2).</p>
+<p><strong>Problem</strong> (side 3-4, Brown 2025): den årlige kundetilfredshedsundersøgelse <strong>CSIP</strong> er CSAT-baseret, værdifuld for en samlet vurdering, men identificerer ikke specifikke problemer i de digitale tilbud – "kompleksitet, lang behandlingstid og selektiv distribution, ofte til højtstående direktører, som typisk ikke er e-handelsbrugere". Silo-opdelte forretningsaktiviteter og manglende realtidsfeedback gør prioritering af nye funktioner svær (side 3).</p>
+<p><strong>AOG-eksempel</strong> (side 4): AOG-ordrer (Aircraft On Ground) har højeste prioritet; dele afsendes typisk inden <strong>4 timer</strong>, 24/7/365, men kunderne er alligevel utilfredse med oplevet leveringstid, og feedbacken er for uspecifik til at finde årsagerne.</p>
+<p><strong>Scope</strong> (side 5): en ny feedbackproces, der <strong>supplerer – ikke erstatter</strong> – CSIP, med særligt fokus på at styrke feedback-loopet til <strong>Customer Resolution Services (CRS)</strong>.</p>
+<h2 id="teorier-og-modeller-sadan-angribes-casen">Teorier og modeller – sådan angribes casen</h2>
+<h3 id="opgavens-delkrav-og-modeller">Opgavens delkrav og modeller</h3>
+<p class="kilde b-forslag"><span class="badge">Forslag</span> <em>Kilde: Forløb 2.2 case - Satair 2026E GOLIVE.pdf, side 4-6, 9-10; sammenkædningen med kursusmodeller (Kraljic, bullwhip) er forslag</em></p>
+<table>
+<thead>
+<tr>
+<th>Delopgave</th>
+<th>Model/krav (case)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Vælg løsning</td>
+<td>Redegør for anbefaling af <strong>Hotjar Surveys</strong> eller <strong>Satair Market-formular</strong>; implementering uden at skade kunderejsen/designæstetik (side 5)</td>
+</tr>
+<tr>
+<td>Business case</td>
+<td><strong>CBA</strong> med Lucidchart (n.a.) "six-step model"; data i bilag A og B (side 5); NPV/payback og følsomhedsanalyse (2 %, 5 %, 15 % reduktion i ticket-tid; side 10) – se emnesiderne 01-05</td>
+</tr>
+<tr>
+<td>Supply chain</td>
+<td>Kategorisér 100 feedbackpunkter efter Lean's <strong>7 spildtyper</strong> med generativ AI; dokumentér og evaluér AI-processen kritisk; diskutér forbedringer, der kan reducere tickets (side 6)</td>
+</tr>
+<tr>
+<td>Datahåndtering og arkitektur</td>
+<td>Fungerende prototype: HTML-site + feedbackløsning (VoC-data) + README.txt; data struktureres og gemmes til prioritering efter <strong>McGoverns (2018) Top Tasks</strong> (side 6)</td>
+</tr>
+<tr>
+<td>Risici (forslag)</td>
+<td>Risikoregister, sandsynlighed × konsekvens – se emnesiden 06-risikostyring</td>
+</tr>
+<tr>
+<td>Rapport</td>
+<td>Konsulentstruktur/omvendt trekant (side 8; se emnesiden 09-konsulentpraesentation)</td>
+</tr>
+<tr>
+<td>Forslag, supply chain-kobling</td>
+<td>Kraljic (emnesiden 11), bullwhip og ledetid (emnesiden 10)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="hotjar-vs-egen-formular-brown-2025">Hotjar vs. egen formular (Brown 2025)</h3>
+<p class="kilde b-kursus"><span class="badge">Kursusmateriale</span> <em>Kilde: Forløb 2.2 case - Satair 2026E GOLIVE.pdf, side 4-5</em></p>
+<ul>
+<li><strong>Hotjar surveys</strong>: høj frekvens, lav indvirkning; registrerer øjeblikkelig stemning via fx CES ("Customer Effect Score" i casen) eller NPS uden at afbryde brugerflowet; begivenhedsudløste mikroundersøgelser baseret på brugerdefinerede events (fx <code>order_AOG_submitted</code>, <code>search_results_zero</code>, <code>part_not_found</code>); kan indsamle brugerdata (UserType, region, customername) så det kan bruges i CSIP.</li>
+<li><strong>Satair Market-formularer</strong>: fokus på udvalgte interaktioner og strukturerede data i komplekse scenarier (fx ny integreret sporingsfunktion, AOG-proces efter checkout); høj indvirkning pga. integrationspotentiale; kan integreres til <strong>Freshdesk</strong>, som opretter en Service Ticket, sender til CRS med kontekst (URL, bruger-ID, feedbacktekst). Freshdesk bruges allerede ved e-mails til CRS, men mangler kontekstoplysninger.</li>
+<li>KPI'er lagres i <strong>Adobe Analytics</strong> med eksisterende Hotjar-integration. Ledelsen vil vurdere, om integrations- og automatiseringsgevinster ved formularen kan opveje de ekstra udviklingsomkostninger.</li>
+</ul>
+<h3 id="bilag-a-cba-data">Bilag A: CBA-data</h3>
+<p class="kilde b-kursus"><span class="badge">Kursusmateriale</span> <em>Kilde: Forløb 2.2 case - Satair 2026E GOLIVE.pdf, side 9-10 (Brown 2025)</em></p>
+<ul>
+<li>Ca. <strong>1.000 tickets/dag</strong>; antaget <strong>45 min.</strong> gennemsnit pr. ticket; scenarie: 5 % forbedring → 1.000 × 5 % × 365 × 45 min. = X minutter sparet (side 9). Følsomhed: <strong>2 %, 5 %, 15 %</strong> reduktion (side 10); tid sparet kan absorberes af ekstra AOG-support (kvalitet frem for ren besparelse).</li>
+<li>Investeringsressourcer (side 9): 1 FTE CRS (2 ugers kapacitet over 6 mdr.), 2 FTE backend-udviklere (4 ugers kapacitet over 6 uger), 1 FTE frontend (4 uger over 6 uger), 1 FTE Adobe Analytics-udvikler (2 uger over 8 uger), 1 FTE Freshdesk-udvikler, samt 1 FTE til IT-test, projektledelse og QA.</li>
+<li><strong>Lønninger er ikke oplyst</strong>: grupperne skal selv opstille og begrunde realistiske omkostningsantagelser (side 9).</li>
+<li>Passer i ét <strong>program increment</strong> (SAFe; Satairs version bygger på Spotify), 4 måneders planlægning (side 9).</li>
+<li>Bilag B ("Udfordringer med kundefeedback og operationel efficiens", Brown 2026, side 10) er en figur uden tekstudtræk.</li>
+</ul>
+<h3 id="overordnede-temaer-10">Overordnede temaer (10)</h3>
+<p class="kilde b-kursus"><span class="badge">Kursusmateriale</span> <em>Kilde: Overordnede temaer.pdf, side 1</em></p>
+<ol>
+<li>Lange leveringstider og manglende reservedele (ofte &gt;3 mdr.; A380, A350, A330, A220); 2. Problemer i forsyningskæden; 3. Utilstrækkelig støtte ved AOG; 4. Manglende lokal lagerbeholdning (Nordamerika, Asien); 5. Manglende kommunikation og gennemsigtighed; 6. Utilfredshed med performance/SLA; 7. Logistik- og transportproblemer; 8. Prisforhøjelser og manglende fleksibilitet; 9. Langsomme reparationsprocesser; 10. Ønske om bedre Airbus-kanalsamarbejde.</li>
+</ol>
+<h3 id="100-feedback-points">100 feedback points</h3>
+<p class="kilde b-kursus"><span class="badge">Kursusmateriale</span> <em>Kilde: 100 feedback points.pdf, side 1-5 ("Top 100 feedback points", engelsksprogede kundeudsagn)</em></p>
+<p>Nummereret liste af kundeudsagn (fx nr. 1: dele til A380 er meget svære at få fat i; nr. 12: lange forsendelsestider forlænger aircraft out-of-service-perioder). Bruges som evidens til Lean-klassificering og gruppering efter de ti temaer.</p>
+<h3 id="format-og-rapportstruktur">Format og rapportstruktur</h3>
+<p class="kilde b-kursus"><span class="badge">Kursusmateriale</span> <em>Kilde: Forløb 2.2 case - Satair 2026E GOLIVE.pdf, side 7-8</em></p>
+<p>Skriftlig gruppeopgave (anbefalet 3-5 deltagere), uploades i WISEflow senest <strong>tirsdag 20. oktober 2026 kl. 10.00</strong>; max <strong>10 sider</strong> inkl. forside, indholdsfortegnelse og litteraturliste, <strong>ikke</strong> bilag; bilag er kun reference (indgår som udgangspunkt ikke i bedømmelsen); omfattende beregninger (fuld CBA) i bilag, men væsentlige resultater skal præsenteres i analysen. Vægter <strong>30 %</strong> af semesterkarakteren. Foreslået struktur (side 8): titelside (1 s.), indholdsfortegnelse (1 s.), 1. Introduktion (omvendt trekant, ca. 1 s.), 2. Metode (ca. 1 s.), 3. Analyse (ca. 3 s.), 4. Diskussion – validering med empiri (ca. 1 s.), 5. Konklusion (ca. 1 s.), litteraturliste (ca. 1 s.), bilag. Præsentation <strong>23. oktober 2026</strong>: 30 min. = 7 min. præsentation + 8 min. feedback + 15 min. til rapporten; bedømmelsen baseres kun på det skriftlige.</p>
+<h2 id="begreber">Begreber</h2>
+<p class="kilde b-ekstern"><span class="badge">Uden for kursusmateriale</span> <em>Kilde: Forløb 2.2 case - Satair 2026E GOLIVE.pdf, side 2-5, 9; VoC-definition er udenfor kursusmateriale – almen faglig viden</em></p>
+<ul>
+<li><strong>AOG</strong> – Aircraft On Ground; <strong>OEM/USM</strong> – originale/brugte servicedele; <strong>CRS</strong> – Customer Resolution Services; <strong>CSIP/CSAT</strong> – årlig kundetilfredshedsundersøgelse; <strong>PI</strong> – program increment (SAFe); <strong>VoC</strong> – Voice of the Customer; <strong>Top Tasks</strong> – kundens hovedprioriteter (McGovern 2018, side 3).</li>
+</ul>
+<h2 id="eksempler">Eksempler</h2>
+<p class="kilde b-forslag"><span class="badge">Forslag</span> <em>Kilde: forslag – mapping fra 100 feedback points til Lean/Kraljic er ikke fra casen; casens eget eksempel er AOG (side 4)</em></p>
+<p>Feedback "lang ventetid" → muda: <em>ventetid</em>; "forkert del leveret" → <em>defekt</em>; "lokalt lager mangler" → Kraljic/lagerstrategi og bullwhip. Hotjar-trigger: <code>part_not_found</code> (casen side 4).</p>
+<h2 id="husk-til-eksamen">Husk til eksamen</h2>
+<ul>
+<li>Vis rød tråd: problem → evidens (100 punkter, temaer) → analyse (Lean, CBA, risiko) → anbefaling (jf. emnesiden 09).</li>
+<li>Dokumentér antagelser (løn, tid/ticket) og lav følsomhedsanalyse (side 9-10).</li>
+<li>Vær kritisk over for AI-klassificering (validering, bias, hallucination; casen side 6 kræver kritisk evaluering).</li>
+</ul>
+<h2 id="selvtest">Selvtest</h2>
+<ol>
+<li>Hvorfor er CSIP utilstrækkelig? (side 3)</li>
+<li>Sammenlign Hotjar og egen formular. (side 4-5)</li>
+<li>Hvordan laves følsomhedsanalyse i casen? (side 9-10)</li>
+<li>Hvilke Lean-spild matcher "lang leveringstid"?</li>
+<li>Hvilke teorier bruger du til at gå fra feedback til anbefaling?</li>
+<li>Hvilke formelle krav gælder til rapporten (sider, frist, struktur)? (side 7-8)</li>
+</ol>
+<h2 id="referencer">Referencer</h2>
+<p><strong>Kursusfiler</strong></p>
+<ul>
+<li>Forløb 2.2 case - Satair 2026E GOLIVE.pdf</li>
+<li>Overordnede temaer.pdf</li>
+<li>100 feedback points.pdf</li>
+<li>2.2.1 - consultant presentation.pdf (rapportstruktur)</li>
+</ul>
+<p><strong>Litteratur (nævnt i casen; fulde referencer er ikke angivet i den udtrukne tekst)</strong></p>
+<ul>
+<li>McGovern, G. (2018). Top Tasks (citat s. 108) – jf. casen side 1, 3, 6.</li>
+<li>Lucidchart (n.a.). How to conduct a cost-benefit analysis ("six-step model").</li>
+<li>Brown, M. (2025). Interview/oplæg, Agile Delivery Manager, Satair (som citeret i casen).</li>
+<li>McKinsey &amp; Company (2025), HubSpot (2025), DHL (2025), Merkle (2023), SAP (2024), Satair (2025) – som citeret i casen.</li>
+</ul>
+<p class="src">Kilder: Forløb 2.2 case - Satair 2026E GOLIVE.pdf; Overordnede temaer.pdf; 100 feedback points.pdf; McGovern (2018); Lucidchart (n.a.); 2.2.1 - consultant presentation.pdf</p><div class="pn"><a href="flask-crud-mysql.html">← Flask, templates, 3-tier, CRUD og MySQL</a><span></span></div></article></div></main>
+<footer class="wrap foot">Lavet ud fra undervisningsmaterialet i itslearning. Tjek altid originalkilden og de officielle krav (studieordning, WISEflow) – denne side er en genopfriskning, ikke facit.</footer>
+<script src="../assets/index.js"></script><script src="../assets/app.js"></script></body></html>

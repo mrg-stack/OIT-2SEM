@@ -1,0 +1,126 @@
+<!doctype html><html lang="da"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Projektstyring – grundbegreber, livscyklus, charter og projektvalg · 2. semester – Videnbase</title>
+<link rel="stylesheet" href="../assets/style.css"></head>
+<body data-root="../">
+<header class="top"><div class="wrap bar">
+<a class="brand" href="../index.html"><span class="logo">Ø/IT</span><span><b>2. semester – Videnbase</b><small>PBA i Økonomi og IT · Efterår 2026</small></span></a>
+<nav><a href="../index.html">Forside</a><a href="../emner.html">Alle emner</a><a href="../begreber.html">Begreber</a><a href="../vaerktoejer.html">Værktøjer</a><a href="../eksamen.html">Eksamen</a><a href="../litteratur.html">Litteratur</a><a href="../uddannelsen.html">Uddannelsen</a></nav>
+<div class="modnav"><a href="../forloeb-2-1/index.html">2.1</a><a href="../forloeb-2-2/index.html">2.2</a><a href="../forloeb-2-3/index.html">2.3</a><a href="../forloeb-2-4/index.html">2.4</a></div>
+<div class="searchbox"><input id="q" type="search" placeholder="Søg i teorier, modeller, begreber…" autocomplete="off"><div id="results" hidden></div></div>
+</div></header>
+<main class="wrap"><div class="topicpage"><aside class="side"><a class="back" href="index.html">← 2.1 Samfundsøkonomiske aspekter og digitale trends</a><a href="data-og-abstraktion.html">Data, struktur og abstraktion</a><a href="forretningsobjekter-entiteter-relationer.html">Forretningsobjekter, klasser, entiteter og relationer (ER)</a><a href="datamodellering-mysql-sql.html">Fra datamodel til database – MySQL, SQL og JOINs</a><a href="trelagsarkitektur.html">Trelagsarkitektur (webarkitektur)</a><a href="ux-ui-og-figma-prototyper.html">UX, UI, komponentbaseret design og Figma-prototyper</a><a href="projektstyring-grundbegreber.html" class=on>Projektstyring – grundbegreber, livscyklus, charter og projektvalg</a><a href="planlaegning-scope-wbs-gantt.html">Planlægning – scope, WBS, milestones, Gantt og trekantsmodellen</a><a href="digital-business-og-ecommerce.html">Digital business og e-commerce (Chaffey)</a><a href="disruptive-innovation.html">Disruptive innovation (Christensen)</a><a href="creator-economy.html">Creator economy (creator-økonomien)</a><a href="web3-blockchain-smart-contracts-nft.html">Web3, blockchain, smart contracts, DAO, NFT og digitale aktiver</a><a href="gamification-og-tokenomics.html">Gamification og tokenomics</a><a href="det-oekonomiske-kredsloeb.html">Det økonomiske kredsløb (circular flow of income)</a><a href="ai-brug-og-regler.html">AI-brug, regler (EK&#x27;s GAI-retningslinjer) og kritisk tilgang</a><a href="case-project-w.html">Case Project W – AreaX, Web3-creatorplatform og opgavens fagområder</a></aside>
+<article class="doc"><span class="pill">2.1</span><h1>Projektstyring – grundbegreber, livscyklus, charter og projektvalg</h1><p class="lead">Hvad et projekt er, hvad project management er, projektets livscyklus, project charter og hvordan projekter vælges via strategi og portfolio (multi-weighted scoring). Fundamentet for resten af projektstyring i 2.1 og 2.2.</p>
+<p class="legend">Kildemærker: <span class="badge" style="background:#e6f4ea;color:#1e6b34">Kursusmateriale</span><span class="badge" style="background:#fff4d6;color:#8a5a00">Forslag</span><span class="badge" style="background:#e8edfb;color:#2a4a9a">Uden for kursusmateriale</span><span class="badge" style="background:#fde8e8;color:#9a2a2a">Kilde ikke fastslået</span></p>
+<div class="tags"><span class=tag>project management</span><span class=tag>projekt</span><span class=tag>project lifecycle</span><span class=tag>project charter</span><span class=tag>stakeholders</span><span class=tag>portfolio</span><span class=tag>multi-weighted scoring</span><span class=tag>PMBOK</span><span class=tag>PMI</span><span class=tag>Malik</span><span class=tag>Larson</span><span class=tag>Heagney</span><span class=tag>mission vision goals</span></div><h2 id="kernen">Kernen</h2>
+<p>Projektstyring i forløb 2.1 introducerer, hvad et projekt er, hvad der gør det succesfuldt, og hvordan man vælger de rigtige projekter og integrerer dem i organisationen. Forløbets læringsmål: behovsidentifikation, projektafklaring, kravspecifikation, risikostyring, stakeholder management og kommunikation; både teori og praksis, ansvar og roller. Fokus på både <strong>tekniske/økonomiske</strong> og <strong>sociokulturelle/psykologiske</strong> aspekter, og at projektet tjener organisationens overordnede mål.</p>
+<p class="kilde b-kursus"><span class="badge">Kursusmateriale</span> <em>Kilde: 2.1.2 - Introduction to Project Management, slide 13 (læringsmål) og slide 18 (sammenfatning); forløbets dagsplan: slide 16</em></p>
+<h2 id="teorier-og-modeller">Teorier og modeller</h2>
+<h3 id="definition-af-projekt-larson-2020-s-7">Definition af projekt (Larson, 2020, s. 7)</h3>
+<p class="kilde b-kursus"><span class="badge">Kursusmateriale</span> <em>Kilde: 2.1.2 - Introduction to Project Management, slide 22-28 (definition og de 5 karakteristika), slide 29-36 (eksempler) og slide 37-38 (projekter vs. operations); Larson (2020), s. 7</em></p>
+<p>"A project is a temporary endeavor undertaken to create a unique product, service, or result." <strong>5 karakteristika:</strong></p>
+<ol>
+<li>Et fastlagt <strong>mål</strong> (objective)</li>
+<li>En <strong>afgrænset levetid</strong> med start og slut</li>
+<li>Kræver <strong>samarbejde mellem specialister</strong></li>
+<li>Gør noget, der <strong>ikke er gjort før</strong> (unikt)</li>
+<li>Specifikke <strong>krav til tid, omkostning og ydeevne</strong></li>
+</ol>
+<p><strong>Projekter vs. operations (drift):</strong> projekter er midlertidige og unikke; drift er løbende og gentagne. Eksempler på projekter: bygge nyt køkken, skrive rapport, bygge ISS, optimere arbejdsprocesser.</p>
+<h3 id="management-fredmund-malik">Management – Fredmund Malik</h3>
+<p class="kilde b-kursus"><span class="badge">Kursusmateriale</span> <em>Kilde: 2.1.2 - Introduction to Project Management, slide 41-56 (Malik; slide 50-52: Sculley/Apple)</em></p>
+<p>Management = "transformation af ressourcer til nytte (utility)". Maliks teser (gengivet i slides): management er samfundets vigtigste funktion; kan læres (håndværk/profession); "right and good management" er universel og kulturuafhængig; forskelle skyldes opgaverne, ikke management; alle ledere på alle niveauer har brug for samme typer færdigheder (i forskelligt omfang). Sculley/Apple brugt som eksempel på, at operationelle opgaver afviger.</p>
+<h3 id="project-management-pmi">Project management (PMI)</h3>
+<p class="kilde b-kursus"><span class="badge">Kursusmateriale</span> <em>Kilde: 2.1.2 - Introduction to Project Management, slide 58 (PMI-definition), 63, 64-65 (hvorfor flere projekter), 66-69 (PMP, PMBOK Guide)</em></p>
+<p>"Anvendelse af viden, færdigheder, værktøjer og teknikker på projektaktiviteter for at opfylde projektkrav." <strong>PMBOK Guide</strong> (PMI) = standardterminologi og retningslinjer; unikt for PM: <strong>critical path method</strong> og <strong>WBS</strong>; overlapper med generel ledelse (planlægge, organisere, bemande, udføre, kontrollere), budgettering m.m. <strong>PMP</strong> = Project Management Professional-certificering.
+<strong>Hvorfor flere projekter i dag?</strong> Data deluge; kortere produktlivscyklus/time-to-market; øget kundefokus; organisatorisk udvikling; servicesektorens vækst.</p>
+<h3 id="project-management-lifecycle-4-faser">Project Management Lifecycle (4 faser)</h3>
+<p class="kilde b-kursus"><span class="badge">Kursusmateriale</span> <em>Kilde: 2.1.2 - Introduction to Project Management, slide 73-87 (Defining: slide 77; Planning: 79; Executing: 81-82; Closing: 84-85; kilde for figur: Project Management Institute, 2019, slide 86)</em></p>
+<table>
+<thead>
+<tr>
+<th>Fase</th>
+<th>Indhold</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Defining</strong></td>
+<td>Specifikationer, mål, teams dannes, hovedansvar fordeles</td>
+</tr>
+<tr>
+<td><strong>Planning</strong></td>
+<td>Hvad, hvornår, for hvem, kvalitetsniveau, budget; indsatsen vokser</td>
+</tr>
+<tr>
+<td><strong>Executing</strong></td>
+<td>Hovedparten af arbejdet; produktet fremstilles; kontrol af tid, omkostning, specifikation ("on schedule, on budget, meeting specs? forecasts? ændringer?")</td>
+</tr>
+<tr>
+<td><strong>Closing</strong></td>
+<td>Aflevering (evt. træning/dokumenter), redeployment af ressourcer, post-project review (lessons learned)</td>
+</tr>
+<tr>
+<td>Man ser også en <strong>5-fase</strong> version (slide 88: "You may also see 5 phases"; fasenavnene initiating, planning, executing, monitoring &amp; controlling, closing er udenfor kursusmateriale – almen faglig viden/PMI).</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h3 id="project-charter">Project Charter</h3>
+<p class="kilde b-kursus"><span class="badge">Kursusmateriale</span> <em>Kilde: 2.1.2 - Introduction to Project Management, slide 91-99 (definition: slide 93; RC Imoca 60-eksempel: slide 94; "hvorfor": slide 96-98)</em></p>
+<p>Erklæring om scope, mål og deltagere; begynder at definere roller og ansvar. Indhold (slide-eksempel, RC Imoca 60-model): <strong>Business case, Project objectives, Major deliverables, Assumptions, Roles &amp; responsibilities, Stakeholders.</strong> Hvorfor: (1) autoriserer projektet, (2) er primært salgsdokument/elevator pitch for stakeholders, (3) følger projektet gennem livscyklussen som "roadmap" og værktøj til scope-styring.</p>
+<h3 id="projektvalg-via-strategi-og-portfolio">Projektvalg via strategi og portfolio</h3>
+<p class="kilde b-ekstern"><span class="badge">Uden for kursusmateriale</span> <em>Kilde: 2.1.2 - Introduction to Project Management, slide 100-105 (business strategy: slide 102-103; multi-weighted scoring: slide 104-105, kilde Larson &amp; Gray, 2018) og slide 106-108 (Exercise II). Slide 105 er et billede; kriterie-eksemplerne og formlen score = Σ(vægt × point) er udenfor kursusmateriale – almen faglig viden</em></p>
+<ul>
+<li><strong>Business strategy:</strong> organisationens placering i omgivelserne, hvor står den nu, hvordan konkurrerer den, hvordan lukkes gabet til ønsket fremtid; balance mellem eksterne trusler/muligheder og interne styrker/svagheder (<strong>SWOT</strong>); kobles til Enterprise Architecture i forløb 2.3.</li>
+<li><strong>Multi-weighted scoring model</strong> (Larson &amp; Gray): kandidater vurderes mod flere vægtede kriterier (fx strategisk fit, ROI, risiko, ressourcer); score = Σ(vægt × point). Øvelsen: "Hollywood-executive" der vælger hvilken film der greenlightes.</li>
+<li>Styrke: gennemsigtig, flerkriteriel. Begrænsning: vægte og point er subjektive.</li>
+</ul>
+<h3 id="stakeholders-og-missionvisiongoals-heagney-nelson">Stakeholders og mission/vision/goals (Heagney &amp; Nelson)</h3>
+<p class="kilde b-kursus"><span class="badge">Kursusmateriale</span> <em>Kilde: 2.1.pdf, side 1 (plan dag 2: læseliste kap. 1, 4, 5); 2.1.2 - Introduction to Project Management, slide 13 (stakeholder management som disciplin) og slide 94 (stakeholders i charteret). Heagneys indhold er ikke tekstudtrækkeligt i kursusfilerne – kun læselisten er kendt</em></p>
+<p>Læseliste: Ch. 4 stakeholder management i planlægningen, Ch. 5 mission, vision, goals og objectives. Slides i 2.1.2 viser stakeholders som del af charteret (primære/sekundære, sponsor).</p>
+<h2 id="begreber">Begreber</h2>
+<ul>
+<li><strong>Project / operations</strong> – midlertidigt og unikt vs. løbende.</li>
+<li><strong>Stakeholder</strong> – part med interesse i/indflydelse på projektet (sponsor, projektleder, naboer…).</li>
+<li><strong>Business case</strong> – begrundelse (cost/benefit, strategisk betydning).</li>
+<li><strong>Deliverable</strong> – målbart output.</li>
+<li><strong>Project portfolio</strong> – samlingen af organisationens projekter.</li>
+<li><strong>Post-project review / lessons learned.</strong></li>
+</ul>
+<h2 id="eksempler">Eksempler</h2>
+<p class="kilde b-kursus"><span class="badge">Kursusmateriale</span> <em>Kilde: 2.1.2 - Introduction to Project Management, slide 61-62 (Sears Tower 1973-1998 vs. Burj Khalifa 2010-nu), slide 71-72 (Exercise 1), slide 94 (RC-model-charter), slide 106-108 (Exercise II, greenlight-film; selve øvelsesfilen "Exercise.pdf" er scannet/uden tekst)</em></p>
+<p>Charter for en RC-model-sejlbåd (mål: &lt; 2.000 USD, &lt; 2 måneder/8 weekender, sponsor, sekundære stakeholders: naboer, hunden). Eksempler på store projekter (Sears Tower vs. Burj Khalifa). Case fra 1. semester: var både sociokulturelle og tekniske elementer afgørende?</p>
+<h2 id="husk-til-eksamen">Husk til eksamen</h2>
+<ul>
+<li>Definér projekt via de 5 karakteristika og afgræns fra drift.</li>
+<li>Kæde: strategi → portfolio/valg → charter → scope → plan (se emnet Planlægning).</li>
+<li>Nævn både teknisk og sociokulturel risiko.</li>
+<li>Kobling til Project W: stakeholders (AreaX, brugere, creators), WBS-opgave.</li>
+</ul>
+<h2 id="selvtest">Selvtest</h2>
+<ol>
+<li>Hvilke fem karakteristika har et projekt?</li>
+<li>Hvad sker i hver af de fire livscyklusfaser?</li>
+<li>Hvad indeholder et project charter, og hvorfor er det vigtigt?</li>
+<li>Hvordan fungerer multi-weighted scoring?</li>
+<li>Hvilke faktorer driver den øgede brug af projekter?</li>
+</ol>
+<h2 id="referencer">Referencer</h2>
+<p><strong>Kursusfiler</strong></p>
+<ul>
+<li>2.1.2 - Introduction to Project Management (slide 7-112)</li>
+<li>Exercise (scannet, ingen tekst)</li>
+<li>2.1 (itslearning-plan, side 1, dag 2)</li>
+</ul>
+<p><strong>Litteratur (APA)</strong></p>
+<ul>
+<li>Heagney, J. (2022). <em>Fundamentals of project management</em> (6th ed.). HarperCollins Leadership. (obligatorisk, jf. litteraturlisten; kap. 1, 4, 5 til dag 2)</li>
+<li>Larson, E., &amp; Gray, C. (2020). <em>ISE project management: The managerial process</em> (kap. 1-3). (som angivet i 2.1.2, slide 112; forlag ikke angivet i slides)</li>
+<li>Larson, E., &amp; Gray, C. (2018). [Multi-weighted scoring-figur; titel ikke angivet i slide 105].</li>
+<li>Project Management Institute. (2019). [Key deliverables &amp; costs-figur, slide 86; titel ikke angivet i slides]. PMBOK Guide og PMP-certificering: www.pmi.org (slide 67-68).</li>
+<li>Malik, F. – management-teser (slide 41-55; kildeværk ikke angivet i slides).</li>
+</ul>
+<p class="src">Kilder: 2.1.2 - Introduction to Project Management.pdf (slide 7-9, 11-18, 21-28, 37, 39-69, 71-72, 73-112); Exercise.pdf (scannet, ingen tekst); 2.1.pdf (itslearning-plan, side 1, dag 2); Larson &amp; Gray (2020) kap. 1-3; Larson &amp; Gray (2018) (multi-weighted scoring, slide 105); Heagney (2022) Fundamentals of Project Management 6e (kap. 1, 4, 5 jf. læseliste); Malik; PMI</p><div class="pn"><a href="ux-ui-og-figma-prototyper.html">← UX, UI, komponentbaseret design og Figma-prototyper</a><a href="planlaegning-scope-wbs-gantt.html">Planlægning – scope, WBS, milestones, Gantt og trekantsmodellen →</a></div></article></div></main>
+<footer class="wrap foot">Lavet ud fra undervisningsmaterialet i itslearning. Tjek altid originalkilden og de officielle krav (studieordning, WISEflow) – denne side er en genopfriskning, ikke facit.</footer>
+<script src="../assets/index.js"></script><script src="../assets/app.js"></script></body></html>

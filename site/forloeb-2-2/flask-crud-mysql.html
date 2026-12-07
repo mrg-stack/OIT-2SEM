@@ -1,0 +1,117 @@
+<!doctype html><html lang="da"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Flask, templates, 3-tier, CRUD og MySQL · 2. semester – Videnbase</title>
+<link rel="stylesheet" href="../assets/style.css"></head>
+<body data-root="../">
+<header class="top"><div class="wrap bar">
+<a class="brand" href="../index.html"><span class="logo">Ø/IT</span><span><b>2. semester – Videnbase</b><small>PBA i Økonomi og IT · Efterår 2026</small></span></a>
+<nav><a href="../index.html">Forside</a><a href="../emner.html">Alle emner</a><a href="../begreber.html">Begreber</a><a href="../vaerktoejer.html">Værktøjer</a><a href="../eksamen.html">Eksamen</a><a href="../litteratur.html">Litteratur</a><a href="../uddannelsen.html">Uddannelsen</a></nav>
+<div class="modnav"><a href="../forloeb-2-1/index.html">2.1</a><a href="../forloeb-2-2/index.html">2.2</a><a href="../forloeb-2-3/index.html">2.3</a><a href="../forloeb-2-4/index.html">2.4</a></div>
+<div class="searchbox"><input id="q" type="search" placeholder="Søg i teorier, modeller, begreber…" autocomplete="off"><div id="results" hidden></div></div>
+</div></header>
+<main class="wrap"><div class="topicpage"><aside class="side"><a class="back" href="index.html">← 2.2 Projektstyring og IT</a><a href="investering-kapitalvaerdi.html">Investeringskalkuler og kapitalværdimetoden (NPV)</a><a href="intern-rente-irr.html">Intern rente (IRR) og kritisk værdi</a><a href="payback.html">Payback-metoden (statisk og dynamisk tilbagebetalingstid)</a><a href="foelsomhedsanalyse-maalsoegning.html">Følsomhedsanalyse og målsøgning i Excel</a><a href="cost-benefit-analyse.html">Cost-Benefit-analyse (CBA) i 6 trin</a><a href="risikostyring.html">Risikostyring og kvalitetssikring i projekter</a><a href="data-privacy.html">Data privacy – Danezis &amp; Gürses&#x27; tre linser og Nadon et al. (2018)</a><a href="brugeroplevelser-imotions.html">Brugeroplevelser, eye tracking/iMotions og kundefeedback (VoC)</a><a href="konsulentpraesentation.html">Konsulentpræsentation – Pyramid Principle, struktur og argumentation</a><a href="supply-chain-grundbegreber.html">Supply chain management – grundbegreber</a><a href="upstream-downstream-purchasing.html">Upstream, downstream og purchasing</a><a href="customer-focus-cost-management.html">Customer focus og cost management</a><a href="lean-muda-returlogistik-esg.html">Lean, muda, returlogistik og Hines et al. (2004)</a><a href="html-webarkitektur.html">HTML og webarkitektur</a><a href="python-terminal-pip.html">Python, terminal, pip/PyPI og IPO-modellen</a><a href="flask-crud-mysql.html" class=on>Flask, templates, 3-tier, CRUD og MySQL</a><a href="satair-casen.html">Satair-casen – tilgang og relevante modeller</a></aside>
+<article class="doc"><span class="pill">2.2</span><h1>Flask, templates, 3-tier, CRUD og MySQL</h1><p class="lead">Hvordan en Flask-app forbinder browser, Python og database: routes, templates, 3-tier-arkitektur, REST/JSON-flow og CRUD. Koden er illustrative standardeksempler.</p>
+<p class="legend">Kildemærker: <span class="badge" style="background:#e6f4ea;color:#1e6b34">Kursusmateriale</span><span class="badge" style="background:#fff4d6;color:#8a5a00">Forslag</span><span class="badge" style="background:#e8edfb;color:#2a4a9a">Uden for kursusmateriale</span><span class="badge" style="background:#fde8e8;color:#9a2a2a">Kilde ikke fastslået</span></p>
+<div class="tags"><span class=tag>Flask</span><span class=tag>Jinja2</span><span class=tag>templates</span><span class=tag>render_template</span><span class=tag>3-tier architecture</span><span class=tag>REST API</span><span class=tag>JSON</span><span class=tag>CRUD</span><span class=tag>MySQL</span><span class=tag>mysql-connector</span><span class=tag>SQL</span><span class=tag>client-server</span><span class=tag>browser</span></div><h2 id="kernen">Kernen</h2>
+<p class="kilde b-kursus"><span class="badge">Kursusmateriale</span> <em>Kilde: 2.2.12 - Udvikling af datadrevne webapplikationer.pdf, slide 2, 5, 8, 16</em></p>
+<p>Dagens spørgsmål (slide 2): <strong>"Hvordan arbejder en webapplikation med data?"</strong> I en <strong>client-server</strong>-model sender browseren forespørgsler; serveren svarer. <strong>Flask</strong> forbinder requests med Python-funktioner; med <strong>templates</strong> indsættes variable i HTML, og med en database gøres siden datadrevet. Bemærk: slides indeholder ingen færdig Flask/MySQL-kode (løsningen ligger i <code>nemlig-webapp-jenr-v1001a.zip</code>, slide 12); kodeeksemplerne herunder er illustrative standardeksempler (<em>Kilde: udenfor kursusmateriale – forslag</em>).</p>
+<p>Dagens plan (slide 3): opsamling (browser, Python, database); demonstration og øvelse "fra MySQL til HTML i browseren"; den samlede webapplikation; opsamling og videre projektarbejde.</p>
+<h2 id="teorier-og-modeller">Teorier og modeller</h2>
+<h3 id="client-server-modellen">Client-server-modellen</h3>
+<p class="kilde b-kursus"><span class="badge">Kursusmateriale</span> <em>Kilde: 2.2.12 - Udvikling af datadrevne webapplikationer.pdf, slide 5</em></p>
+<p>Grundlaget for mange applikationer. <strong>Klienter</strong> sender forespørgsler, ofte via brugergrænseflader (UI); <strong>servere</strong> leverer ressourcer eller data som svar. Eksempel på slide: Netflix.</p>
+<h3 id="hvad-gr-en-browser">Hvad gør en browser?</h3>
+<p class="kilde b-kursus"><span class="badge">Kursusmateriale</span> <em>Kilde: 2.2.12 - Udvikling af datadrevne webapplikationer.pdf, slide 6</em></p>
+<p>Browseren (1) læser HTML-dokumentet, (2) finder referencer til CSS, billeder og andre filer, (3) henter disse ressourcer, (4) sammensætter og viser resultatet for brugeren.</p>
+<h3 id="python-pakker-flask-og-mysql-connector">Python-pakker: Flask og mysql-connector</h3>
+<p class="kilde b-kursus"><span class="badge">Kursusmateriale</span> <em>Kilde: 2.2.12 - Udvikling af datadrevne webapplikationer.pdf, slide 7; se også emnesiden 15-python-terminal-pip</em></p>
+<p>Flask → webserver, routing og templates; mysql-connector → forbindelse til MySQL. Begge er Python-pakker; navnet i pip og navnet i koden kan være forskellige.</p>
+<h3 id="request-flow-i-flask-templates">Request-flow i Flask (templates)</h3>
+<p class="kilde b-kursus"><span class="badge">Kursusmateriale</span> <em>Kilde: 2.2.12 - Udvikling af datadrevne webapplikationer.pdf, slide 8</em></p>
+<ol>
+<li>Flask får en request. 2. Python-koden kalder <code>render_template</code>. 3. Flask henter HTML-filen fra <code>templates</code>-mappen. 4. Flask indsætter eventuelle variabler. 5. Flask sender den færdige HTML tilbage til browseren.</li>
+</ol>
+<h3 id="3-tier-arkitektur">3-tier-arkitektur</h3>
+<p class="kilde b-kursus"><span class="badge">Kursusmateriale</span> <em>Kilde: 2.2.12 - Udvikling af datadrevne webapplikationer.pdf, slide 9-10; PlantText-diagram på slide 10</em></p>
+<p><strong>Tier</strong> = et lag i en logisk opbygning (slide 9). Lagene: præsentation (browser/HTML) – logik (Flask/Python, API) – data (MySQL) (jf. slide 16). Slidens sekvensdiagram (PlantText, slide 10): Bruger klikker "Hent data" → Webklient <code>GET /data</code> → REST API → <code>SELECT ...</code> mod Database → resultatsæt → API returnerer <strong>JSON-respons</strong> → webklienten viser data på siden.</p>
+<h3 id="crud">CRUD</h3>
+<p class="kilde b-ekstern"><span class="badge">Uden for kursusmateriale</span> <em>Kilde: 2.2.12 - Udvikling af datadrevne webapplikationer.pdf, slide 16; SQL-mapping er udenfor kursusmateriale – almen faglig viden</em></p>
+<p>CRUD beskriver fire grundlæggende handlinger med data: <strong>Create, Read, Update, Delete</strong>. Almen viden om SQL: INSERT, SELECT, UPDATE, DELETE. <strong>Fokus i dagens undervisning: Read</strong> – at hente og vise data (slide 16).</p>
+<h3 id="debugging">Debugging</h3>
+<p class="kilde b-kursus"><span class="badge">Kursusmateriale</span> <em>Kilde: 2.2.12 - Udvikling af datadrevne webapplikationer.pdf, slide 16</em></p>
+<p>"Når noget ikke virker, undersøger vi ét lag ad gangen" – fx browser/HTML → route → SQL/forbindelse (rækkefølgen er et forslag).</p>
+<h3 id="dagens-pointer">Dagens pointer</h3>
+<p class="kilde b-kursus"><span class="badge">Kursusmateriale</span> <em>Kilde: 2.2.12 - Udvikling af datadrevne webapplikationer.pdf, slide 16</em></p>
+<ul>
+<li>UI, logik og data er forskellige lag i samme webapplikation.</li>
+<li>Browseren sender requests, og Flask forbinder dem med Python-funktioner.</li>
+<li>Python kan hente data fra databasen og sende dem til en HTML-template.</li>
+<li>En template gør det muligt at vise forskellige data med samme HTML-struktur.</li>
+</ul>
+<h3 id="projektstruktur-nemlig-webapp">Projektstruktur (nemlig-webapp)</h3>
+<p class="kilde b-kursus"><span class="badge">Kursusmateriale</span> <em>Kilde: nemlig-webapp-jenr-v1001a.zip (filoversigt; filindholdet er ikke udtrukket); gennemgås på 2.2.12, slide 12</em></p>
+<p><code>app.py</code>, <code>config.py</code>, <code>requirements.txt</code>, <code>README.txt</code>, <code>.gitignore</code>, <code>templates/index.html</code>, <code>static/styles.css</code>, <code>static/app.js</code>, <code>static/images/</code> (produktbilleder, hero.svg, basket.svg, IMAGE_CREDITS.txt).</p>
+<h2 id="begreber">Begreber</h2>
+<p class="kilde b-forslag"><span class="badge">Forslag</span> <em>Kilde: 2.2.12 - Udvikling af datadrevne webapplikationer.pdf, slide 5-10; "config holdes ude af git" er udenfor kursusmateriale – forslag (zip'en indeholder en .gitignore)</em></p>
+<ul>
+<li><strong>Route</strong>, <strong>template</strong> (slide 8), <strong>Jinja2</strong> (almen viden), <strong>REST API</strong> og <strong>JSON</strong> (slide 10), <strong>static-mappe</strong>, <strong>config</strong> (adgangsdata adskilt og ude af git – forslag).</li>
+<li><strong>Tier</strong> (slide 9).</li>
+</ul>
+<h2 id="eksempler">Eksempler</h2>
+<p class="kilde b-forslag"><span class="badge">Forslag</span> <em>Kilde: udenfor kursusmateriale – forslag (illustrative standardeksempler; ikke fra slides eller zip-indhold)</em></p>
+<pre><code class="language-python">from flask import Flask, render_template
+import mysql.connector
+from config import DB
+
+app = Flask(__name__)
+
+@app.route(&quot;/&quot;)
+def index():
+    con = mysql.connector.connect(**DB)
+    cur = con.cursor(dictionary=True)
+    cur.execute(&quot;SELECT navn, pris FROM varer&quot;)
+    varer = cur.fetchall()
+    con.close()
+    return render_template(&quot;index.html&quot;, varer=varer)
+
+if __name__ == &quot;__main__&quot;:
+    app.run(debug=True)
+</code></pre>
+<pre><code class="language-html">&lt;ul&gt;
+{% for v in varer %}
+  &lt;li&gt;{{ v.navn }} – {{ v.pris }} kr&lt;/li&gt;
+{% endfor %}
+&lt;/ul&gt;
+</code></pre>
+<pre><code class="language-sql">INSERT INTO varer (navn, pris) VALUES ('Mælk', 12.95);
+SELECT * FROM varer;
+UPDATE varer SET pris = 13.50 WHERE navn = 'Mælk';
+DELETE FROM varer WHERE navn = 'Mælk';
+</code></pre>
+<h2 id="husk-til-eksamen">Husk til eksamen</h2>
+<ul>
+<li>Forklar flowet fra klik til data og tilbage, og hvilket lag der gør hvad (slide 8-10).</li>
+<li>Brug CRUD-begreberne og nævn parameteriserede queries (almen viden) mod SQL injection.</li>
+</ul>
+<h2 id="selvtest">Selvtest</h2>
+<ol>
+<li>Hvad gør render_template? (slide 8)</li>
+<li>Tegn 3-tier-flowet. (slide 10)</li>
+<li>Hvad står CRUD for og hvilket SQL-udtryk hører til hver? (slide 16)</li>
+<li>Hvorfor ligger templates og static i separate mapper? (almen viden: HTML-skabeloner vs. statiske filer)</li>
+<li>Hvad gør en browser, når den modtager et HTML-dokument? (slide 6)</li>
+</ol>
+<h2 id="referencer">Referencer</h2>
+<p><strong>Kursusfiler</strong></p>
+<ul>
+<li>2.2.12 - Udvikling af datadrevne webapplikationer.pdf</li>
+<li>2.2.11 - Python som bindeled mellem bruger og data.pdf</li>
+<li>nemlig-webapp-jenr-v1001a.zip (filoversigt)</li>
+</ul>
+<p><strong>Litteratur</strong></p>
+<ul>
+<li>Ingen litteraturreferencer angivet på slides.</li>
+</ul>
+<p class="src">Kilder: 2.2.12 - Udvikling af datadrevne webapplikationer.pdf; 2.2.11 - Python som bindeled mellem bruger og data.pdf; nemlig-webapp-jenr-v1001a.zip (filoversigt)</p><div class="pn"><a href="python-terminal-pip.html">← Python, terminal, pip/PyPI og IPO-modellen</a><a href="satair-casen.html">Satair-casen – tilgang og relevante modeller →</a></div></article></div></main>
+<footer class="wrap foot">Lavet ud fra undervisningsmaterialet i itslearning. Tjek altid originalkilden og de officielle krav (studieordning, WISEflow) – denne side er en genopfriskning, ikke facit.</footer>
+<script src="../assets/index.js"></script><script src="../assets/app.js"></script></body></html>

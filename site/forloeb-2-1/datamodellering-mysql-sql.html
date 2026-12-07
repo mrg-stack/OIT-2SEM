@@ -1,0 +1,181 @@
+<!doctype html><html lang="da"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fra datamodel til database – MySQL, SQL og JOINs · 2. semester – Videnbase</title>
+<link rel="stylesheet" href="../assets/style.css"></head>
+<body data-root="../">
+<header class="top"><div class="wrap bar">
+<a class="brand" href="../index.html"><span class="logo">Ø/IT</span><span><b>2. semester – Videnbase</b><small>PBA i Økonomi og IT · Efterår 2026</small></span></a>
+<nav><a href="../index.html">Forside</a><a href="../emner.html">Alle emner</a><a href="../begreber.html">Begreber</a><a href="../vaerktoejer.html">Værktøjer</a><a href="../eksamen.html">Eksamen</a><a href="../litteratur.html">Litteratur</a><a href="../uddannelsen.html">Uddannelsen</a></nav>
+<div class="modnav"><a href="../forloeb-2-1/index.html">2.1</a><a href="../forloeb-2-2/index.html">2.2</a><a href="../forloeb-2-3/index.html">2.3</a><a href="../forloeb-2-4/index.html">2.4</a></div>
+<div class="searchbox"><input id="q" type="search" placeholder="Søg i teorier, modeller, begreber…" autocomplete="off"><div id="results" hidden></div></div>
+</div></header>
+<main class="wrap"><div class="topicpage"><aside class="side"><a class="back" href="index.html">← 2.1 Samfundsøkonomiske aspekter og digitale trends</a><a href="data-og-abstraktion.html">Data, struktur og abstraktion</a><a href="forretningsobjekter-entiteter-relationer.html">Forretningsobjekter, klasser, entiteter og relationer (ER)</a><a href="datamodellering-mysql-sql.html" class=on>Fra datamodel til database – MySQL, SQL og JOINs</a><a href="trelagsarkitektur.html">Trelagsarkitektur (webarkitektur)</a><a href="ux-ui-og-figma-prototyper.html">UX, UI, komponentbaseret design og Figma-prototyper</a><a href="projektstyring-grundbegreber.html">Projektstyring – grundbegreber, livscyklus, charter og projektvalg</a><a href="planlaegning-scope-wbs-gantt.html">Planlægning – scope, WBS, milestones, Gantt og trekantsmodellen</a><a href="digital-business-og-ecommerce.html">Digital business og e-commerce (Chaffey)</a><a href="disruptive-innovation.html">Disruptive innovation (Christensen)</a><a href="creator-economy.html">Creator economy (creator-økonomien)</a><a href="web3-blockchain-smart-contracts-nft.html">Web3, blockchain, smart contracts, DAO, NFT og digitale aktiver</a><a href="gamification-og-tokenomics.html">Gamification og tokenomics</a><a href="det-oekonomiske-kredsloeb.html">Det økonomiske kredsløb (circular flow of income)</a><a href="ai-brug-og-regler.html">AI-brug, regler (EK&#x27;s GAI-retningslinjer) og kritisk tilgang</a><a href="case-project-w.html">Case Project W – AreaX, Web3-creatorplatform og opgavens fagområder</a></aside>
+<article class="doc"><span class="pill">2.1</span><h1>Fra datamodel til database – MySQL, SQL og JOINs</h1><p class="lead">Hvordan en datamodel implementeres i en relationel database (MySQL) og forespørges med SQL (SELECT/FROM/WHERE og JOIN). Er værktøjet til at gøre modeller til datadrevne løsninger.</p>
+<p class="legend">Kildemærker: <span class="badge" style="background:#e6f4ea;color:#1e6b34">Kursusmateriale</span><span class="badge" style="background:#fff4d6;color:#8a5a00">Forslag</span><span class="badge" style="background:#e8edfb;color:#2a4a9a">Uden for kursusmateriale</span><span class="badge" style="background:#fde8e8;color:#9a2a2a">Kilde ikke fastslået</span></p>
+<div class="tags"><span class=tag>MySQL</span><span class=tag>SQL</span><span class=tag>DBMS</span><span class=tag>SELECT</span><span class=tag>WHERE</span><span class=tag>JOIN</span><span class=tag>primary key</span><span class=tag>foreign key</span><span class=tag>relationel database</span><span class=tag>MySQL Workbench</span><span class=tag>CRUD</span><span class=tag>CVR</span><span class=tag>tabel</span></div><h2 id="kernen">Kernen</h2>
+<p>Dag 8 (2.1.8) besvarer: <strong>Hvordan implementerer vi en datamodel i en rigtig database (MySQL)?</strong> Datamodellen er stadig "bare" en model; her bliver den til tabeller. Programmet: fra model til database → databaser, DBMS og MySQL → SQL i praksis (SELECT, FROM, WHERE) → JOIN. Værktøjer: MySQL Workbench (og Postman senere i semesteret).</p>
+<p class="kilde b-kursus"><span class="badge">Kursusmateriale</span> <em>Kilde: 2.1.8 - Datamodellering og MySQL, slide 2-3 (dagens spørgsmål og program); 2.1.1 Præsentation af 2. semester, slide 19 (MySQL Workbench og Postman); 2.1.pdf, side 5 (plan dag 8)</em></p>
+<h2 id="teorier-og-modeller">Teorier og modeller</h2>
+<h3 id="model-database">Model → database</h3>
+<p class="kilde b-kursus"><span class="badge">Kursusmateriale</span> <em>Kilde: 2.1.8 - Datamodellering og MySQL, slide 4-5</em></p>
+<table>
+<thead>
+<tr>
+<th>Modelbegreb</th>
+<th>Databasebegreb</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Entitet</td>
+<td>Tabel</td>
+</tr>
+<tr>
+<td>Attribut</td>
+<td>Kolonne</td>
+</tr>
+<tr>
+<td>Forekomst/instans</td>
+<td>Række</td>
+</tr>
+<tr>
+<td>Relation</td>
+<td>Fremmednøgle</td>
+</tr>
+</tbody>
+</table>
+<p>"Datamodellen fortæller, hvilke spørgsmål databasen kan besvare."</p>
+<h3 id="database-dbms-tabel">Database, DBMS, tabel</h3>
+<p class="kilde b-ekstern"><span class="badge">Uden for kursusmateriale</span> <em>Kilde: 2.1.3 - Databehandling, slide 27; 2.1.8 - Datamodellering og MySQL, slide 16 og 18 (DBMS, SQL, MySQL, Workbench); primær-/fremmednøgle-forklaringen udover slide 4 er udenfor kursusmateriale – almen faglig viden</em></p>
+<ul>
+<li><strong>Database</strong> – struktureret samling data (tabeller bor i en navngiven database, de "svæver ikke frit").</li>
+<li><strong>DBMS</strong> – systemet der styrer databasen (MySQL). Applikationen taler med DBMS'et, ikke direkte med filerne.</li>
+<li><strong>Tabel</strong> – kolonner (attributter) og rækker (data).</li>
+<li><strong>Primærnøgle / fremmednøgle</strong> – entydig identifikation / reference til anden tabel (relationen).</li>
+</ul>
+<h3 id="hverdagssprog-vs-fagbegreber-218">Hverdagssprog vs. fagbegreber (2.1.8)</h3>
+<p class="kilde b-kursus"><span class="badge">Kursusmateriale</span> <em>Kilde: 2.1.8 - Datamodellering og MySQL, slide 6</em></p>
+<table>
+<thead>
+<tr>
+<th>Hverdag</th>
+<th>Fagbegreb</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Klikker på noget</td>
+<td>Brugerinteraktion</td>
+</tr>
+<tr>
+<td>Spørger</td>
+<td>Request</td>
+</tr>
+<tr>
+<td>Får svar</td>
+<td>Response</td>
+</tr>
+<tr>
+<td>Noget sker på serveren</td>
+<td>Forretningslogik</td>
+</tr>
+<tr>
+<td>Data gemmes</td>
+<td>Persistens</td>
+</tr>
+</tbody>
+</table>
+<h3 id="sql-grundsyntaks">SQL – grundsyntaks</h3>
+<p class="kilde b-kursus"><span class="badge">Kursusmateriale</span> <em>Kilde: 2.1.8 - Datamodellering og MySQL, slide 18-23 (kommando vs. script; eksempel med USE/SELECT DISTINCT/FROM/WHERE/ORDER BY, se nedenfor)</em></p>
+<p>Tre grundklausuler: <strong>SELECT</strong> (hvilke kolonner), <strong>FROM</strong> (hvilken tabel), <strong>WHERE</strong> (hvilke rækker). Slide 20-21: en kommando kan køres enkeltvis; et script er en samling kommandoer kørt i rækkefølge, gemt som fil og altid kommenteret.</p>
+<h3 id="join">JOIN</h3>
+<p class="kilde b-ekstern"><span class="badge">Uden for kursusmateriale</span> <em>Kilde: 2.1.8 - Datamodellering og MySQL, slide 24-25 (introduktion til JOIN; slide 25 er et YouTube-link). Forklaringen af INNER/LEFT JOIN er udenfor kursusmateriale – almen faglig viden</em></p>
+<p>Når data hænger sammen på tværs af tabeller, kobles de via nøgler. INNER JOIN returnerer kun rækker med match i begge tabeller; LEFT JOIN beholder alle rækker fra venstre tabel (NULL hvor der ikke er match).</p>
+<ul>
+<li><strong>Styrke:</strong> undgår redundans (data gemmes ét sted).</li>
+<li><strong>Begrænsning:</strong> kræver gennemtænkt model og korrekte nøgler.</li>
+</ul>
+<h2 id="begreber">Begreber</h2>
+<ul>
+<li><strong>Relationel database</strong> – data i tabeller forbundet via nøgler.</li>
+<li><strong>DBMS</strong> – database management system.</li>
+<li><strong>SQL</strong> – Structured Query Language.</li>
+<li><strong>Query</strong> – en forespørgsel til databasen.</li>
+<li><strong>JOIN</strong> – kobling af tabeller via relation.</li>
+<li><strong>Constraint</strong> – regel databasen håndhæver (PRIMARY KEY, FOREIGN KEY, NOT NULL, UNIQUE).</li>
+<li><strong>Redundans</strong> – dobbeltlagring af samme data.</li>
+</ul>
+<h2 id="eksempler">Eksempler</h2>
+<p class="kilde b-forslag"><span class="badge">Forslag</span> <em>Kilde: første kodeblok (slide 23) fra 2.1.8; øvrige eksempler (CREATE/INSERT/JOIN) er udenfor kursusmateriale – forslag/almen faglig viden</em></p>
+<p>Eksempel fra undervisningen (2.1.8, slide 23) – postdistrikter hvor nemlig.com leverer:</p>
+<pre><code class="language-sql">USE Nemlig_v2025i;
+SELECT DISTINCT postdistrikt
+FROM Postnummer
+WHERE ViLeverer IS TRUE
+ORDER BY postdistrikt;
+</code></pre>
+<p>Opret tabeller for en simpel webshop:</p>
+<pre><code class="language-sql">CREATE TABLE Kunde (
+  kunde_id INT PRIMARY KEY AUTO_INCREMENT,
+  navn VARCHAR(100) NOT NULL,
+  email VARCHAR(150) UNIQUE
+);
+
+CREATE TABLE Ordre (
+  ordre_id INT PRIMARY KEY AUTO_INCREMENT,
+  kunde_id INT NOT NULL,
+  ordredato DATE,
+  FOREIGN KEY (kunde_id) REFERENCES Kunde(kunde_id)
+);
+</code></pre>
+<p>Indsæt og hent data:</p>
+<pre><code class="language-sql">INSERT INTO Kunde (navn, email) VALUES ('Mette', 'mette@example.com');
+
+SELECT navn, email
+FROM Kunde
+WHERE navn = 'Mette';
+</code></pre>
+<p>JOIN – alle ordrer med kundens navn:</p>
+<pre><code class="language-sql">SELECT k.navn, o.ordre_id, o.ordredato
+FROM Ordre o
+INNER JOIN Kunde k ON o.kunde_id = k.kunde_id
+WHERE o.ordredato &gt;= '2026-01-01';
+</code></pre>
+<p>Kunder uden ordrer:</p>
+<pre><code class="language-sql">SELECT k.navn
+FROM Kunde k
+LEFT JOIN Ordre o ON o.kunde_id = k.kunde_id
+WHERE o.ordre_id IS NULL;
+</code></pre>
+<p><strong>CVR</strong> blev brugt som eksempel på en datamodel med relationer i praksis (2.1.8, slide 9-14): virksomhed (CVR-nummer) – én eller flere P-enheder (10-cifret P-nummer) – personer (CPR) med roller som relation.</p>
+<h2 id="husk-til-eksamen">Husk til eksamen</h2>
+<ul>
+<li>Forklar oversættelsen entitet→tabel, attribut→kolonne, relation→fremmednøgle.</li>
+<li>JOIN-betingelsen er match på PK/FK; glemmes ON, fås et kartesisk produkt.</li>
+<li>Kobl til trelagsarkitekturen: databasen er datalaget; SQL kaldes fra applikationslaget.</li>
+<li>Kobling til 2.2: Python/webapplikationer læser og skriver til databasen.</li>
+</ul>
+<h2 id="selvtest">Selvtest</h2>
+<ol>
+<li>Hvordan implementeres en 1:N-relation i MySQL?</li>
+<li>Hvad gør SELECT, FROM og WHERE?</li>
+<li>Forskellen på INNER JOIN og LEFT JOIN?</li>
+<li>Hvad er et DBMS, og hvad er forskellen på database og tabel?</li>
+<li>Skriv en query, der finder alle varer over 50 kr. (tabel Vare, kolonne pris).</li>
+</ol>
+<h2 id="referencer">Referencer</h2>
+<p><strong>Kursusfiler</strong></p>
+<ul>
+<li>2.1.8 - Datamodellering og MySQL (slide 2-6, 9-25)</li>
+<li>2.1.3 - Databehandling (slide 26-29)</li>
+<li>2.1.1 Præsentation af 2. semester (slide 19)</li>
+<li>2.1 (itslearning-plan, side 5, dag 8)</li>
+</ul>
+<p><strong>Litteratur (APA)</strong></p>
+<ul>
+<li>W3Schools. <em>MySQL Tutorial / SQL Tutorial</em>. https://www.w3schools.com (anbefalet forberedelse jf. plan dag 8; ikke obligatorisk pensum, ingen år angivet).</li>
+<li>Erhvervsstyrelsen. <em>Om CVR</em>. https://datacvr.virk.dk/artikel/om-cvr (link i 2.1.8, slide 10).</li>
+</ul>
+<p class="src">Kilder: 2.1.8 - Datamodellering og MySQL.pdf (slide 2-6, 15-25); 2.1.3 - Databehandling.pdf (slide 26-29); 2.1.1 Præsentation af 2. semester.pdf (slide 19); 2.1.pdf (itslearning-plan, side 5, dag 8: W3Schools MySQL/SQL som forberedelse); kode-eksempler udover slide 23 er standard SQL tilføjet til forklaring (udenfor kursusmateriale)</p><div class="pn"><a href="forretningsobjekter-entiteter-relationer.html">← Forretningsobjekter, klasser, entiteter og relationer (ER)</a><a href="trelagsarkitektur.html">Trelagsarkitektur (webarkitektur) →</a></div></article></div></main>
+<footer class="wrap foot">Lavet ud fra undervisningsmaterialet i itslearning. Tjek altid originalkilden og de officielle krav (studieordning, WISEflow) – denne side er en genopfriskning, ikke facit.</footer>
+<script src="../assets/index.js"></script><script src="../assets/app.js"></script></body></html>
